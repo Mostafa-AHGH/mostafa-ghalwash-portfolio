@@ -71,7 +71,37 @@ export default function HomePage() {
   return <main className={styles.page} dir={isAr ? "rtl" : "ltr"} onPointerMove={e => { const rect = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--px", (e.clientX - rect.left) + "px"); e.currentTarget.style.setProperty("--py", (e.clientY - rect.top) + "px"); }}>
     <div className={styles.noise}/>
     <header className={styles.header}><a className={styles.logo} href="#top">MG<span>®</span></a><nav className={styles.nav}><a href="#work">{copy.navWork}</a><a href="#about">{copy.navAbout}</a><a href="#contact">{copy.navContact}</a></nav><div className={styles.headerRight}><button className={styles.lang} onClick={()=>setLang(isAr?"en":"ar")}>{isAr?"EN ↗":"عربي ↗"}</button><span className={styles.available}><i/> {isAr?"متاح لمشاريع جديدة":"AVAILABLE FOR PROJECTS"}</span></div></header>
-    <section className={styles.hero} id="top"><div className={styles.heroMeta}><span>01 / 04</span><span>{copy.kicker}</span></div><h1><span className={styles.heroLine}>{copy.heroA}</span><br/><span className={styles.outlineLine}>{copy.heroB}</span><br/><em>{copy.heroC}</em></h1><div className={styles.heroBottom}><p>{copy.intro}</p><a href="#work" className={styles.scroll}>SCROLL TO EXPLORE <b>↓</b></a></div><div className={styles.heroStamp}><span>VISUAL</span><span>THINKER</span><strong>✳</strong></div><div className={styles.heroIndex}>MG® — 2026</div></section>
+    <section className={styles.hero} id="top">
+      <div className={styles.heroMeta}><span>01 / 04</span><span>{copy.kicker}</span></div>
+      <div className={styles.heroComposition}>
+        <div className={styles.heroCopy}>
+          <h1><span className={styles.heroLine}>{copy.heroA}</span><br/><span className={styles.outlineLine}>{copy.heroB}</span><br/><em>{copy.heroC}</em></h1>
+          <div className={styles.heroBottom}>
+            <p>{copy.intro}</p>
+            <a href="#work" className={styles.scroll}>SCROLL TO EXPLORE <b>↓</b></a>
+          </div>
+        </div>
+        <figure className={styles.heroPortrait}>
+          <div className={styles.heroPhotoFallback} aria-hidden="true">MG<span>®</span></div>
+          <img
+            className={styles.heroPortraitImage}
+            src={getAssetUrl("hero/mostafa-hero.webp")}
+            alt={isAr ? "مصطفى غلواش — مصمم جرافيك" : "Mostafa Ghalwash — Graphic Designer"}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            onLoad={event => { event.currentTarget.dataset.loaded = "true"; }}
+            onError={event => { event.currentTarget.dataset.error = "true"; }}
+          />
+          <span className={styles.heroImageLoader} aria-hidden="true" />
+          <figcaption className={styles.heroPhotoCaption}>
+            <span>{isAr ? "مصطفى غلواش" : "MOSTAFA GHALWASH"}</span>
+            <i>{isAr ? "مصمم جرافيك مستقل" : "INDEPENDENT GRAPHIC DESIGNER"}</i>
+          </figcaption>
+        </figure>
+      </div>
+      <div className={styles.heroIndex}>MG® — 2026</div>
+    </section>
     <div className={styles.ticker} aria-hidden="true"><div>{Array.from({length:4}).map((_,i)=><span key={i}>STRATEGY <b>✳</b> DESIGN <b>✳</b> IMPACT <b>✳</b> {isAr?"فكرة · شكل · أثر":"IDEA · FORM · IMPACT"} <b>✳</b></span>)}</div></div>
     <section className={styles.work} id="work"><div className={styles.sectionHead} data-reveal><div><span className={styles.eyebrow}>02 / THE PORTFOLIO</span><h2>{copy.selected}<sup>({String(projects.length).padStart(2,"0")})</sup></h2></div><p>{copy.selectedSub}</p></div><div className={styles.filterRow}><div className={styles.filters}>{categories.map(c=><button key={c} className={filter===c?styles.activeFilter:""} onClick={()=>setFilter(c)}>{c}</button>)}</div><span className={styles.railHint}><i/>{copy.railHint}</span></div><div className={styles.railViewport} ref={railRef} onWheel={e=>{const el=e.currentTarget;if(el.scrollWidth>el.clientWidth){e.preventDefault();const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;el.scrollLeft+=delta;}}}>{visibleProjects.length===0?<p className={styles.emptyState}>{isAr?"مفيش مشاريع منشورة حاليًا.":"NO PUBLISHED PROJECTS YET."}</p>:<div className={styles.railTrack} key={filter}>{visibleProjects.map((p,i)=><ProjectTile key={p.id} project={p} index={i} lang={lang}/>)}</div>}</div><div className={styles.railFooter}><span>SCROLL HORIZONTALLY ↔</span><span>{String(visibleProjects.length).padStart(2,"0")} PROJECTS / {filter}</span></div></section>
     <section className={styles.about} id="about" data-reveal><div className={styles.aboutLabel}>03 / A LITTLE ABOUT ME</div><div className={styles.aboutBody}><h2>{copy.about}</h2><p>{copy.aboutSub}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{isAr?"سنوات خبرة":"YEARS OF EXPERIENCE"}</small></div><div><strong>30<span>+</span></strong><small>{isAr?"مشروع إبداعي":"CREATIVE PROJECTS"}</small></div><div><strong>∞</strong><small>{isAr?"أفكار لسه جاية":"IDEAS TO COME"}</small></div></div></div></section>
