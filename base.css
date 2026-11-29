@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #090909;
+  --foreground: #f3f0eb;
+  --surface: #141414;
+  --surface-foreground: #f3f0eb;
+  --sidebar: #101010;
+  --sidebar-foreground: #f3f0eb;
+  --card: #171717;
+  --card-foreground: #f3f0eb;
+  --popup: #1d1d1d;
+  --popup-foreground: #f3f0eb;
+  --primary: #ed2929;
+  --primary-foreground: #ffffff;
+  --secondary: #242424;
+  --secondary-foreground: #f3f0eb;
+  --accent: #ed2929;
+  --accent-foreground: #ffffff;
+  --muted: #202020;
+  --muted-foreground: #99948e;
+  --success: #4b9c72;
+  --success-foreground: #ffffff;
+  --error: #ed2929;
+  --error-foreground: #ffffff;
+  --warning: #d69b42;
+  --warning-foreground: #111111;
+  --info: #668dbb;
+  --info-foreground: #ffffff;
+  --info-hover: #789cc6;
+  --info-active: #5278a3;
+  --border: #303030;
+  --font-family-base: 'Cairo', sans-serif;
+  --font-family-display: 'Space Grotesk', 'Cairo', sans-serif;
+  --font-family-monospace: 'Space Grotesk', monospace;
+  --font-family-cursive: 'Cairo', sans-serif;
+  --shadow: 0 8px 30px rgba(0,0,0,.25);
+  --shadow-md: 0 16px 48px rgba(0,0,0,.35);
+  --shadow-lg: 0 24px 80px rgba(0,0,0,.45);
+  --shadow-focus: 0 0 0 3px rgba(237,41,41,.25);
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-full: 999px;
+  --animation-duration-fast: 140ms;
+  --animation-duration-normal: 260ms;
+  --animation-duration-slow: 650ms;
+  --chart-color-1: #ed2929;
+  --chart-color-2: #f3f0eb;
+  --chart-color-3: #77716a;
+  --chart-color-4: #b14b42;
+  --chart-color-5: #3f3f3f;
+}
+
+.dark {}
