@@ -74,7 +74,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   };
 
   const closeControl = <button type="button" className={styles.closeButton} onClick={closeProject} aria-label="Close project">
-    <span className={styles.closeLabel}>CLOSE</span><kbd>ESC</kbd><b aria-hidden="true">×</b>
+    <span className={styles.closeLabel}>CLOSE</span><b aria-hidden="true">×</b>
   </button>;
 
   const header = <header className={isModal ? styles.modalHeader : styles.header}>

@@ -8,7 +8,7 @@ function ProjectTile({ project, index, lang }: { project: ProjectRecord; index: 
   const isAr = lang === "ar";
   const title = isAr && project.titleAr ? project.titleAr : project.titleEn;
   const description = isAr && project.descriptionAr ? project.descriptionAr : project.descriptionEn;
-  const preview = (project.gallery ?? []).find(Boolean);
+  const preview = project.previewImage && (project.gallery ?? []).includes(project.previewImage) ? project.previewImage : (project.gallery ?? []).find(Boolean);
   const location = useLocation();
 
   return <article className={styles.project} style={{ "--card-index": index } as React.CSSProperties}>

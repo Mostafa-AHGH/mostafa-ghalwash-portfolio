@@ -11,6 +11,7 @@ export type ProjectRecord = {
   year: number;
   services: string;
   gallery: string[];
+  previewImage?: string;
   status: ProjectStatus;
   sortOrder: number;
   createdAt?: string;
