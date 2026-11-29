@@ -26,7 +26,7 @@ export default function ProjectPage() {
 
   const handleImageLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
     const image = event.currentTarget;
-    const src = image.currentSrc || image.src;
+    const src = image.getAttribute("src") || image.currentSrc || image.src;
     const width = image.naturalWidth;
     const height = image.naturalHeight;
     if (!src || !width || !height) return;
