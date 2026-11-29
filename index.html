@@ -6,8 +6,61 @@
     <meta name="theme-color" content="#090909" />
     <meta name="description" content="Mostafa Ghalwash — Independent Graphic Designer. Selected work across branding, campaigns and visual communication." />
     <title>Mostafa Ghalwash — Graphic Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    </noscript>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #090909; }
+      #root { min-height: 100vh; }
+      #boot-screen {
+        position: fixed; inset: 0; z-index: 99999; display: flex;
+        flex-direction: column; align-items: center; justify-content: center;
+        gap: 16px; background: #090909; color: #f3f0eb;
+        transition: opacity .28s ease, visibility .28s ease;
+      }
+      #boot-screen.boot-screen--hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+      .boot-emblem {
+        position: relative; display: grid; place-items: center; width: 58px; height: 58px;
+        color: #f3f0eb; font: 700 21px/1 Arial, sans-serif; letter-spacing: -2px;
+      }
+      .boot-emblem::before {
+        content: ""; position: absolute; inset: 0; border: 1px solid #38312d;
+        border-top-color: #ed2929; border-right-color: #ed2929; border-radius: 50%;
+        animation: boot-spin .9s linear infinite;
+      }
+      .boot-emblem::after {
+        content: ""; position: absolute; right: 1px; bottom: 7px; width: 5px; height: 5px;
+        border-radius: 50%; background: #ed2929; box-shadow: 0 0 12px #ed2929;
+      }
+      .boot-caption {
+        color: #8c857e; font: 600 9px/1.4 Arial, sans-serif; letter-spacing: 2px;
+      }
+      .boot-progress { width: 112px; height: 2px; overflow: hidden; background: #272321; }
+      .boot-progress::before {
+        content: ""; display: block; width: 34%; height: 100%; background: #ed2929;
+        animation: boot-sweep 1.15s ease-in-out infinite;
+      }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-sweep { from { transform: translateX(-110%); } to { transform: translateX(330%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-emblem::before, .boot-progress::before { animation: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot-screen" role="status" aria-live="polite" aria-label="Loading portfolio">
+      <div class="boot-emblem" aria-hidden="true">MG</div>
+      <span class="boot-caption">LOADING PORTFOLIO</span>
+      <span class="boot-progress" aria-hidden="true"></span>
+    </div>
     <div id="root"></div>
     <script type="module" src="/main.tsx"></script>
   </body>

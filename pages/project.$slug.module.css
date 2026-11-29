@@ -54,3 +54,32 @@
 @media(max-width:900px){.meta{gap:30px}.content{padding-left:5vw;padding-right:5vw}.modalContent .meta{gap:24px}.gallerySlide{width:76%;height:min(58vh,560px)}}
 @media(max-width:650px){.header{height:66px;padding:0 5vw}.headerMeta{display:none}.headerRight{gap:0}.closeButton{gap:7px;padding:7px 8px 7px 10px}.closeButton kbd{display:none}.content{padding:55px 6vw}.meta{grid-template-columns:1fr;gap:15px}.galleryHeading{margin-bottom:16px}.gallerySwiper{padding:22px 0 28px}.gallerySlide{width:86%;height:54vh;min-height:280px}.galleryImage{border-radius:9px;filter:blur(2px) grayscale(1) saturate(.2) brightness(.62)}.carouselControls{gap:10px}.carouselHint{font-size:7px}.next{gap:20px;align-items:flex-start;flex-direction:column}.content h1{font-size:54px}.modalBackdrop{padding:0;align-items:stretch}.modalWindow{width:100%;height:100%;max-height:100%;border:0}.modalHeader{height:60px;min-height:60px;padding:0 5vw}.modalContent{padding:82px 6vw 48px}.modalContent h1{font-size:clamp(42px,12vw,60px)}.modalContent .meta{grid-template-columns:1fr;gap:15px}.modalContent .next{gap:18px;align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.content h1,.description,.modalContent h1{animation:none}.galleryImage,.carouselProgress span{transition:none}.modalBackdrop,.modalWindow{animation:none}.galleryCarousel:before,.galleryCarousel:after{animation:none}.closeButton{transition:none}}
+
+/* Per-slide loading feedback, including images requested lazily further in the gallery. */
+.gallerySlide {
+  position: relative;
+  background: radial-gradient(circle, rgba(237,41,41,.055), transparent 62%);
+}
+.gallerySlide:has(.galleryImage:not([data-loaded="true"]):not([data-error="true"]))::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1px solid rgba(243,240,235,.22);
+  border-top-color: #ed2929;
+  border-right-color: #ed2929;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: galleryImageSpin .85s linear infinite;
+}
+.galleryImage[data-error="true"] { opacity: 0; }
+@keyframes galleryImageSpin { to { transform: rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) {
+  .gallerySlide:has(.galleryImage:not([data-loaded="true"]):not([data-error="true"]))::before {
+    animation: none;
+  }
+}

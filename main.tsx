@@ -12,3 +12,11 @@ createRoot(document.getElementById("root")!).render(
     </HashRouter>
   </React.StrictMode>
 );
+
+const bootScreen = document.getElementById("boot-screen");
+if (bootScreen) {
+  window.requestAnimationFrame(() => {
+    bootScreen.classList.add("boot-screen--hidden");
+    window.setTimeout(() => bootScreen.remove(), 360);
+  });
+}

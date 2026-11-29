@@ -15,7 +15,8 @@ function ProjectTile({ project, index, lang }: { project: ProjectRecord; index: 
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className={styles.projectLink} aria-label={"Open " + title}>
       <div className={styles.previewStage}>
         {preview
-          ? <img className={styles.previewImage} src={getAssetUrl(preview)} alt={title + " — project preview"} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+          ? <img className={styles.previewImage} src={getAssetUrl(preview)} alt={title + " — project preview"} loading={index < 2 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} decoding="async" onLoad={event => { event.currentTarget.dataset.loaded = "true"; }} onError={event => { event.currentTarget.dataset.error = "true"; }} />
+          <span className={styles.imageLoader} aria-hidden="true" />
           : <div className={styles.previewFallback}><span>{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><i>✳</i></div>}
         <span className={styles.previewIndex}>{String(index + 1).padStart(2, "0")} <b>/</b> SELECTED WORK</span>
         <span className={styles.previewCategory}>{project.category} <i>·</i> {project.year}</span>
