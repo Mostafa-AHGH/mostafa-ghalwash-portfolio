@@ -1,21 +1,27 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { ProjectRecord } from "../app/types";
-import { getPublishedProjects } from "../app/data";
-import { getAssetUrl } from "../app/data";
+import { getPublishedProjects, getAssetUrl } from "../app/data";
 import styles from "./_index.module.css";
 
 function ProjectTile({ project, index, lang }: { project: ProjectRecord; index: number; lang: "en" | "ar" }) {
   const isAr = lang === "ar";
   const title = isAr && project.titleAr ? project.titleAr : project.titleEn;
   const description = isAr && project.descriptionAr ? project.descriptionAr : project.descriptionEn;
-  const images = (project.gallery ?? []).filter(Boolean).slice(0, 4);
+  const preview = (project.gallery ?? []).find(Boolean);
+  const location = useLocation();
+
   return <article className={styles.project} style={{ "--card-index": index } as React.CSSProperties}>
-    <Link to={`/project/${project.slug}`} className={styles.projectLink} aria-label={`Open ${title}`}>
-      <div className={styles.mosaic}>
-        {images.length ? images.map((src, i) => <div className={styles.mosaicCell} key={`${src}-${i}`}><img src={getAssetUrl(src)} alt={`${title} — ${i + 1}`} loading="lazy" /><span className={styles.cellScan} /></div>) : <div className={styles.mosaicFallback}><span>{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><i>✳</i></div>}
-        <span className={styles.projectCounter}>{String(index + 1).padStart(2, "0")} <b>/</b> SELECTED</span>
-        <span className={styles.openMark}>↗</span><span className={styles.hoverWash} />
+    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className={styles.projectLink} aria-label={"Open " + title}>
+      <div className={styles.previewStage}>
+        {preview
+          ? <img className={styles.previewImage} src={getAssetUrl(preview)} alt={title + " — project preview"} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+          : <div className={styles.previewFallback}><span>{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><i>✳</i></div>}
+        <span className={styles.previewIndex}>{String(index + 1).padStart(2, "0")} <b>/</b> SELECTED WORK</span>
+        <span className={styles.previewCategory}>{project.category} <i>·</i> {project.year}</span>
+        <span className={styles.previewOpen}><span>{isAr ? "استكشف المشروع" : "EXPLORE PROJECT"}</span><b>↗</b></span>
+        <span className={styles.previewSweep} />
+        <span className={styles.previewFrame} />
       </div>
       <div className={styles.projectInfo}>
         <div className={styles.projectMeta}><span>{project.category}</span><span>{project.year}</span></div>
@@ -48,6 +54,7 @@ export default function HomePage() {
   };
   const categories = useMemo(() => ["ALL", ...Array.from(new Set(projects.map(p => p.category).filter(Boolean)))], [projects]);
   const visibleProjects = useMemo(() => filter === "ALL" ? projects : projects.filter(p => p.category === filter), [filter, projects]);
+
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
     if (!("IntersectionObserver" in window)) { nodes.forEach(n => n.classList.add(styles.revealed)); return; }
@@ -57,9 +64,11 @@ export default function HomePage() {
     nodes.forEach(n => observer.observe(n));
     return () => observer.disconnect();
   }, [filter, lang]);
+
   const railRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (railRef.current) railRef.current.scrollTo({ left: 0, behavior: "smooth" }); }, [filter]);
-  return <main className={styles.page} dir={isAr ? "rtl" : "ltr"} onMouseMove={e => setPointer({ x:(e.clientX/window.innerWidth)*100, y:(e.clientY/window.innerHeight)*100 })} style={{ "--px":`${pointer.x}%`, "--py":`${pointer.y}%` } as React.CSSProperties}>
+
+  return <main className={styles.page} dir={isAr ? "rtl" : "ltr"} onMouseMove={e => setPointer({ x:(e.clientX/window.innerWidth)*100, y:(e.clientY/window.innerHeight)*100 })} style={{ "--px":pointer.x + "%", "--py":pointer.y + "%" } as React.CSSProperties}>
     <div className={styles.noise}/>
     <header className={styles.header}><a className={styles.logo} href="#top">MG<span>®</span></a><nav className={styles.nav}><a href="#work">{copy.navWork}</a><a href="#about">{copy.navAbout}</a><a href="#contact">{copy.navContact}</a></nav><div className={styles.headerRight}><button className={styles.lang} onClick={()=>setLang(isAr?"en":"ar")}>{isAr?"EN ↗":"عربي ↗"}</button><span className={styles.available}><i/> {isAr?"متاح لمشاريع جديدة":"AVAILABLE FOR PROJECTS"}</span></div></header>
     <section className={styles.hero} id="top"><div className={styles.heroMeta}><span>01 / 04</span><span>{copy.kicker}</span></div><h1><span className={styles.heroLine}>{copy.heroA}</span><br/><span className={styles.outlineLine}>{copy.heroB}</span><br/><em>{copy.heroC}</em></h1><div className={styles.heroBottom}><p>{copy.intro}</p><a href="#work" className={styles.scroll}>SCROLL TO EXPLORE <b>↓</b></a></div><div className={styles.heroStamp}><span>VISUAL</span><span>THINKER</span><strong>✳</strong></div><div className={styles.heroIndex}>MG® — 2026</div></section>
