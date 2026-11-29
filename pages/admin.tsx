@@ -58,5 +58,5 @@ export default function AdminPage() {
 function getImagePath(path:string) {
   if (/^https?:/i.test(path)) return path;
   const base = import.meta.env.BASE_URL || "/";
-  return `${base}${path.replace(/^\\/+/, "")}`;
+  return `${base}${path.replace(/^\/+/, "")}`;
 }
