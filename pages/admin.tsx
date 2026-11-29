@@ -19,7 +19,7 @@ const PROJECT_CATEGORIES = [
   "OTHER",
 ] as const;
 
-const empty = (): Omit<ProjectRecord,"id"|"sortOrder"> => ({slug:"",titleEn:"",titleAr:"",descriptionEn:"",descriptionAr:"",category:"BRAND IDENTITY",year:new Date().getFullYear(),services:"",coverUrl:"",gallery:[],status:"draft"});
+const empty = (): Omit<ProjectRecord,"id"|"sortOrder"> => ({slug:"",titleEn:"",titleAr:"",descriptionEn:"",descriptionAr:"",category:"BRAND IDENTITY",year:new Date().getFullYear(),services:"",gallery:[],status:"draft"});
 const tokenHint = "Fine-grained token · Only this repository · Contents: Read and write";
 
 export default function AdminPage() {
@@ -40,7 +40,7 @@ export default function AdminPage() {
   const refresh = async (activeToken=token) => { const result=await readPortfolio(activeToken); setProjects(result.projects); setSha(result.sha); };
   const connect = async (e:React.FormEvent) => { e.preventDefault(); setConnecting(true);setError("");setNotice("");try{const result=await checkRepositoryAccess(token.trim());setProjects(result.projects);setSha(result.sha);setConnected(true);setNotice("Repository connected. Changes will be committed to GitHub.");}catch(e){setError(e instanceof Error?e.message:"Could not connect to GitHub");}finally{setConnecting(false);} };
   const reset = () => {setEditing(null);setForm(empty());};
-  const edit = (p:ProjectRecord) => {setEditing(p.id);setForm({slug:p.slug,titleEn:p.titleEn,titleAr:p.titleAr,descriptionEn:p.descriptionEn,descriptionAr:p.descriptionAr,category:p.category,year:p.year,services:p.services,coverUrl:"",gallery:[...(p.gallery??[])],status:p.status});setNotice("");setError("");};
+  const edit = (p:ProjectRecord) => {setEditing(p.id);setForm({slug:p.slug,titleEn:p.titleEn,titleAr:p.titleAr,descriptionEn:p.descriptionEn,descriptionAr:p.descriptionAr,category:p.category,year:p.year,services:p.services,gallery:[...(p.gallery??[])],status:p.status});setNotice("");setError("");};
   const uploadOne = async (file:File) => { if(file.size>8*1024*1024)throw new Error("Each image must be 8 MB or smaller.");if(!/^image\/(jpeg|png|webp|gif|svg\+xml)$/i.test(file.type))throw new Error("Choose a JPG, PNG, WEBP, GIF or SVG image.");return uploadProjectImage(token,form.slug||"new-project",file); };
   const uploadGallery = async (files:FileList|null) => {if(!files?.length)return;setUploading(true);setError("");try{const urls:string[]=[];for(const f of Array.from(files))urls.push(await uploadOne(f));setForm(prev=>({...prev,gallery:[...prev.gallery,...urls]}));setNotice(`${urls.length} image(s) uploaded to GitHub.`);}catch(e){setError(e instanceof Error?e.message:"Gallery upload failed");}finally{setUploading(false);}};
   const save = async (e:React.FormEvent) => {e.preventDefault();setBusy(true);setError("");setNotice("");try{
