@@ -10,7 +10,6 @@ export type ProjectRecord = {
   category: string;
   year: number;
   services: string;
-  coverUrl: string;
   gallery: string[];
   status: ProjectStatus;
   sortOrder: number;
