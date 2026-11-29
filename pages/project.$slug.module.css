@@ -17,15 +17,16 @@
 .galleryCarousel:before,.galleryCarousel:after{position:absolute;z-index:4;pointer-events:none;font-family:var(--font-family-display);color:rgba(237,41,41,.78);text-shadow:0 0 20px rgba(237,41,41,.18)}
 .galleryCarousel:before{content:"✳";top:3%;left:1.5%;font-size:25px;animation:gallerySpin 14s linear infinite}
 .galleryCarousel:after{content:"✦";right:1.5%;bottom:18%;font-size:19px;animation:galleryFloat 4.8s ease-in-out infinite}
-.gallerySwiper{width:100%;overflow:visible;padding:36px 0 42px;perspective:1400px;touch-action:pan-y}
-.gallerySlide{width:min(72%,900px);height:min(62vh,650px);min-height:320px;display:flex;align-items:center;justify-content:center;transition:z-index .2s}
+.gallerySwiper{width:100%;overflow:visible;padding:46px 0 50px;perspective:1900px;touch-action:pan-y}
+.gallerySlide{width:min(64%,820px);height:min(64vh,680px);min-height:320px;display:flex;align-items:center;justify-content:center;overflow:visible;transition:z-index .2s;cursor:grab}
+.gallerySlide:active{cursor:grabbing}
 .gallerySlide:hover{z-index:20!important}
-.galleryCard{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:visible;background:transparent;border:0;box-shadow:none;transform:scale(.86);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-:global(.swiper-slide-active) .galleryCard{transform:scale(1)}
-.galleryImage{position:relative;z-index:1;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;padding:0;border:0;border-radius:11px;opacity:0;transform:scale(.985);filter:none;box-shadow:none;transition:opacity .4s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.18,.75,.22,1),box-shadow .4s,border-radius .4s}
-.galleryImage[data-loaded="true"]{opacity:1;transform:scale(1)}
+.galleryImage{position:relative;z-index:1;display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;padding:0;border:0;border-radius:12px;outline:2px solid transparent;outline-offset:2px;opacity:.66;transform:scale(.88);filter:blur(3px) grayscale(1) saturate(.18) brightness(.58);box-shadow:none;transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.18,.75,.22,1),filter .45s,outline-color .35s,box-shadow .4s}
+.galleryImage[data-loaded="true"]{opacity:.66}
 .galleryImage[data-error="true"]{opacity:.25}
-.gallerySlide:hover .galleryImage[data-loaded="true"]{z-index:3;transform:scale(1.055);border-radius:11px;box-shadow:0 0 0 2px #ed2929,0 20px 56px rgba(0,0,0,.38)}
+:global(.swiper-slide-active) .galleryImage{z-index:3;opacity:1;transform:scale(1);filter:none;outline-color:#ed2929;box-shadow:0 0 0 2px rgba(237,41,41,.12),0 18px 52px rgba(0,0,0,.38)}
+:global(.swiper-slide-active) .galleryImage[data-loaded="true"]{opacity:1}
+:global(.swiper-slide-active) .galleryImage:hover{transform:scale(1.055);outline-color:#ff3434;box-shadow:0 0 0 3px rgba(237,41,41,.16),0 24px 62px rgba(0,0,0,.48)}
 .carouselControls{display:flex;align-items:center;gap:18px;padding:0 2px 20px;color:#8b847c;font:600 8px var(--font-family-display);letter-spacing:1.4px}
 .carouselHint{white-space:nowrap}
 .carouselProgress{height:2px;flex:1;background:#302b27;overflow:hidden}
@@ -50,6 +51,6 @@
 @keyframes galleryFloat{0%,100%{transform:translateY(0) rotate(0deg);opacity:.65}50%{transform:translateY(-12px) rotate(22deg);opacity:1}}
 @keyframes backdropIn{from{opacity:0}to{opacity:1}}
 @keyframes modalIn{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@media(max-width:900px){.meta{gap:30px}.content{padding-left:5vw;padding-right:5vw}.modalContent .meta{gap:24px}.gallerySlide{width:82%;height:min(58vh,560px)}}
-@media(max-width:650px){.header{height:66px;padding:0 5vw}.headerMeta{display:none}.headerRight{gap:0}.closeButton{gap:7px;padding:7px 8px 7px 10px}.closeButton kbd{display:none}.content{padding:55px 6vw}.meta{grid-template-columns:1fr;gap:15px}.galleryHeading{margin-bottom:16px}.gallerySwiper{padding:22px 0 28px}.gallerySlide{width:88%;height:54vh;min-height:280px}.galleryCard{transform:scale(.9)}.carouselControls{gap:10px}.carouselHint{font-size:7px}.next{gap:20px;align-items:flex-start;flex-direction:column}.content h1{font-size:54px}.modalBackdrop{padding:0;align-items:stretch}.modalWindow{width:100%;height:100%;max-height:100%;border:0}.modalHeader{height:60px;min-height:60px;padding:0 5vw}.modalContent{padding:82px 6vw 48px}.modalContent h1{font-size:clamp(42px,12vw,60px)}.modalContent .meta{grid-template-columns:1fr;gap:15px}.modalContent .next{gap:18px;align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){.content h1,.description,.modalContent h1{animation:none}.galleryCard,.galleryImage,.carouselProgress span{transition:none}.modalBackdrop,.modalWindow{animation:none}.galleryCarousel:before,.galleryCarousel:after{animation:none}.closeButton{transition:none}}
+@media(max-width:900px){.meta{gap:30px}.content{padding-left:5vw;padding-right:5vw}.modalContent .meta{gap:24px}.gallerySlide{width:76%;height:min(58vh,560px)}}
+@media(max-width:650px){.header{height:66px;padding:0 5vw}.headerMeta{display:none}.headerRight{gap:0}.closeButton{gap:7px;padding:7px 8px 7px 10px}.closeButton kbd{display:none}.content{padding:55px 6vw}.meta{grid-template-columns:1fr;gap:15px}.galleryHeading{margin-bottom:16px}.gallerySwiper{padding:22px 0 28px}.gallerySlide{width:86%;height:54vh;min-height:280px}.galleryImage{border-radius:9px;filter:blur(2px) grayscale(1) saturate(.2) brightness(.62)}.carouselControls{gap:10px}.carouselHint{font-size:7px}.next{gap:20px;align-items:flex-start;flex-direction:column}.content h1{font-size:54px}.modalBackdrop{padding:0;align-items:stretch}.modalWindow{width:100%;height:100%;max-height:100%;border:0}.modalHeader{height:60px;min-height:60px;padding:0 5vw}.modalContent{padding:82px 6vw 48px}.modalContent h1{font-size:clamp(42px,12vw,60px)}.modalContent .meta{grid-template-columns:1fr;gap:15px}.modalContent .next{gap:18px;align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.content h1,.description,.modalContent h1{animation:none}.galleryImage,.carouselProgress span{transition:none}.modalBackdrop,.modalWindow{animation:none}.galleryCarousel:before,.galleryCarousel:after{animation:none}.closeButton{transition:none}}

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -17,6 +17,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   const project = getPublishedProjects().find(p => p.slug === slug);
   const gallery = project?.gallery ?? [];
   const [currentSlide, setCurrentSlide] = useState(0);
+  const swiperRef = useRef<SwiperInstance | null>(null);
 
   const closeProject = useCallback(() => {
     if (isModal) navigate(-1);
@@ -83,19 +84,18 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
           spaceBetween={-28}
           loop={false}
           rewind={false}
-          mousewheel={{ enabled: true, sensitivity: 1, releaseOnEdges: true }}
+          mousewheel={{ enabled: true, sensitivity: 1.4, thresholdDelta: 20, thresholdTime: 80, releaseOnEdges: true }}
           grabCursor
           slideToClickedSlide
           watchSlidesProgress
           keyboard={{ enabled: true, onlyInViewport: true }}
-          speed={650}
-          coverflowEffect={{ rotate: 10, stretch: -34, depth: 130, modifier: 1, slideShadows: false }}
-          onSwiper={(swiper) => setCurrentSlide(swiper.realIndex)}
+          speed={520}
+          coverflowEffect={{ rotate: 30, stretch: -58, depth: 270, modifier: 1.15, scale: 0.92, slideShadows: false }}
+          onSwiper={(swiper) => { swiperRef.current = swiper; setCurrentSlide(swiper.realIndex); }}
           onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
         >
           {gallery.map((src, index) => (
-            <SwiperSlide key={index + "-" + src} className={styles.gallerySlide}>
-              <div className={styles.galleryCard}>
+            <SwiperSlide key={index + "-" + src} className={styles.gallerySlide} onMouseEnter={() => swiperRef.current?.slideTo(index, 520)}>
                 <img
                   className={styles.galleryImage}
                   src={getAssetUrl(src)}
@@ -105,7 +105,6 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
                   onLoad={handleImageLoad}
                   onError={handleImageError}
                 />
-              </div>
             </SwiperSlide>
           ))}
         </Swiper>
