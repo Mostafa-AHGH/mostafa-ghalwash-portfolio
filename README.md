@@ -28,4 +28,4 @@ npm run dev
 
 ## Deployment
 
-The workflow in `.github/workflows/deploy.yml` builds `dist/` and deploys it to GitHub Pages. Repository Pages source must be set to **GitHub Actions**.
+The workflow in `.github/workflows/deploy.yml` builds `dist/` and deploys it to GitHub Pages. Repository Pages source must be set to **GitHub Actions**. Once enabled, the workflow deploys automatically on every push to main.
