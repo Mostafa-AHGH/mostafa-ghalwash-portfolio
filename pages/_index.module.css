@@ -449,3 +449,67 @@
   .heroImageLoader::after { animation: none; }
   .heroPortraitImage { transition: none; }
 }
+
+
+/* Final hero blend: keep the source photograph full-frame and dissolve its edges into the page. */
+.hero { min-height: min(850px, calc(100svh - 82px)); padding-top: 34px; padding-bottom: 24px; }
+.heroComposition { min-height: clamp(590px, 67vw, 790px); }
+.heroCopy { width: min(64%, 900px); }
+.heroPortrait {
+  right: -7vw;
+  width: min(86vw, 1380px);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.heroPortraitImage {
+  object-fit: contain;
+  object-position: center right;
+  filter: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.08) 12%, #000 36%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.08) 12%, #000 36%, #000 100%);
+}
+.heroPortrait::after {
+  background:
+    linear-gradient(90deg, #090909 0%, rgba(9,9,9,.82) 13%, rgba(9,9,9,.24) 38%, transparent 62%),
+    linear-gradient(0deg, #090909 0%, transparent 17%, transparent 86%, #090909 100%);
+}
+.heroPhotoCaption { display: none; }
+.page[dir="rtl"] .heroPortrait { right: auto; left: -7vw; }
+.page[dir="rtl"] .heroPortraitImage {
+  object-position: center left;
+  -webkit-mask-image: linear-gradient(270deg, transparent 0%, rgba(0,0,0,.08) 12%, #000 36%, #000 100%);
+  mask-image: linear-gradient(270deg, transparent 0%, rgba(0,0,0,.08) 12%, #000 36%, #000 100%);
+}
+.page[dir="rtl"] .heroPortrait::after {
+  background:
+    linear-gradient(270deg, #090909 0%, rgba(9,9,9,.82) 13%, rgba(9,9,9,.24) 38%, transparent 62%),
+    linear-gradient(0deg, #090909 0%, transparent 17%, transparent 86%, #090909 100%);
+}
+@media(max-width:1100px) {
+  .heroPortrait { right: -10vw; width: 90vw; }
+  .page[dir="rtl"] .heroPortrait { right: auto; left: -10vw; }
+}
+@media(max-width:700px) {
+  .heroComposition { min-height: 690px; }
+  .heroPortrait { right: -9vw; bottom: -14px; width: 112vw; }
+  .heroPortraitImage {
+    object-position: center bottom;
+    -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(0deg, #000 0%, #000 80%, transparent 100%);
+  }
+  .heroPortrait::after {
+    background:
+      linear-gradient(0deg, #090909 0%, rgba(9,9,9,.08) 14%, transparent 38%, #090909 100%),
+      linear-gradient(90deg, #090909 0%, transparent 22%, transparent 90%, #090909 100%);
+  }
+  .page[dir="rtl"] .heroPortrait { right: auto; left: -9vw; }
+  .page[dir="rtl"] .heroPortraitImage { object-position: center bottom; }
+  .page[dir="rtl"] .heroPortrait::after {
+    background:
+      linear-gradient(0deg, #090909 0%, rgba(9,9,9,.08) 14%, transparent 38%, #090909 100%),
+      linear-gradient(270deg, #090909 0%, transparent 22%, transparent 90%, #090909 100%);
+  }
+}
