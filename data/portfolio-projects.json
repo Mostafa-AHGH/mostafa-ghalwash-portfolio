@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-29T21:34:53.922Z",
+  "updatedAt": "2026-11-29T22:13:52.907Z",
   "projects": [
     {
       "slug": "suaalplus",
@@ -43,10 +43,11 @@
         "projects/suaalplus/1795987967329-7498165a--.png",
         "projects/suaalplus/1795988004942-57bab94f--.png"
       ],
+      "previewImage": "projects/suaalplus/1795987411772-33821085-comeback-1-.png",
       "status": "published",
       "id": "1",
       "sortOrder": 0,
-      "updatedAt": "2026-11-29T21:34:53.922Z",
+      "updatedAt": "2026-11-29T22:13:52.906Z",
       "createdAt": "2026-11-28T21:54:22.509Z"
     }
   ]
