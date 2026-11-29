@@ -9,7 +9,7 @@ function ProjectTile({ project, index, lang }: { project: ProjectRecord; index: 
   const isAr = lang === "ar";
   const title = isAr && project.titleAr ? project.titleAr : project.titleEn;
   const description = isAr && project.descriptionAr ? project.descriptionAr : project.descriptionEn;
-  const images = [project.coverUrl, ...(project.gallery ?? [])].filter(Boolean).slice(0, 4);
+  const images = (project.gallery ?? []).filter(Boolean).slice(0, 4);
   return <article className={styles.project} style={{ "--card-index": index } as React.CSSProperties}>
     <Link to={`/project/${project.slug}`} className={styles.projectLink} aria-label={`Open ${title}`}>
       <div className={styles.mosaic}>
