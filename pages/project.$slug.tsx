@@ -1,7 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
-import type { Swiper as SwiperInstance } from "swiper";
 import { A11y, EffectCoverflow, Keyboard, Mousewheel } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
@@ -17,7 +16,6 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   const project = getPublishedProjects().find(p => p.slug === slug);
   const gallery = project?.gallery ?? [];
   const [currentSlide, setCurrentSlide] = useState(0);
-  const swiperRef = useRef<SwiperInstance | null>(null);
 
   const closeProject = useCallback(() => {
     if (isModal) navigate(-1);
@@ -91,11 +89,11 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
           keyboard={{ enabled: true, onlyInViewport: true }}
           speed={520}
           coverflowEffect={{ rotate: 30, stretch: -58, depth: 270, modifier: 1.15, scale: 0.92, slideShadows: false }}
-          onSwiper={(swiper) => { swiperRef.current = swiper; setCurrentSlide(swiper.realIndex); }}
+          onSwiper={(swiper) => setCurrentSlide(swiper.realIndex)}
           onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
         >
           {gallery.map((src, index) => (
-            <SwiperSlide key={index + "-" + src} className={styles.gallerySlide} onMouseEnter={() => swiperRef.current?.slideTo(index, 520)}>
+            <SwiperSlide key={index + "-" + src} className={styles.gallerySlide}>
                 <img
                   className={styles.galleryImage}
                   src={getAssetUrl(src)}
