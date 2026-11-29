@@ -7,8 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "predev": "node scripts/assemble-hero.cjs",
-    "prebuild": "node scripts/assemble-hero.cjs"
+    "predev": "node scripts/assemble-hero.cjs"
   },
   "dependencies": {
     "react": "19.2.1",
