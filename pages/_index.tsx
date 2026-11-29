@@ -20,8 +20,6 @@ function ProjectTile({ project, index, lang }: { project: ProjectRecord; index: 
         <span className={styles.previewIndex}>{String(index + 1).padStart(2, "0")} <b>/</b> SELECTED WORK</span>
         <span className={styles.previewCategory}>{project.category} <i>·</i> {project.year}</span>
         <span className={styles.previewOpen}><span>{isAr ? "استكشف المشروع" : "EXPLORE PROJECT"}</span><b>↗</b></span>
-        <span className={styles.previewSweep} />
-        <span className={styles.previewFrame} />
       </div>
       <div className={styles.projectInfo}>
         <div className={styles.projectMeta}><span>{project.category}</span><span>{project.year}</span></div>
@@ -34,7 +32,6 @@ function ProjectTile({ project, index, lang }: { project: ProjectRecord; index: 
 export default function HomePage() {
   const [lang, setLang] = useState<"en" | "ar">("en");
   const [filter, setFilter] = useState("ALL");
-  const [pointer, setPointer] = useState({ x: 50, y: 20 });
   const projects = getPublishedProjects();
   const isAr = lang === "ar";
   const copy = isAr ? {
@@ -68,7 +65,7 @@ export default function HomePage() {
   const railRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (railRef.current) railRef.current.scrollTo({ left: 0, behavior: "smooth" }); }, [filter]);
 
-  return <main className={styles.page} dir={isAr ? "rtl" : "ltr"} onMouseMove={e => setPointer({ x:(e.clientX/window.innerWidth)*100, y:(e.clientY/window.innerHeight)*100 })} style={{ "--px":pointer.x + "%", "--py":pointer.y + "%" } as React.CSSProperties}>
+  return <main className={styles.page} dir={isAr ? "rtl" : "ltr"} onPointerMove={e => { const rect = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--px", (e.clientX - rect.left) + "px"); e.currentTarget.style.setProperty("--py", (e.clientY - rect.top) + "px"); }}>
     <div className={styles.noise}/>
     <header className={styles.header}><a className={styles.logo} href="#top">MG<span>®</span></a><nav className={styles.nav}><a href="#work">{copy.navWork}</a><a href="#about">{copy.navAbout}</a><a href="#contact">{copy.navContact}</a></nav><div className={styles.headerRight}><button className={styles.lang} onClick={()=>setLang(isAr?"en":"ar")}>{isAr?"EN ↗":"عربي ↗"}</button><span className={styles.available}><i/> {isAr?"متاح لمشاريع جديدة":"AVAILABLE FOR PROJECTS"}</span></div></header>
     <section className={styles.hero} id="top"><div className={styles.heroMeta}><span>01 / 04</span><span>{copy.kicker}</span></div><h1><span className={styles.heroLine}>{copy.heroA}</span><br/><span className={styles.outlineLine}>{copy.heroB}</span><br/><em>{copy.heroC}</em></h1><div className={styles.heroBottom}><p>{copy.intro}</p><a href="#work" className={styles.scroll}>SCROLL TO EXPLORE <b>↓</b></a></div><div className={styles.heroStamp}><span>VISUAL</span><span>THINKER</span><strong>✳</strong></div><div className={styles.heroIndex}>MG® — 2026</div></section>

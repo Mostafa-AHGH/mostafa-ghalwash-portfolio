@@ -13,10 +13,10 @@
 .meta small{color:#ed2929;font:700 9px var(--font-family-display);letter-spacing:1.5px}.meta p{color:#a29b93;font-size:13px;line-height:1.8}
 .galleryHeading{display:flex;justify-content:space-between;border-bottom:1px solid #38332e;padding-bottom:16px;margin-bottom:22px;color:#ed2929;font:700 9px var(--font-family-display);letter-spacing:1.7px}
 .gallery{width:100%;margin:0 0 10px}
-.galleryImage{position:relative;z-index:0;display:block;width:100%;height:auto;max-width:100%;object-fit:contain;background:linear-gradient(105deg,#151515 25%,#28211f 38%,#151515 62%);background-size:220% 100%;animation:imageShimmer 1.45s ease-in-out infinite;opacity:.08;transform:translateY(12px) scale(.99);filter:saturate(.94);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .5s,box-shadow .5s}
-.galleryImage[data-loaded="true"]{opacity:1;transform:translateY(0) scale(1);animation:none;background:#111}
+.galleryImage{position:relative;z-index:0;display:block;width:100%;height:auto;max-width:100%;object-fit:contain;background:#171717;border:1px solid rgba(255,255,255,.045);opacity:0;transform:translateY(8px);filter:saturate(.94);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1),filter .35s,box-shadow .35s}
+.galleryImage[data-loaded="true"]{opacity:1;transform:translateY(0);background:#111}
 .galleryImage[data-error="true"]{opacity:.35;animation:none}
-.galleryImage[data-loaded="true"]:hover{z-index:2;transform:translateY(-6px) scale(1.012);filter:saturate(1.08) contrast(1.03);box-shadow:0 24px 52px rgba(0,0,0,.42)}
+.galleryImage[data-loaded="true"]:hover{z-index:2;transform:translateY(-3px);filter:saturate(1.05) contrast(1.02);box-shadow:0 16px 34px rgba(0,0,0,.32)}
 .noGallery{padding:80px 20px;text-align:center;border:1px dashed #39332f;color:#77716a;font:600 10px var(--font-family-display);letter-spacing:1.5px}
 .next{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #38332e;margin-top:80px;padding-top:25px;font:600 9px var(--font-family-display);letter-spacing:1.3px;color:#827b73}
 .next button{border:0;background:none;color:#f3f0eb;text-decoration:none;font:700 9px var(--font-family-display);letter-spacing:1.3px;cursor:pointer;transition:color .25s}.next button b{font-size:18px;color:#ed2929;margin-left:8px}.next button:hover{color:#ed2929}
@@ -31,7 +31,6 @@
 .modalContent .meta{margin-bottom:46px}
 .modalContent .next{margin-top:60px}
 @keyframes titleIn{from{opacity:0;transform:translateY(35px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes imageShimmer{to{background-position-x:-220%}}
 @keyframes backdropIn{from{opacity:0}to{opacity:1}}
 @keyframes modalIn{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @media(max-width:900px){.meta{gap:30px}.content{padding-left:5vw;padding-right:5vw}.modalContent .meta{gap:24px}}

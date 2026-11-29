@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { MasonryPhotoAlbum } from "react-photo-album";
-import "react-photo-album/masonry.css";
+import { RowsPhotoAlbum } from "react-photo-album";
+import "react-photo-album/rows.css";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
 import styles from "./project.$slug.module.css";
 
-const galleryColumns = (width: number) => width < 560 ? 2 : 3;
+const targetGalleryRowHeight = (width: number) => width < 560 ? 170 : width < 1000 ? 220 : 260;
 
 export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   const { slug = "" } = useParams();
@@ -16,6 +16,12 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   const project = getPublishedProjects().find(p => p.slug === slug);
   const gallery = project?.gallery ?? [];
   const [dimensions, setDimensions] = useState<Record<string, { width: number; height: number }>>({});
+  const pendingDimensions = useRef<Record<string, { width: number; height: number }>>({});
+  const dimensionFrame = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (dimensionFrame.current !== null) window.cancelAnimationFrame(dimensionFrame.current);
+  }, []);
 
   const closeProject = useCallback(() => {
     if (isModal) navigate(-1);
@@ -40,7 +46,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
       window.removeEventListener("keydown", onKeyDown);
       body.style.overflow = previousOverflow;
       body.style.paddingRight = previousPaddingRight;
-      window.scrollTo(0, scrollTop);
+      window.scrollTo({ top: scrollTop, behavior: "instant" });
     };
   }, [isModal, closeProject]);
 
@@ -63,9 +69,22 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     const width = image.naturalWidth;
     const height = image.naturalHeight;
     if (!src || !width || !height) return;
-    setDimensions(current => {
-      if (current[src]?.width === width && current[src]?.height === height) return current;
-      return { ...current, [src]: { width, height } };
+    pendingDimensions.current[src] = { width, height };
+    if (dimensionFrame.current !== null) return;
+    dimensionFrame.current = window.requestAnimationFrame(() => {
+      dimensionFrame.current = null;
+      const updates = pendingDimensions.current;
+      pendingDimensions.current = {};
+      setDimensions(current => {
+        let changed = false;
+        const next = { ...current };
+        for (const [url, size] of Object.entries(updates)) {
+          if (next[url]?.width === size.width && next[url]?.height === size.height) continue;
+          next[url] = size;
+          changed = true;
+        }
+        return changed ? next : current;
+      });
     });
   };
 
@@ -93,7 +112,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     <div className={styles.meta}><div><small>OVERVIEW</small><p>{project.descriptionEn}</p></div><div><small>SERVICES</small><p>{project.services || "—"}</p></div></div>
     <div className={styles.galleryHeading}><span>THE VISUALS</span><span>{String(gallery.length).padStart(2,"0")} FRAMES</span></div>
     {gallery.length > 0
-      ? <div className={styles.gallery}><MasonryPhotoAlbum photos={photos} columns={galleryColumns} spacing={14} componentsProps={{image:{className:styles.galleryImage,onLoad:handleImageLoad,onError:handleImageError,loading:"lazy",decoding:"async"}}}/></div>
+      ? <div className={styles.gallery}><RowsPhotoAlbum photos={photos} targetRowHeight={targetGalleryRowHeight} rowConstraints={{ minPhotos: 2, maxPhotos: 4, singleRowMaxHeight: 360 }} breakpoints={[560, 1000, 1400]} spacing={16} componentsProps={{image:{className:styles.galleryImage,onLoad:handleImageLoad,onError:handleImageError,loading:"lazy",decoding:"async"}}}/></div>
       : <div className={styles.noGallery}>PROJECT VISUALS WILL BE ADDED SOON</div>}
     <div className={styles.next}><span>THANKS FOR LOOKING</span><button type="button" onClick={closeProject}>CLOSE PROJECT <b>×</b></button></div>
   </article> : <div className={styles.message}>PROJECT NOT FOUND</div>;
