@@ -1,11 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { RowsPhotoAlbum } from "react-photo-album";
-import "react-photo-album/rows.css";
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperInstance } from "swiper";
+import { A11y, EffectCoverflow, Keyboard } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/effect-coverflow";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
 import styles from "./project.$slug.module.css";
-
-const targetGalleryRowHeight = (width: number) => width < 560 ? 170 : width < 1000 ? 220 : 260;
 
 export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   const { slug = "" } = useParams();
@@ -15,13 +16,8 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   const isModal = modal && hasBackground;
   const project = getPublishedProjects().find(p => p.slug === slug);
   const gallery = project?.gallery ?? [];
-  const [dimensions, setDimensions] = useState<Record<string, { width: number; height: number }>>({});
-  const pendingDimensions = useRef<Record<string, { width: number; height: number }>>({});
-  const dimensionFrame = useRef<number | null>(null);
-
-  useEffect(() => () => {
-    if (dimensionFrame.current !== null) window.cancelAnimationFrame(dimensionFrame.current);
-  }, []);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const swiperRef = useRef<SwiperInstance | null>(null);
 
   const closeProject = useCallback(() => {
     if (isModal) navigate(-1);
@@ -50,42 +46,8 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     };
   }, [isModal, closeProject]);
 
-  const photos = useMemo(() => gallery.map((src, index) => {
-    const url = getAssetUrl(src);
-    const size = dimensions[url];
-    return {
-      src: url,
-      key: index + "-" + src,
-      alt: (project?.titleEn ?? "Project") + " — visual " + (index + 1),
-      width: size?.width ?? 4,
-      height: size?.height ?? 3,
-    };
-  }), [gallery, dimensions, project?.titleEn]);
-
   const handleImageLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
-    const image = event.currentTarget;
-    image.dataset.loaded = "true";
-    const src = image.currentSrc || image.src;
-    const width = image.naturalWidth;
-    const height = image.naturalHeight;
-    if (!src || !width || !height) return;
-    pendingDimensions.current[src] = { width, height };
-    if (dimensionFrame.current !== null) return;
-    dimensionFrame.current = window.requestAnimationFrame(() => {
-      dimensionFrame.current = null;
-      const updates = pendingDimensions.current;
-      pendingDimensions.current = {};
-      setDimensions(current => {
-        let changed = false;
-        const next = { ...current };
-        for (const [url, size] of Object.entries(updates)) {
-          if (next[url]?.width === size.width && next[url]?.height === size.height) continue;
-          next[url] = size;
-          changed = true;
-        }
-        return changed ? next : current;
-      });
-    });
+    event.currentTarget.dataset.loaded = "true";
   };
 
   const handleImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
@@ -112,7 +74,53 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     <div className={styles.meta}><div><small>OVERVIEW</small><p>{project.descriptionEn}</p></div><div><small>SERVICES</small><p>{project.services || "—"}</p></div></div>
     <div className={styles.galleryHeading}><span>THE VISUALS</span><span>{String(gallery.length).padStart(2,"0")} FRAMES</span></div>
     {gallery.length > 0
-      ? <div className={styles.gallery}><RowsPhotoAlbum photos={photos} targetRowHeight={targetGalleryRowHeight} rowConstraints={{ minPhotos: 2, maxPhotos: 4, singleRowMaxHeight: 360 }} breakpoints={[560, 1000, 1400]} spacing={16} componentsProps={{image:{className:styles.galleryImage,onLoad:handleImageLoad,onError:handleImageError,loading:"lazy",decoding:"async"}}}/></div>
+      ? <div className={styles.galleryCarousel}>
+        <Swiper
+          className={styles.gallerySwiper}
+          modules={[EffectCoverflow, Keyboard, A11y]}
+          effect="coverflow"
+          centeredSlides
+          slidesPerView="auto"
+          spaceBetween={-28}
+          loop={gallery.length >= 4}
+          rewind={gallery.length > 1 && gallery.length < 4}
+          grabCursor
+          slideToClickedSlide
+          watchSlidesProgress
+          keyboard={{ enabled: true, onlyInViewport: true }}
+          speed={650}
+          coverflowEffect={{ rotate: 12, stretch: -22, depth: 150, modifier: 1.05, slideShadows: false }}
+          onSwiper={(swiper) => { swiperRef.current = swiper; setCurrentSlide(swiper.realIndex); }}
+          onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
+        >
+          {gallery.map((src, index) => (
+            <SwiperSlide key={index + "-" + src} className={styles.gallerySlide}>
+              <div className={styles.galleryCard}>
+                <span className={styles.galleryNumber}>{String(index + 1).padStart(2, "0")}</span>
+                <img
+                  className={styles.galleryImage}
+                  src={getAssetUrl(src)}
+                  alt={(project?.titleEn ?? "Project") + " — visual " + (index + 1)}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                  onLoad={handleImageLoad}
+                  onError={handleImageError}
+                />
+                <span className={styles.galleryCardShine} />
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        <div className={styles.carouselControls}>
+          <span className={styles.carouselHint}>DRAG TO EXPLORE</span>
+          <div className={styles.carouselProgress} aria-hidden="true"><span style={{ transform: `scaleX(${(currentSlide + 1) / gallery.length})` }} /></div>
+          <span className={styles.carouselCount}>{String(currentSlide + 1).padStart(2, "0")} <i>/</i> {String(gallery.length).padStart(2, "0")}</span>
+          <div className={styles.carouselArrows}>
+            <button type="button" onClick={() => swiperRef.current?.slidePrev()} aria-label="Previous image">←</button>
+            <button type="button" onClick={() => swiperRef.current?.slideNext()} aria-label="Next image">→</button>
+          </div>
+        </div>
+      </div>
       : <div className={styles.noGallery}>PROJECT VISUALS WILL BE ADDED SOON</div>}
     <div className={styles.next}><span>THANKS FOR LOOKING</span><button type="button" onClick={closeProject}>CLOSE PROJECT <b>×</b></button></div>
   </article> : <div className={styles.message}>PROJECT NOT FOUND</div>;
