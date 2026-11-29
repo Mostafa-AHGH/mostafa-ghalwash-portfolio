@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
-import { A11y, EffectCoverflow, Keyboard } from "swiper/modules";
+import { A11y, EffectCoverflow, Keyboard, Mousewheel } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
@@ -17,7 +17,6 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   const project = getPublishedProjects().find(p => p.slug === slug);
   const gallery = project?.gallery ?? [];
   const [currentSlide, setCurrentSlide] = useState(0);
-  const swiperRef = useRef<SwiperInstance | null>(null);
 
   const closeProject = useCallback(() => {
     if (isModal) navigate(-1);
@@ -77,26 +76,26 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
       ? <div className={styles.galleryCarousel}>
         <Swiper
           className={styles.gallerySwiper}
-          modules={[EffectCoverflow, Keyboard, A11y]}
+          modules={[EffectCoverflow, Keyboard, Mousewheel, A11y]}
           effect="coverflow"
           centeredSlides
           slidesPerView="auto"
           spaceBetween={-28}
-          loop={gallery.length >= 4}
-          rewind={gallery.length > 1 && gallery.length < 4}
+          loop={false}
+          rewind={false}
+          mousewheel={{ enabled: true, sensitivity: 1, releaseOnEdges: true }}
           grabCursor
           slideToClickedSlide
           watchSlidesProgress
           keyboard={{ enabled: true, onlyInViewport: true }}
           speed={650}
-          coverflowEffect={{ rotate: 12, stretch: -22, depth: 150, modifier: 1.05, slideShadows: false }}
-          onSwiper={(swiper) => { swiperRef.current = swiper; setCurrentSlide(swiper.realIndex); }}
+          coverflowEffect={{ rotate: 10, stretch: -34, depth: 130, modifier: 1, slideShadows: false }}
+          onSwiper={(swiper) => setCurrentSlide(swiper.realIndex)}
           onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
         >
           {gallery.map((src, index) => (
             <SwiperSlide key={index + "-" + src} className={styles.gallerySlide}>
               <div className={styles.galleryCard}>
-                <span className={styles.galleryNumber}>{String(index + 1).padStart(2, "0")}</span>
                 <img
                   className={styles.galleryImage}
                   src={getAssetUrl(src)}
@@ -106,19 +105,14 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
                   onLoad={handleImageLoad}
                   onError={handleImageError}
                 />
-                <span className={styles.galleryCardShine} />
               </div>
             </SwiperSlide>
           ))}
         </Swiper>
         <div className={styles.carouselControls}>
-          <span className={styles.carouselHint}>DRAG TO EXPLORE</span>
+          <span className={styles.carouselHint}>SCROLL OR DRAG TO EXPLORE</span>
           <div className={styles.carouselProgress} aria-hidden="true"><span style={{ transform: `scaleX(${(currentSlide + 1) / gallery.length})` }} /></div>
           <span className={styles.carouselCount}>{String(currentSlide + 1).padStart(2, "0")} <i>/</i> {String(gallery.length).padStart(2, "0")}</span>
-          <div className={styles.carouselArrows}>
-            <button type="button" onClick={() => swiperRef.current?.slidePrev()} aria-label="Previous image">←</button>
-            <button type="button" onClick={() => swiperRef.current?.slideNext()} aria-label="Next image">→</button>
-          </div>
         </div>
       </div>
       : <div className={styles.noGallery}>PROJECT VISUALS WILL BE ADDED SOON</div>}
