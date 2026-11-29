@@ -45,5 +45,5 @@ export default function AdminPage() {
 
 function getImagePath(path:string) {
   if (/^https?:/i.test(path)) return path;
-  return `../${path.replace(/^\/+/, "")}`;
+  return getAssetUrl(path);
 }
