@@ -1,0 +1,28 @@
+{
+  "exportedFrom": "Floot project Mostafa Ghalwash Portfolio",
+  "exportedAt": "2026-11-29",
+  "note": "Portfolio records only. Image URLs still point to the original Floot /_cdn storage and must be copied to the destination host before leaving Floot.",
+  "projects": [
+    {
+      "id": "1",
+      "slug": "suaalplus",
+      "titleEn": "Suaal+ News Agency-Adan",
+      "titleAr": "وكالة سؤال+ الإخبارية",
+      "descriptionEn": "Suaal+ News Agency, based in Aden, Yemen, delivers the latest local updates to the community through fast-paced and engaging visual content. For this project, I used a Collage Art approach to create dynamic designs that reflect the nature of current events and the speed at which news unfolds.",
+      "descriptionAr": "وكالة سؤال+ الإخبارية، ومقرها عدن – اليمن، تهتم بنقل آخر مستجدات الشأن المحلي إلى الشارع العدني من خلال محتوى بصري سريع ومباشر. اعتمدت في المشروع على أسلوب الـCollage Art لتقديم الأخبار بشكل حيوي، يعكس طبيعة الأحداث وسرعة تداولها.",
+      "category": "CAMPAIGN",
+      "year": 2024,
+      "services": "Social media, Key Visual",
+      "coverUrl": "/_cdn/portfolio/28d0dc67-daca-4211-bbfb-0024c4304c3d-FB-cover.png",
+      "gallery": [
+        "/_cdn/portfolio/ccd462a7-e3f1-4c60-8262-af49dd08dcf2-comeback--1-.png",
+        "/_cdn/portfolio/4ab35467-7ca6-433a-b56b-c142a0e51241----.png",
+        "/_cdn/portfolio/d5500199-975f-427f-b26f-a541075bdbe7----------.png"
+      ],
+      "status": "published",
+      "sortOrder": 0,
+      "createdAt": "2026-11-28T21:54:22.509Z",
+      "updatedAt": "2026-11-28T22:13:57.529Z"
+    }
+  ]
+}
