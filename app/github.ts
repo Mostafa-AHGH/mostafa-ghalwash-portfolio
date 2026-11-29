@@ -1,0 +1,123 @@
+import type { PortfolioFile, ProjectRecord } from "./types";
+
+export const REPOSITORY = {
+  owner: "Mostafa-AHGH",
+  name: "mostafa-ghalwash-portfolio",
+  branch: "main",
+  dataPath: "data/portfolio-projects.json",
+};
+
+const API = "https://api.github.com";
+const API_HEADERS = {
+  Accept: "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28",
+};
+
+type GitHubContent = {
+  sha: string;
+  content: string;
+  encoding: string;
+};
+
+function urlFor(path: string) {
+  return path.split("/").map(encodeURIComponent).join("/");
+}
+
+async function request<T>(token: string, path: string, init: RequestInit = {}): Promise<T> {
+  const response = await fetch(`${API}${path}`, {
+    ...init,
+    headers: {
+      ...API_HEADERS,
+      Authorization: `Bearer ${token}`,
+      ...(init.headers ?? {}),
+    },
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = typeof body.message === "string" ? body.message : `GitHub returned ${response.status}`;
+    if (response.status === 401 || response.status === 403) {
+      throw new Error(`GitHub rejected this token or its permissions. Check that it is active and has Contents: Read and write for this repository. (${detail})`);
+    }
+    if (response.status === 409 || response.status === 422) {
+      throw new Error(`GitHub could not save this change. Refresh the project list and try again. (${detail})`);
+    }
+    throw new Error(detail);
+  }
+  return body as T;
+}
+
+function decodeBase64Utf8(value: string) {
+  const binary = atob(value.replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeBase64Utf8(value: string) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+  }
+  return btoa(binary);
+}
+
+async function fileToBase64(file: File) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+  }
+  return btoa(binary);
+}
+
+export async function readPortfolio(token: string): Promise<{ projects: ProjectRecord[]; sha: string }> {
+  const path = `/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${urlFor(REPOSITORY.dataPath)}?ref=${REPOSITORY.branch}`;
+  const file = await request<GitHubContent>(token, path);
+  if (!file.content) throw new Error("The portfolio JSON is empty or larger than GitHub's inline file limit.");
+  const parsed = JSON.parse(decodeBase64Utf8(file.content)) as PortfolioFile;
+  if (!Array.isArray(parsed.projects)) throw new Error("The portfolio JSON does not contain a projects array.");
+  return { projects: parsed.projects, sha: file.sha };
+}
+
+export async function writePortfolio(token: string, sha: string, projects: ProjectRecord[]) {
+  const path = `/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${urlFor(REPOSITORY.dataPath)}`;
+  const content: PortfolioFile = {
+    exportedFrom: "GitHub Portfolio Dashboard",
+    updatedAt: new Date().toISOString(),
+    projects,
+  };
+  const result = await request<{ content?: { sha?: string } }>(token, path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: "Update portfolio projects from dashboard",
+      content: encodeBase64Utf8(JSON.stringify(content, null, 2) + "\n"),
+      sha,
+      branch: REPOSITORY.branch,
+    }),
+  });
+  if (!result.content?.sha) throw new Error("GitHub saved the commit but did not return the updated file SHA.");
+  return result.content.sha;
+}
+
+export async function uploadProjectImage(token: string, slug: string, file: File): Promise<string> {
+  const safeName = file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").slice(-90) || "image";
+  const unique = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${safeName}`;
+  const path = `public/projects/${slug}/${unique}`;
+  const url = `/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${urlFor(path)}`;
+  await request(token, url, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: `Upload portfolio image: ${unique}`,
+      content: await fileToBase64(file),
+      branch: REPOSITORY.branch,
+    }),
+  });
+  return `projects/${slug}/${unique}`;
+}
+
+export async function checkRepositoryAccess(token: string) {
+  await request(token, `/repos/${REPOSITORY.owner}/${REPOSITORY.name}`);
+  return readPortfolio(token);
+}

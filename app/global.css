@@ -1,0 +1,1 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#090909}body{margin:0;background:#090909;color:#f3f0eb;font-family:var(--font-family-base)}button,input,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}::selection{background:#ed2929;color:#fff}a{color:inherit}
