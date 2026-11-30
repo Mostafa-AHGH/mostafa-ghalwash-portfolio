@@ -450,3 +450,14 @@
 @keyframes thoughtPulse{0%,100%{scale:.88;opacity:.65}50%{scale:1.12;opacity:1}}
 @media(max-width:900px){:global(.heroThoughtOrbit){display:none}}
 @media(prefers-reduced-motion:reduce){:global(.heroThoughtOrbit),:global(.heroThoughtOrbit):before,:global(.heroThoughtOrbit):after,:global(.heroThoughtOrbit) i,:global(.heroThoughtOrbit) b{animation:none!important}}
+
+
+/* Hero composition refinement: portrait is the dominant visual; idea orbit belongs to the copy/portrait transition. */
+@media (min-width:901px){
+ .heroBackdrop{width:min(76vw,1160px)!important;right:-5vw!important;height:108%!important;top:auto!important;bottom:0!important;overflow:visible!important}
+ .heroBackdrop :global(.heroPortraitBase){object-fit:contain!important;object-position: right bottom!important;transform:scale(1.62)!important;transform-origin:78% 100%!important}
+ :global(.heroColorLens){inset:0!important}
+ :global(.heroColorLens) img{object-fit:contain!important;object-position:right bottom!important;transform:scale(1.62)!important;transform-origin:78% 100%!important}
+ :global(.heroThoughtOrbit){left:48%!important;top:27%!important;width:clamp(190px,20vw,300px)!important;height:clamp(110px,12vw,175px)!important;opacity:.72;z-index:1!important}
+ .heroContent{z-index:2!important}
+}
