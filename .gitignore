@@ -5,3 +5,4 @@ dist/
 .env
 .env.*
 !.env.example
+data/portfolio-published.generated.json
