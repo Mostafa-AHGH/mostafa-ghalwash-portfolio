@@ -257,23 +257,23 @@ export default function HomePage() {
   const copy = {
 work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJECTS",
     eyebrow:"INDEPENDENT GRAPHIC DESIGNER · EGYPT", heroTop:"I TURN IDEAS INTO", heroAccent:"VISUAL STORIES", heroBottom:"THAT STAY.",
-    intro:"I'm Mostafa Ghalwash, a graphic designer working across visual identities, campaigns, and digital experiences. I turn ideas into clear, bold work with a point of view.",
-    explore:"EXPLORE THE WORK", reel:"A SELECTION OF THE WORK", selected:"Selected projects", selectedSub:"Every project has a story. Here's a selection of ideas turned into visual experiences.",
-    all:"ALL", view:"VIEW PROJECT", aboutEyebrow:"THE THINKING BEHIND THE WORK", aboutTitle:"Design is more than how it looks. It's how an idea speaks.",
-    aboutText:"From understanding the brief and shaping a visual direction to refining every detail, I build design that feels clear, cohesive, and purposeful.",
-    years:"YEARS EXPERIENCE", projects:"CREATIVE PROJECTS", focus:"AREAS OF FOCUS",
-    servicesEyebrow:"WHAT I DO", servicesTitle:"From the first thought to a complete visual presence.",
-    service1:"Visual Identity", service1d:"Building cohesive visual systems that give brands a distinct presence.",
-    service2:"Campaign Design", service2d:"Visual concepts and campaigns that capture attention and communicate clearly.",
-    service3:"Digital Design", service3d:"Social media and digital content designed with a clear purpose.",
-    service4:"Art Direction", service4d:"A visual point of view that brings every element together.",
-    processEyebrow:"THE APPROACH", processTitle:"Every detail has a reason.",
-    step1:"Discover", step1d:"Understand the goal, the audience, and the real challenge.",
-    step2:"Direct", step2d:"Shape the visual direction and choose the right language.",
-    step3:"Design", step3d:"Turn the direction into a complete visual experience.",
-    step4:"Refine", step4d:"Polish every detail until everything feels in place.",
-    contactEyebrow:"HAVE AN IDEA?", contactTitle:"LET'S MAKE IT REAL.", contactButton:"START A PROJECT",
-    footer:"MADE WITH CURIOSITY & INTENT.", scroll:"SCROLL TO EXPLORE"
+    intro:"I’m Mostafa Ghalwash, a graphic designer with 4+ years of experience across branding, visual identity, advertising, and digital content. I turn briefs into clear visual directions — balancing the idea, the audience, and the details that make a brand recognisable.",
+    explore:"EXPLORE THE WORK", reel:"A SELECTION OF MY WORK", selected:"Selected projects", selectedSub:"A mix of identities, campaigns, and digital work shaped around different brands, audiences, and ideas.",
+    all:"ALL", view:"VIEW PROJECT", aboutEyebrow:"A LITTLE ABOUT MY APPROACH", aboutTitle:"Good design starts before the first pixel.",
+    aboutText:"I’m a graphic designer with 4+ years of experience working across different industries, from real estate and construction to food, technology, media, and cosmetics. I enjoy exploring different visual styles, but I don’t believe in forcing one look onto every brand. I start by understanding the brief, the audience, and what the business needs to communicate — then turn that into a clear visual direction. I care about the thinking behind the work as much as the craft, consistency, and details that bring it to life.",
+    years:"YEARS OF EXPERIENCE", projects:"SELECTED PROJECTS", focus:"INDUSTRIES WORKED ACROSS",
+    servicesEyebrow:"WHAT I BRING TO THE TABLE", servicesTitle:"One brief. The right visual language.",
+    service1:"Brand Identity & Visual Systems", service1d:"Creating distinctive identities and flexible visual systems that stay consistent across every touchpoint.",
+    service2:"Campaigns & Advertising", service2d:"Turning a message into a strong visual idea, then shaping it into clear, memorable campaign creative.",
+    service3:"Social Media & Digital Content", service3d:"Designing platform-aware content that connects with its audience while keeping the brand recognisable.",
+    service4:"Art Direction", service4d:"Setting the visual tone and bringing composition, imagery, typography, and details together as one story.",
+    processEyebrow:"HOW I WORK", processTitle:"Think it through. Make it matter.",
+    step1:"Understand", step1d:"Get to the heart of the brief, the audience, and the message that needs to land.",
+    step2:"Find the angle", step2d:"Explore the right concept, visual style, and creative direction for the brand.",
+    step3:"Build", step3d:"Translate the idea into considered layouts, imagery, typography, and a coherent visual system.",
+    step4:"Refine", step4d:"Fine-tune the details, strengthen consistency, and make sure every element earns its place.",
+    contactEyebrow:"HAVE A PROJECT IN MIND?", contactTitle:"LET’S GIVE IT A POINT OF VIEW.", contactButton:"TELL ME ABOUT IT",
+    footer:"THOUGHT THROUGH. BUILT WITH INTENT.", scroll:"SCROLL TO EXPLORE"
   };
 
   useEffect(() => {
@@ -310,17 +310,17 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
           <CursorColorPortrait src={getAssetUrl("hero/mostafa-hero.webp")} />
           <span className={styles.heroPortraitStamp}>MG<sup>®</sup></span>
           <span className={styles.heroPortraitHint}>HOVER TO REVEAL COLOR <i /></span>
-          <span className={styles.heroPortraitSide}>THE HUMAN BEHIND THE VISUALS</span>
+          <span className={styles.heroPortraitSide}>THE THINKING BEHIND THE VISUALS</span>
         </div>
 
-        <div className={styles.heroCopy} ref={heroCopyRef}>
-          <p className={styles.heroEyebrow}><i /> GRAPHIC DESIGNER / VISUAL THINKER</p>
+        <div className={styles.heroCopy}>
+          <p className={styles.heroEyebrow}><i /> GRAPHIC DESIGNER / VISUAL PROBLEM SOLVER</p>
           <h1 className={styles.heroTitle}>
             <span>Ideas</span>
             <span>into <em>impact.</em></span>
           </h1>
           <p className={styles.heroDescription}>
-            I'm Mostafa Ghalwash — shaping bold visual identities, campaigns, and digital experiences that give ideas a presence.
+            I’m Mostafa Ghalwash — a graphic designer with 4+ years of experience turning briefs into distinctive brand identities, campaign visuals, and digital content.
           </p>
           <div className={styles.heroActions}>
             <a href="#social-media" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
@@ -335,47 +335,47 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
       </div>
     </section>
 
-    <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>IDEAS INTO IMPACT <b><SparkIcon /></b> STRATEGY / DESIGN / DETAIL <b><SparkIcon /></b> MG® <b><SparkIcon /></b></span>)}</div></div>
+    <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>THINKING INTO VISUALS <b><SparkIcon /></b> CONCEPT / CRAFT / DETAIL <b><SparkIcon /></b> MG® <b><SparkIcon /></b></span>)}</div></div>
 
     <section className={styles.work} id="social-media">
       <div className={styles.sectionIntro} data-reveal>
         <div><span className={styles.eyebrow}>01 / SOCIAL MEDIA</span><h2>Social stories<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
-        <p>Campaigns, content systems, and social-first visual directions built to make brands stand out.</p>
+        <p>Social-first visuals and connected content that keep the message clear, the brand consistent, and the audience engaged.</p>
       </div>
       {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>NEW SOCIAL WORK IS ON THE WAY.</div>}
     </section>
 
     <section className="keyVisualSection" id="key-visuals">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>02 / KEY VISUALS</span><h2>One idea.<br/><em>One visual world.</em></h2><p>Campaign visuals built around one strong central idea.</p></div>
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>02 / KEY VISUALS</span><h2>One idea.<br/><em>One visual world.</em></h2><p>Concept-led campaign visuals built around one clear idea and a strong visual hook.</p></div>
       {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>KEY VISUAL PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
     </section>
 
     <section className="brandingSection" id="branding">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / BRANDING</span><h2>Built to be<br/><em>recognised.</em></h2><p>Distinct identities, systems, and visual languages with a life beyond the logo.</p></div>
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / BRANDING</span><h2>Built to be<br/><em>recognised.</em></h2><p>Distinctive identities and flexible visual systems designed to work consistently beyond the logo.</p></div>
       {brandingProjects.length ? <BrandingGrid projects={brandingProjects}/> : <div className="emptyWork" data-reveal>BRAND IDENTITY PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
     </section>
 
     <section className={styles.about} id="about">
-      <div className={styles.aboutLabel} data-reveal><span>02 / {copy.about}</span><b>MG®</b></div>
+      <div className={styles.aboutLabel} data-reveal><span>04 / {copy.about}</span><b>MG®</b></div>
       <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{copy.years}</small></div><div><strong>{projects.length.toString().padStart(2, "0")}<span>+</span></strong><small>{copy.projects}</small></div><div><strong>∞</strong><small>{copy.focus}</small></div></div></div></div>
     </section>
 
     <section className={styles.services}>
-      <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>03 / {copy.servicesEyebrow}</span><h2>{copy.servicesTitle}</h2></div><span className={styles.sectionMark}><SparkIcon /></span></div>
+      <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>05 / {copy.servicesEyebrow}</span><h2>{copy.servicesTitle}</h2></div><span className={styles.sectionMark}><SparkIcon /></span></div>
       <div className={styles.serviceList}>
         {[{n:"01",t:copy.service1,d:copy.service1d},{n:"02",t:copy.service2,d:copy.service2d},{n:"03",t:copy.service3,d:copy.service3d},{n:"04",t:copy.service4,d:copy.service4d}].map(item => <div className={styles.serviceRow} key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p><b><ArrowIcon /></b></div>)}
       </div>
     </section>
 
     <section className={styles.process}>
-      <div className={styles.processHead} data-reveal><span className={styles.eyebrow}>04 / {copy.processEyebrow}</span><h2>{copy.processTitle}</h2></div>
+      <div className={styles.processHead} data-reveal><span className={styles.eyebrow}>06 / {copy.processEyebrow}</span><h2>{copy.processTitle}</h2></div>
       <div className={styles.processSteps}>
         {[{n:"01",t:copy.step1,d:copy.step1d},{n:"02",t:copy.step2,d:copy.step2d},{n:"03",t:copy.step3,d:copy.step3d},{n:"04",t:copy.step4,d:copy.step4d}].map(item => <article key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p></article>)}
       </div>
     </section>
 
     <footer className={styles.footer} id="contact">
-      <div className={styles.footerTop}><span className={styles.eyebrow}>05 / {copy.contactEyebrow}</span><span>LET'S CREATE SOMETHING DISTINCT</span></div>
+      <div className={styles.footerTop}><span className={styles.eyebrow}>07 / {copy.contactEyebrow}</span><span>LET’S MAKE SOMETHING THAT FEELS RIGHT</span></div>
       <h2>{copy.contactTitle}</h2>
       <a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.contactButton}<b><ArrowIcon /></b></a>
       <div className={styles.footerBottom}><a className={styles.logo} href="#top">MG<span>®</span></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN <ArrowIcon /></Link></div>
