@@ -67,6 +67,23 @@ export default function HomePage() {
 
   const railRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (railRef.current) railRef.current.scrollTo({ left: 0, behavior: "smooth" }); }, [filter]);
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const handleWheel = (event: WheelEvent) => {
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      const maxScroll = rail.scrollWidth - rail.clientWidth;
+      const atStart = rail.scrollLeft <= 1;
+      const atEnd = rail.scrollLeft >= maxScroll - 1;
+      const canScrollRail = maxScroll > 1 && (delta > 0 ? !atEnd : delta < 0 ? !atStart : false);
+      if (!canScrollRail) return;
+      event.preventDefault();
+      event.stopPropagation();
+      rail.scrollLeft += delta * 1.35;
+    };
+    rail.addEventListener("wheel", handleWheel, { passive: false });
+    return () => rail.removeEventListener("wheel", handleWheel);
+  }, [visibleProjects.length, filter]);
 
   return <main className={styles.page} dir={isAr ? "rtl" : "ltr"} onPointerMove={e => { const rect = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--px", (e.clientX - rect.left) + "px"); e.currentTarget.style.setProperty("--py", (e.clientY - rect.top) + "px"); }}>
     <div className={styles.noise}/>
@@ -103,7 +120,7 @@ export default function HomePage() {
       <div className={styles.heroIndex}>MG® — 2026</div>
     </section>
     <div className={styles.ticker} aria-hidden="true"><div>{Array.from({length:4}).map((_,i)=><span key={i}>STRATEGY <b>✳︎</b> DESIGN <b>✳︎</b> IMPACT <b>✳︎</b> {isAr?"فكرة · شكل · أثر":"IDEA · FORM · IMPACT"} <b>✳︎</b></span>)}</div></div>
-    <section className={styles.work} id="work"><span className={styles.workGlowMark} aria-hidden="true">✧</span><div className={styles.sectionHead} data-reveal><div><span className={styles.eyebrow}>02 / THE PORTFOLIO</span><h2>{copy.selected}<sup>({String(projects.length).padStart(2,"0")})</sup></h2></div><p>{copy.selectedSub}</p></div><div className={styles.filterRow}><div className={styles.filters}>{categories.map(c=><button key={c} className={filter===c?styles.activeFilter:""} onClick={()=>setFilter(c)}>{c}</button>)}</div><span className={styles.railHint}><i/>{copy.railHint}</span></div><div className={styles.railViewport} ref={railRef} dir="ltr" onWheel={e=>{const el=e.currentTarget;const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;const max=el.scrollWidth-el.clientWidth;const atStart=el.scrollLeft<=1;const atEnd=el.scrollLeft>=max-1;const canMove=delta>0?!atEnd:delta<0?!atStart:false;if(delta!==0&&max>0&&canMove){e.preventDefault();el.scrollLeft+=delta*1.35;}}}>{visibleProjects.length===0?<p className={styles.emptyState}>{isAr?"مفيش مشاريع منشورة حاليًا.":"NO PUBLISHED PROJECTS YET."}</p>:<div className={styles.railTrack} key={filter}>{visibleProjects.map((p,i)=><ProjectTile key={p.id} project={p} index={i} lang={lang}/>)}</div>}</div><div className={styles.railFooter}><span>SCROLL HORIZONTALLY ↔︎</span><span>{String(visibleProjects.length).padStart(2,"0")} PROJECTS / {filter}</span></div></section>
+    <section className={styles.work} id="work"><span className={styles.workGlowMark} aria-hidden="true">✧</span><div className={styles.sectionHead} data-reveal><div><span className={styles.eyebrow}>02 / THE PORTFOLIO</span><h2>{copy.selected}<sup>({String(projects.length).padStart(2,"0")})</sup></h2></div><p>{copy.selectedSub}</p></div><div className={styles.filterRow}><div className={styles.filters}>{categories.map(c=><button key={c} className={filter===c?styles.activeFilter:""} onClick={()=>setFilter(c)}>{c}</button>)}</div><span className={styles.railHint}><i/>{copy.railHint}</span></div><div className={styles.railViewport} ref={railRef} dir="ltr">{visibleProjects.length===0?<p className={styles.emptyState}>{isAr?"مفيش مشاريع منشورة حاليًا.":"NO PUBLISHED PROJECTS YET."}</p>:<div className={styles.railTrack} key={filter}>{visibleProjects.map((p,i)=><ProjectTile key={p.id} project={p} index={i} lang={lang}/>)}</div>}</div><div className={styles.railFooter}><span>SCROLL HORIZONTALLY ↔︎</span><span>{String(visibleProjects.length).padStart(2,"0")} PROJECTS / {filter}</span></div></section>
     <section className={styles.about} id="about" data-reveal><div className={styles.aboutLabel}>03 / A LITTLE ABOUT ME</div><div className={styles.aboutBody}><h2>{copy.about}</h2><p>{copy.aboutSub}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{isAr?"سنوات خبرة":"YEARS OF EXPERIENCE"}</small></div><div><strong>30<span>+</span></strong><small>{isAr?"مشروع إبداعي":"CREATIVE PROJECTS"}</small></div><div><strong>∞</strong><small>{isAr?"أفكار لسه جاية":"IDEAS TO COME"}</small></div></div></div></section>
     <footer className={styles.footer} id="contact"><span className={styles.eyebrow}>04 / LET'S TALK</span><h2>{copy.contact}</h2><a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.email} <b>↗︎</b></a><div className={styles.footerBottom}><a className={styles.logo} href="#top">MG<span>®</span></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN ↗︎</Link></div></footer>
   </main>;
