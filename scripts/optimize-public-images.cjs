@@ -27,6 +27,15 @@ async function main() {
   fs.rmSync(projectOutputRoot, { recursive: true, force: true });
   fs.mkdirSync(projectOutputRoot, { recursive: true });
 
+  const assetsSource = path.join(sourceRoot, "assets");
+  if (fs.existsSync(assetsSource)) {
+    fs.cpSync(assetsSource, path.join(outputRoot, "assets"), { recursive: true });
+  }
+  const heroSource = path.join(sourceRoot, "hero", "mostafa-hero.webp");
+  if (!fs.existsSync(heroSource)) throw new Error("The optimized hero portrait is missing.");
+  fs.mkdirSync(path.join(outputRoot, "hero"), { recursive: true });
+  fs.copyFileSync(heroSource, path.join(outputRoot, "hero", "mostafa-hero.webp"));
+
   let sourceBytes = 0;
   let outputBytes = 0;
   let converted = 0;
