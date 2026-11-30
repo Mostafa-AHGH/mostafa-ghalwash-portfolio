@@ -520,3 +520,30 @@
 @media(max-width:900px){
  :global(.heroThoughtOrbit){display:none!important}
 }
+
+
+/* Hero fix: keep the portrait at its natural contain scale and let the idea orbit sit outside the frame. */
+@media (min-width:901px){
+ .heroBackdrop{
+   overflow:visible!important;
+ }
+ .heroBackdrop>img.heroPortraitBase{
+   object-fit:contain!important;
+   object-position:center top!important;
+   transform:none!important;
+   transform-origin:center top!important;
+ }
+ :global(.heroColorLens){
+   overflow:visible!important;
+ }
+ :global(.heroColorLens) img{
+   object-fit:contain!important;
+   object-position:center top!important;
+   transform:none!important;
+   transform-origin:center top!important;
+ }
+ :global(.heroThoughtOrbit){
+   overflow:visible!important;
+   inset:-19px!important;
+ }
+}
