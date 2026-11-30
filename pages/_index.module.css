@@ -411,3 +411,14 @@
  .heroContent:before{content:"";position:absolute;z-index:-1;left:-8%;top:35%;width:115%;height:58%;background:radial-gradient(ellipse,rgba(237,41,41,.12),transparent 70%);pointer-events:none}
 }
 @media(max-width:900px){:global(.heroColorLens){display:none}}
+
+
+/* Hero desktop corrections: use a real data hook for the pointer lens and keep lighting behind copy. */
+@media(min-width:901px){
+ .heroBackdrop:before{display:none!important;content:none!important}
+ .heroBackdrop:after{background:linear-gradient(90deg,#090909 0%,rgba(9,9,9,.68) 15%,rgba(9,9,9,.18) 48%,transparent 78%)!important}
+ .heroBackdrop :global(.heroPortraitBase){filter:grayscale(1) contrast(1.06) drop-shadow(0 18px 55px rgba(0,0,0,.32))!important}
+ :global(.heroColorLens){clip-path:circle(var(--lens-size,0px) at var(--lens-x,50%) var(--lens-y,50%))!important;-webkit-clip-path:circle(var(--lens-size,0px) at var(--lens-x,50%) var(--lens-y,50%))!important}
+ .heroContent:before{z-index:0!important;left:-10%;top:28%;width:110%;height:65%;background:radial-gradient(ellipse at 38% 50%,rgba(237,41,41,.19) 0%,rgba(237,41,41,.075) 34%,transparent 72%)!important;filter:blur(8px)}
+ .heroContent>*{position:relative;z-index:1}
+}
