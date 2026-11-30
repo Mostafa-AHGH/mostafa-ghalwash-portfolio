@@ -906,38 +906,41 @@
 
 
 
-/* Local cursor-tracking fisheye lens for the hero typography. */
+/* Clean, locally aligned magnifier for the hero typography. */
 @media (min-width:651px) and (hover:hover) and (pointer:fine){
   .heroCopy{position:relative}
   .heroCopyLens{
     position:absolute;
     z-index:8;
-    width:236px;
-    height:236px;
+    width:216px;
+    height:216px;
     border-radius:50%;
     overflow:hidden;
     pointer-events:none;
     opacity:0;
-    transition:opacity .22s ease;
-    -webkit-mask-image:radial-gradient(circle, #000 0 58%, transparent 76%);
-    mask-image:radial-gradient(circle, #000 0 58%, transparent 76%);
+    transition:opacity .18s ease;
+    background:rgba(9,9,9,.025);
+    box-shadow:0 0 0 1px rgba(243,240,235,.12),0 12px 34px rgba(0,0,0,.12);
+    -webkit-mask-image:radial-gradient(circle,#000 0 68%,transparent 83%);
+    mask-image:radial-gradient(circle,#000 0 68%,transparent 83%);
     will-change:left,top,opacity;
   }
   .heroCopyLensContent{
     position:absolute!important;
-    inset:0 auto auto 0!important;
+    inset:auto!important;
     width:100%!important;
     max-width:none!important;
     height:100%;
     margin:0!important;
     padding:0!important;
-    transform-origin:center center;
+    transform-origin:top left!important;
     transition:none!important;
     pointer-events:none!important;
-    will-change:transform;
+    will-change:left,top,transform;
   }
-  .heroCopyLensContent:hover{transform:none!important}
+  .heroCopyLensContent:hover{transform-origin:top left!important}
   .heroCopyLensContent a{pointer-events:none!important}
+  .heroCopyLensContent .heroCopyLens{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
   .heroCopyLens{display:none!important}
