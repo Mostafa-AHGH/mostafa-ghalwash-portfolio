@@ -515,7 +515,7 @@
 }
 
 /* Smooth, responsive horizontal project browsing. */
-.railViewport { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+.railViewport { scroll-behavior: auto; overscroll-behavior-x: contain; overscroll-behavior-y: auto; touch-action: pan-x pan-y; }
 
 
 /* Tall project cards with artwork filling the entire preview area. */
