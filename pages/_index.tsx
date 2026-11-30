@@ -85,7 +85,7 @@ export default function HomePage() {
           <div className={styles.heroPhotoFallback} aria-hidden="true">MG<span>®</span></div>
           <img
             className={styles.heroPortraitImage}
-            src={getAssetUrl("hero/mostafa-hero.webp")}
+            src={getAssetUrl("hero/mostafa-hero.jpg")}
             alt={isAr ? "مصطفى غلواش — مصمم جرافيك" : "Mostafa Ghalwash — Graphic Designer"}
             loading="eager"
             fetchPriority="high"
