@@ -195,7 +195,11 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
         </div>
 
         <div className={styles.heroPortrait}>
+          <div className={styles.heroPortraitOrbit} aria-hidden="true">
+            <i /><i /><i /><b>✳</b>
+          </div>
           <div className={styles.heroPortraitGlow} />
+          <span className={styles.heroPortraitIndex} aria-hidden="true">01</span>
           <img
             className={styles.heroPortraitImage}
             src={getAssetUrl("hero/mostafa-hero.webp")}
@@ -204,6 +208,8 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
             loading="eager"
           />
           <span className={styles.heroPortraitStamp}>MG<sup>®</sup></span>
+          <span className={styles.heroPortraitHint}>HOVER TO REVEAL COLOR <i /></span>
+          <span className={styles.heroPortraitSide}>THE HUMAN BEHIND THE VISUALS</span>
         </div>
 
         <div className={styles.heroCopy}>
