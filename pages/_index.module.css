@@ -516,3 +516,19 @@
 
 /* Smooth, responsive horizontal project browsing. */
 .railViewport { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+
+
+/* Taller portfolio artwork previews for clearer, more immersive project cards. */
+.work .previewStage {
+  height: 1350px;
+  aspect-ratio: auto;
+}
+.work .previewImage {
+  object-fit: contain;
+  background: #111;
+}
+@media (max-width: 700px) {
+  .work .previewStage {
+    height: min(1350px, 110vh);
+  }
+}
