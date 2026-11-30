@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T01:41:22.801Z",
+  "updatedAt": "2026-11-30T01:42:03.819Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -77,6 +77,33 @@
       "createdAt": "2026-11-28T21:54:22.509Z"
     },
     {
+      "slug": "core-academy",
+      "titleEn": "Core Academy",
+      "titleAr": "أكاديمية كور – لتعلم البرمجة",
+      "descriptionEn": "A company specializing in programming courses, guiding learners from the fundamentals to advanced levels through a structured academic approach. This shaped the project's visual direction, adopting a Modernist style to create a clean, contemporary identity that reflects both technological progress and the platform's educational nature",
+      "descriptionAr": "شركة متخصصة في تقديم كورسات البرمجة، بترافق المتعلم من الأساسيات وحتى المستويات المتقدمة، وفق منهج أكاديمي منظم. انعكس ذلك على التوجه البصري للمشروع من خلال اعتماد أسلوب الـModernism مع  Rim-lights و Glow بأشكال متنوعة، لتقديم هوية عصرية وبسيطة تعكس التطور التقني والطابع التعليمي للمنصة.",
+      "category": "SOCIAL MEDIA",
+      "year": 2025,
+      "services": "Social Media, Art Direction, Creative Thinking",
+      "gallery": [
+        "projects/core-academy/1795999734245-d993c810-4psts2.png",
+        "projects/core-academy/1795999757828-e7024bfa-course-prmt.png",
+        "projects/core-academy/1795999783945-f33c08a8-coursescover.png",
+        "projects/core-academy/1795999808979-eda0e020--.png",
+        "projects/core-academy/1795999832271-33be596a--2025.png",
+        "projects/core-academy/1795999860301-9838df21--.png",
+        "projects/core-academy/1795999887211-e7d2d117--.png",
+        "projects/core-academy/1795999912776-4a1babc7--.png",
+        "projects/core-academy/1795999939085-bdcfb35a--.png"
+      ],
+      "previewImage": "projects/core-academy/1795999783945-f33c08a8-coursescover.png",
+      "status": "published",
+      "id": "b23d8b65-f8cd-462d-b0b8-09631bed448d",
+      "sortOrder": 2,
+      "updatedAt": "2026-11-30T00:52:57.983Z",
+      "createdAt": "2026-11-30T00:52:57.983Z"
+    },
+    {
       "slug": "sergany-market",
       "titleEn": "Sergany – super market",
       "titleAr": "سوبر ماركت السرجاني",
@@ -106,36 +133,9 @@
       "previewImage": "projects/new-project/1795998936124-cf8bb08d--.png",
       "status": "published",
       "id": "f9e9ddb3-ad49-43de-83ba-ef388e616f4b",
-      "sortOrder": 2,
+      "sortOrder": 3,
       "updatedAt": "2026-11-30T00:42:36.549Z",
       "createdAt": "2026-11-30T00:41:54.851Z"
-    },
-    {
-      "slug": "core-academy",
-      "titleEn": "Core Academy",
-      "titleAr": "أكاديمية كور – لتعلم البرمجة",
-      "descriptionEn": "A company specializing in programming courses, guiding learners from the fundamentals to advanced levels through a structured academic approach. This shaped the project's visual direction, adopting a Modernist style to create a clean, contemporary identity that reflects both technological progress and the platform's educational nature",
-      "descriptionAr": "شركة متخصصة في تقديم كورسات البرمجة، بترافق المتعلم من الأساسيات وحتى المستويات المتقدمة، وفق منهج أكاديمي منظم. انعكس ذلك على التوجه البصري للمشروع من خلال اعتماد أسلوب الـModernism مع  Rim-lights و Glow بأشكال متنوعة، لتقديم هوية عصرية وبسيطة تعكس التطور التقني والطابع التعليمي للمنصة.",
-      "category": "SOCIAL MEDIA",
-      "year": 2025,
-      "services": "Social Media, Art Direction, Creative Thinking",
-      "gallery": [
-        "projects/core-academy/1795999734245-d993c810-4psts2.png",
-        "projects/core-academy/1795999757828-e7024bfa-course-prmt.png",
-        "projects/core-academy/1795999783945-f33c08a8-coursescover.png",
-        "projects/core-academy/1795999808979-eda0e020--.png",
-        "projects/core-academy/1795999832271-33be596a--2025.png",
-        "projects/core-academy/1795999860301-9838df21--.png",
-        "projects/core-academy/1795999887211-e7d2d117--.png",
-        "projects/core-academy/1795999912776-4a1babc7--.png",
-        "projects/core-academy/1795999939085-bdcfb35a--.png"
-      ],
-      "previewImage": "projects/core-academy/1795999783945-f33c08a8-coursescover.png",
-      "status": "published",
-      "id": "b23d8b65-f8cd-462d-b0b8-09631bed448d",
-      "sortOrder": 3,
-      "updatedAt": "2026-11-30T00:52:57.983Z",
-      "createdAt": "2026-11-30T00:52:57.983Z"
     },
     {
       "slug": "tds",
