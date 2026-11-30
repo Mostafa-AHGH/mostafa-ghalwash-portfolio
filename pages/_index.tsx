@@ -142,6 +142,113 @@ function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
   </div>;
 }
 
+function CursorColorPortrait({ src }: { src: string }) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const host = canvas?.parentElement;
+    if (!canvas || !host) return;
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
+    const reveal = document.createElement("canvas");
+    const revealCtx = reveal.getContext("2d", { alpha: true });
+    if (!revealCtx) return;
+    const photo = new Image();
+    photo.decoding = "async";
+    photo.src = src;
+    let width = 0, height = 0, dpr = 1, raf = 0, active = false;
+    let x = 0, y = 0, targetX = 0, targetY = 0;
+    let disposed = false;
+
+    const resize = () => {
+      const rect = host.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      reveal.width = canvas.width;
+      reveal.height = canvas.height;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      revealCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const draw = () => {
+      if (disposed || !photo.complete || !photo.naturalWidth || !width || !height) return;
+      const scale = Math.min(width / photo.naturalWidth, height / photo.naturalHeight);
+      const dw = photo.naturalWidth * scale;
+      const dh = photo.naturalHeight * scale;
+      const dx = (width - dw) / 2;
+      const dy = height - dh;
+      ctx.clearRect(0, 0, width, height);
+      ctx.filter = "grayscale(1) contrast(1.08) brightness(.94)";
+      ctx.drawImage(photo, dx, dy, dw, dh);
+      ctx.filter = "none";
+      if (active) {
+        revealCtx.clearRect(0, 0, width, height);
+        revealCtx.globalCompositeOperation = "source-over";
+        revealCtx.filter = "none";
+        revealCtx.drawImage(photo, dx, dy, dw, dh);
+        const radius = Math.min(width, height) * .205;
+        revealCtx.globalCompositeOperation = "destination-in";
+        const gradient = revealCtx.createRadialGradient(x, y, radius * .48, x, y, radius * 1.32);
+        gradient.addColorStop(0, "rgba(255,255,255,1)");
+        gradient.addColorStop(.58, "rgba(255,255,255,.98)");
+        gradient.addColorStop(1, "rgba(255,255,255,0)");
+        revealCtx.fillStyle = gradient;
+        revealCtx.fillRect(0, 0, width, height);
+        revealCtx.globalCompositeOperation = "source-over";
+        ctx.drawImage(reveal, 0, 0, reveal.width, reveal.height, 0, 0, width, height);
+      }
+    };
+
+    const animate = () => {
+      const dx = targetX - x, dy = targetY - y;
+      x += dx * .22;
+      y += dy * .22;
+      draw();
+      if (active && (Math.abs(dx) > .15 || Math.abs(dy) > .15)) raf = window.requestAnimationFrame(animate);
+      else raf = 0;
+    };
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      const rect = canvas.getBoundingClientRect();
+      targetX = event.clientX - rect.left;
+      targetY = event.clientY - rect.top;
+      if (!active) {
+        active = true;
+        x = targetX;
+        y = targetY;
+      }
+      if (!raf) raf = window.requestAnimationFrame(animate);
+    };
+    const onLeave = () => {
+      active = false;
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      draw();
+    };
+    photo.onload = resize;
+    photo.onerror = () => { canvas.dataset.error = "true"; };
+    const observer = new ResizeObserver(resize);
+    observer.observe(host);
+    canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerleave", onLeave);
+    if (photo.complete && photo.naturalWidth) resize();
+    return () => {
+      disposed = true;
+      if (raf) window.cancelAnimationFrame(raf);
+      observer.disconnect();
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerleave", onLeave);
+    };
+  }, [src]);
+
+  return <canvas ref={canvasRef} className={styles.heroPortraitImage} role="img" aria-label="Mostafa Ghalwash" />;
+}
+
 export default function HomePage() {
   const projects = getPublishedProjects();
   const socialProjects = projects.filter(p => p.category.toUpperCase().includes("SOCIAL"));
@@ -200,13 +307,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
           </div>
           <div className={styles.heroPortraitGlow} />
           <span className={styles.heroPortraitIndex} aria-hidden="true">01</span>
-          <img
-            className={styles.heroPortraitImage}
-            src={getAssetUrl("hero/mostafa-hero.webp")}
-            alt="Mostafa Ghalwash"
-            fetchPriority="high"
-            loading="eager"
-          />
+          <CursorColorPortrait src={getAssetUrl("hero/mostafa-hero.webp")} />
           <span className={styles.heroPortraitStamp}>MG<sup>®</sup></span>
           <span className={styles.heroPortraitHint}>HOVER TO REVEAL COLOR <i /></span>
           <span className={styles.heroPortraitSide}>THE HUMAN BEHIND THE VISUALS</span>
