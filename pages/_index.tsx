@@ -257,10 +257,10 @@ export default function HomePage() {
   const copy = {
 work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJECTS",
     eyebrow:"INDEPENDENT GRAPHIC DESIGNER · EGYPT", heroTop:"I TURN IDEAS INTO", heroAccent:"VISUAL STORIES", heroBottom:"THAT STAY.",
-    intro:"I’m Mostafa Ghalwash, a graphic designer with 4+ years of experience across branding, visual identity, advertising, and digital content. I turn briefs into clear visual directions — balancing the idea, the audience, and the details that make a brand recognisable.",
+    intro:"I’m Mostafa Ghalwash, a graphic designer with 3 years of experience across branding, visual identity, advertising, and digital content. I turn briefs into clear visual directions — balancing the idea, the audience, and the details that make a brand recognisable.",
     explore:"EXPLORE THE WORK", reel:"A SELECTION OF MY WORK", selected:"Selected projects", selectedSub:"A mix of identities, campaigns, and digital work shaped around different brands, audiences, and ideas.",
     all:"ALL", view:"VIEW PROJECT", aboutEyebrow:"A LITTLE ABOUT MY APPROACH", aboutTitle:"Good design starts before the first pixel.",
-    aboutText:"I’m a graphic designer with 4+ years of experience working across different industries, from real estate and construction to food, technology, media, and cosmetics. I enjoy exploring different visual styles, but I don’t believe in forcing one look onto every brand. I start by understanding the brief, the audience, and what the business needs to communicate — then turn that into a clear visual direction. I care about the thinking behind the work as much as the craft, consistency, and details that bring it to life.",
+    aboutText:"I’m a graphic designer with 3 years of experience working across different industries, from real estate and construction to food, technology, media, and cosmetics. I enjoy exploring different visual styles, but I don’t believe in forcing one look onto every brand. I start by understanding the brief, the audience, and what the business needs to communicate — then turn that into a clear visual direction. I care about the thinking behind the work as much as the craft, consistency, and details that bring it to life.",
     years:"YEARS OF EXPERIENCE", projects:"SELECTED PROJECTS", focus:"INDUSTRIES WORKED ACROSS",
     servicesEyebrow:"WHAT I BRING TO THE TABLE", servicesTitle:"One brief. The right visual language.",
     service1:"Brand Identity & Visual Systems", service1d:"Creating distinctive identities and flexible visual systems that stay consistent across every touchpoint.",
@@ -320,7 +320,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
             <span>into <em>impact.</em></span>
           </h1>
           <p className={styles.heroDescription}>
-            I’m Mostafa Ghalwash — a graphic designer with 4+ years of experience turning briefs into distinctive brand identities, campaign visuals, and digital content.
+            I’m Mostafa Ghalwash — a graphic designer with 3 years of experience turning briefs into distinctive brand identities, campaign visuals, and digital content.
           </p>
           <div className={styles.heroActions}>
             <a href="#social-media" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
