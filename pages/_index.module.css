@@ -513,3 +513,6 @@
       linear-gradient(270deg, #090909 0%, transparent 22%, transparent 90%, #090909 100%);
   }
 }
+
+/* Smooth, responsive horizontal project browsing. */
+.railViewport { scroll-behavior: smooth; overscroll-behavior-y: contain; }
