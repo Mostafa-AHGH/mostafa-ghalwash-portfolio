@@ -598,3 +598,132 @@
     filter:none!important;
   }
 }
+
+
+/* 2026 editorial hero — single portrait, no lens or duplicate layer */
+.hero{
+  min-height:min(920px,calc(100svh - 78px));
+  padding:0 7vw 26px;
+  display:block;
+  background:#090909;
+  overflow:hidden;
+}
+.hero:before{
+  z-index:-2;
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(237,41,41,.17),transparent 31%),
+    radial-gradient(ellipse at 53% 88%,rgba(243,240,235,.045),transparent 40%),
+    linear-gradient(115deg,#090909 0%,#100e0e 55%,#090909 100%);
+}
+.heroStage{position:relative;min-height:inherit;height:100%;isolation:isolate}
+.heroMeta{
+  position:absolute;top:30px;left:0;right:0;z-index:4;
+  display:flex;justify-content:space-between;gap:20px;
+  color:#827b74;font:700 8px var(--font-family-display);
+  letter-spacing:1.8px;text-transform:uppercase;
+}
+.heroPortrait{
+  position:absolute;z-index:0;right:0;top:0;bottom:0;
+  width:min(57%,820px);display:flex;align-items:flex-end;justify-content:center;
+  pointer-events:none;isolation:isolate;
+}
+.heroPortraitGlow{
+  position:absolute;z-index:-1;width:78%;aspect-ratio:1;right:8%;bottom:7%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(237,41,41,.17) 0%,rgba(237,41,41,.055) 43%,transparent 72%);
+  filter:blur(12px);
+}
+.heroPortraitImage{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 22px 52px rgba(0,0,0,.35));
+  transform:translateY(2%);
+  animation:heroPortraitIn 1.15s cubic-bezier(.2,.7,.2,1) both;
+}
+.heroPortraitStamp{
+  position:absolute;right:4%;bottom:8%;color:rgba(243,240,235,.78);
+  font:800 clamp(17px,2vw,26px)/1 var(--font-family-display);letter-spacing:-2px;
+  transform:rotate(-8deg);text-shadow:0 4px 18px rgba(0,0,0,.4);
+}
+.heroPortraitStamp sup{font-size:.35em;color:var(--red);vertical-align:top;margin-left:2px}
+.heroCopy{
+  position:relative;z-index:2;width:min(68%,790px);
+  padding:clamp(155px,21vh,220px) 0 150px;
+}
+.heroEyebrow{
+  display:flex;align-items:center;gap:11px;margin:0 0 28px;
+  color:#c7c0b8;font:700 9px var(--font-family-display);letter-spacing:2px;
+  animation:heroTextIn .8s .08s both;
+}
+.heroEyebrow i{display:block;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 16px rgba(237,41,41,.8)}
+.heroTitle{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  margin:0;max-width:900px;
+  color:var(--paper);font:800 clamp(76px,9.7vw,146px)/.82 var(--font-family-display);
+  letter-spacing:-.09em;text-transform:uppercase;
+}
+.heroTitle>span:first-child{animation:heroTextIn .85s .16s both}
+.heroTitle>span:last-child{animation:heroTextIn .85s .28s both;white-space:nowrap}
+.heroTitle em{font-style:normal;color:var(--red)}
+.heroDescription{
+  max-width:420px;margin:34px 0 0;color:#aaa39b;
+  font-size:clamp(12px,1.12vw,15px);line-height:1.85;
+  animation:heroTextIn .85s .38s both;
+}
+.heroActions{display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin-top:34px;animation:heroTextIn .85s .48s both}
+.heroPrimary{
+  display:inline-flex;align-items:center;gap:22px;min-height:48px;
+  padding:0 0 0 17px;background:var(--red);color:#fff!important;
+  font:800 8px var(--font-family-display);letter-spacing:1.4px;
+  transition:gap .3s,background .3s,transform .3s;
+}
+.heroPrimary b{display:grid;place-items:center;width:48px;height:48px;background:#f3f0eb;color:#090909;font-size:17px}
+.heroPrimary:hover{gap:30px;background:#ff3939;transform:translateY(-3px)}
+.heroPrimary svg,.heroSecondary svg,.heroBottomLine svg{display:block;width:1em;height:1em}
+.heroSecondary{display:inline-flex;align-items:center;gap:10px;color:#c7c0b8!important;font:700 8px var(--font-family-display);letter-spacing:1.5px;transition:color .25s,gap .25s}
+.heroSecondary:hover{color:var(--red)!important;gap:16px}
+.heroBottomLine{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding-top:17px;border-top:1px solid rgba(243,240,235,.17);
+  color:#77716a;font:700 7px var(--font-family-display);letter-spacing:1.5px;
+}
+.heroBottomLine a{display:inline-flex;align-items:center;gap:10px;color:#c7c0b8!important;transition:color .25s}
+.heroBottomLine a:hover{color:var(--red)!important}
+@keyframes heroTextIn{from{opacity:0;transform:translateY(24px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes heroPortraitIn{from{opacity:0;transform:translate(26px,3%) scale(1.025)}to{opacity:1;transform:translate(0,2%) scale(1)}}
+@media(max-width:900px) and (min-width:651px){
+  .hero{min-height:820px;padding-left:6vw;padding-right:6vw}
+  .heroPortrait{right:-5%;width:62%;opacity:.92}
+  .heroCopy{width:72%;padding-top:205px}
+  .heroTitle{font-size:clamp(72px,10vw,110px)}
+  .heroDescription{max-width:360px}
+}
+@media(max-width:650px){
+  .hero{min-height:0;padding:0 6vw 24px}
+  .heroStage{min-height:calc(100svh - 66px);height:auto;display:flex;flex-direction:column;align-items:stretch}
+  .heroMeta{position:relative;top:auto;left:auto;right:auto;order:0;padding-top:22px;font-size:6px;letter-spacing:1px}
+  .heroMeta span:last-child{max-width:46%;text-align:right;line-height:1.6}
+  .heroCopy{order:1;width:100%;padding:100px 0 0}
+  .heroEyebrow{font-size:7px;letter-spacing:1.4px;margin-bottom:22px}
+  .heroTitle{font-size:clamp(58px,13.8vw,88px);line-height:.86;letter-spacing:-.085em}
+  .heroTitle>span:last-child{white-space:normal}
+  .heroDescription{font-size:12px;line-height:1.75;max-width:310px;margin-top:23px}
+  .heroActions{gap:20px;margin-top:24px}
+  .heroPrimary{min-height:44px;font-size:7px;gap:14px;padding-left:13px}
+  .heroPrimary b{width:44px;height:44px}
+  .heroSecondary{font-size:7px}
+  .heroPortrait{
+    position:relative;order:2;top:auto;right:auto;bottom:auto;
+    width:100%;height:clamp(300px,88vw,430px);margin:-4px 0 0;
+    align-self:center;opacity:1;
+  }
+  .heroPortraitImage{object-position:center bottom;transform:none;animation:heroPortraitIn .9s .2s both}
+  .heroPortraitGlow{width:86%;right:7%;bottom:5%}
+  .heroPortraitStamp{right:2%;bottom:10%;font-size:18px}
+  .heroBottomLine{position:relative;order:3;left:auto;right:auto;bottom:auto;margin-top:8px;padding-top:14px;font-size:6px;letter-spacing:.9px}
+  .heroBottomLine a{gap:5px;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .heroEyebrow,.heroTitle>span,.heroDescription,.heroActions,.heroPortraitImage{animation:none!important}
+  .heroPrimary,.heroSecondary,.heroBottomLine a{transition:none!important}
+}
