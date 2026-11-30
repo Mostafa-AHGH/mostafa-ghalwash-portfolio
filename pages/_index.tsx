@@ -289,7 +289,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
   return <main className={styles.page} dir="ltr">
     <div className={styles.grain} aria-hidden="true" />
     <header className={styles.header}>
-      <a className={styles.logo} href="#top">MG<span>®</span></a>
+      <a className={styles.logo} href="#top" aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
       <nav className={styles.nav}><a href="#work">{copy.work}</a><a href="#about">{copy.about}</a><a href="#contact">{copy.contact}</a></nav>
       <div className={styles.headerTools}><span className={styles.availability}><i />{copy.availability}</span></div>
     </header>
@@ -378,7 +378,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
       <div className={styles.footerTop}><span className={styles.eyebrow}>07 / {copy.contactEyebrow}</span><span>LET’S MAKE SOMETHING THAT FEELS RIGHT</span></div>
       <h2>{copy.contactTitle}</h2>
       <a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.contactButton}<b><ArrowIcon /></b></a>
-      <div className={styles.footerBottom}><a className={styles.logo} href="#top">MG<span>®</span></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN <ArrowIcon /></Link></div>
+      <div className={styles.footerBottom}><a className={styles.logo} href="#top" aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN <ArrowIcon /></Link></div>
     </footer>
   </main>;
 }
