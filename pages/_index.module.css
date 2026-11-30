@@ -518,7 +518,13 @@
 .railViewport { scroll-behavior: smooth; overscroll-behavior-y: contain; }
 
 
-/* Slightly taller project cards while keeping the artwork naturally cropped. */
+/* Tall project cards with artwork filling the entire preview area. */
 .previewStage {
-  aspect-ratio: 6 / 5;
+  height: 1080px;
+  aspect-ratio: auto;
+}
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
