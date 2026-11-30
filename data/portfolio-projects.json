@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T16:57:40.212Z",
+  "updatedAt": "2026-11-30T20:00:13.318Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -249,6 +249,47 @@
       "sortOrder": 7,
       "updatedAt": "2026-11-30T16:57:40.212Z",
       "createdAt": "2026-11-30T16:57:40.212Z"
+    },
+    {
+      "slug": "wear-house",
+      "titleEn": "Wear House – Clothes Store",
+      "titleAr": "House – متجر ملابس",
+      "descriptionEn": "A men's fashion store offering a diverse collection of clothing featuring modern styles and the latest trends for young men and adults. The visual direction focuses on highlighting product details and presenting each piece through a fresh, contemporary aesthetic that reflects the brand's personality and connects with its audience.",
+      "descriptionAr": "متجر متخصص في الأزياء الرجالية، يقدم مجموعة متنوعة من الملابس بأحدث التصميمات والاستايلات التي تناسب الشباب والرجال بمختلف أذواقهم. ركزت في التوجه البصري على إبراز تفاصيل القطع وتقديمها بأسلوب عصري وجذاب، يعكس شخصية البراند ويخاطب جمهوره بروح شبابية.",
+      "category": "SOCIAL MEDIA",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/wear-house/1796068419685-02fb67c0-50-.png",
+        "projects/wear-house/1796068422012-c5200665-70-sale.png",
+        "projects/wear-house/1796068431028-580e579b-999offers-copy.png",
+        "projects/wear-house/1796068441701-bf71ae6d-999offferhalfsleevesAD.png",
+        "projects/wear-house/1796068449252-6590c538-999offfershirtAD.png",
+        "projects/wear-house/1796068457799-3d719cc7-dis60scialpst.png",
+        "projects/wear-house/1796068462761-ab63ec6c-dwn12.png",
+        "projects/wear-house/1796068467656-980b8653-jacket.png",
+        "projects/wear-house/1796068473332-c7bcb003-mdl-sale.png",
+        "projects/wear-house/1796068481223-d96815fa-offers70-1.png",
+        "projects/wear-house/1796068487913-0217f522-offers70-2.png",
+        "projects/wear-house/1796068494529-9de1f0f7-offer-site1.png",
+        "projects/wear-house/1796068502023-0ddd3197-offer-site2.png",
+        "projects/wear-house/1796068508957-77863d1d-socialpsts1st.png",
+        "projects/wear-house/1796068515680-64f85b4b-socialpsts3rd.png",
+        "projects/wear-house/1796068521983-bfa75cfc-socialpsts4th.png",
+        "projects/wear-house/1796068528782-3415539d-socialpsts5th.png",
+        "projects/wear-house/1796068535350-6860f1d8-sus1.png",
+        "projects/wear-house/1796068541849-78ad2332-sus2.png",
+        "projects/wear-house/1796068547145-d6492154--.png",
+        "projects/wear-house/1796068551315-2649edfe--.png",
+        "projects/wear-house/1796068554848-359bb8e4--53.jpg",
+        "projects/wear-house/1796068560307-0b5075c6--.png"
+      ],
+      "previewImage": "projects/wear-house/1796068481223-d96815fa-offers70-1.png",
+      "status": "published",
+      "id": "fde9deb5-1173-4048-bf1f-da869965d97e",
+      "sortOrder": 8,
+      "updatedAt": "2026-11-30T20:00:13.318Z",
+      "createdAt": "2026-11-30T20:00:13.318Z"
     }
   ]
 }
