@@ -81,7 +81,7 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
     {groups.map((group, groupIndex) => <div key={groupIndex} className="socialGrid socialGridGroup" data-social-group>
       {group.map((project, index) => {
         const absoluteIndex = groupIndex * 3 + index;
-        return <div className="socialGridItem" key={project.id}>
+        return <div className="socialGridItem" data-reveal key={project.id}>
           <ShowreelCard project={project} index={absoluteIndex} />
         </div>;
       })}
