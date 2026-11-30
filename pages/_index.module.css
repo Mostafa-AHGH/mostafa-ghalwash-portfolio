@@ -547,3 +547,42 @@
    inset:-19px!important;
  }
 }
+
+
+/* Final portrait alignment: both layers are the exact same image box.
+   The grayscale layer stays in place; the pointer lens only reveals its color twin. */
+@media (min-width:901px){
+  .heroBackdrop>img.heroPortraitBase,
+  :global(.heroColorLens) img{
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center top!important;
+    transform:none!important;
+    transform-origin:center top!important;
+    animation:none!important;
+    margin:0!important;
+  }
+  .heroBackdrop>img.heroPortraitBase{
+    z-index:1!important;
+    filter:grayscale(1) contrast(1.06)!important;
+  }
+  :global(.heroColorLens){
+    position:absolute!important;
+    inset:0!important;
+    z-index:3!important;
+    overflow:hidden!important;
+    clip-path:circle(var(--lens-size,0px) at var(--lens-x,50%) var(--lens-y,50%))!important;
+    -webkit-clip-path:circle(var(--lens-size,0px) at var(--lens-x,50%) var(--lens-y,50%))!important;
+  }
+  :global(.heroColorLens) img{
+    filter:contrast(1.02) saturate(.98)!important;
+  }
+  :global(.heroColorLens):after{
+    width:296px!important;
+    height:296px!important;
+  }
+}
