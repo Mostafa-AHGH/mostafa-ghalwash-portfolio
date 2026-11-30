@@ -39,7 +39,6 @@ function ShowreelCard({ project, index }: { project: ProjectRecord; index: numbe
       </div>
       <div className="showCardInfo">
         <div><span className="showCardMeta">{project.category} <i>—</i> {project.year}</span><h3>{title}</h3></div>
-        <p>{description}</p>
       </div>
     </Link>
   </article>;
@@ -51,7 +50,7 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || !window.matchMedia("(min-width: 651px)").matches) return;
     const updateActiveGroup = () => {
       const nodes = Array.from(root.querySelectorAll<HTMLElement>("[data-social-group]"));
       const viewportCenter = window.innerHeight * 0.52;
@@ -78,14 +77,21 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
   }, [projects.length]);
 
   return <div ref={rootRef} className="socialShowcase">
-    {groups.map((group, groupIndex) => <div key={groupIndex} className="socialGrid socialGridGroup" data-social-group>
-      {group.map((project, index) => {
-        const absoluteIndex = groupIndex * 3 + index;
-        return <div className="socialGridItem" data-reveal key={project.id}>
-          <ShowreelCard project={project} index={absoluteIndex} />
-        </div>;
-      })}
-    </div>)}
+    <div className="socialDesktop">
+      {groups.map((group, groupIndex) => <div key={groupIndex} className="socialGrid socialGridGroup" data-social-group>
+        {group.map((project, index) => <div className="socialGridItem" key={project.id}>
+          <ShowreelCard project={project} index={groupIndex * 3 + index} />
+        </div>)}
+      </div>)}
+    </div>
+    <div className="socialMobile">
+      <div className="socialMobileRail">
+        {projects.map((project, index) => <div className="socialMobileItem" key={project.id}>
+          <ShowreelCard project={project} index={index} />
+        </div>)}
+      </div>
+      <div className="socialMobileHint"><span>SWIPE TO EXPLORE</span><span>← DRAG →</span></div>
+    </div>
   </div>;
 }
 
@@ -182,9 +188,23 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
       <div className={styles.headerTools}><span className={styles.availability}><i />{copy.availability}</span></div>
     </header>
 
-    <section className={styles.hero} id="top">
+    <section className={styles.hero} id="top"
+      onPointerMove={e => {
+        if (!window.matchMedia("(min-width: 901px)").matches) return;
+        const backdrop = e.currentTarget.querySelector<HTMLElement>(".heroBackdrop");
+        if (!backdrop) return;
+        const rect = backdrop.getBoundingClientRect();
+        backdrop.style.setProperty("--lens-x", (e.clientX - rect.left) + "px");
+        backdrop.style.setProperty("--lens-y", (e.clientY - rect.top) + "px");
+        backdrop.style.setProperty("--lens-size", "148px");
+      }}
+      onPointerLeave={e => {
+        const backdrop = e.currentTarget.querySelector<HTMLElement>(".heroBackdrop");
+        backdrop?.style.setProperty("--lens-size", "0px");
+      }}>
       <div className={styles.heroBackdrop}>
-        <img src={getAssetUrl("hero/mostafa-hero.webp")} alt="Mostafa Ghalwash" fetchPriority="high" loading="eager" />
+        <img className="heroPortraitBase" src={getAssetUrl("hero/mostafa-hero.webp")} alt="Mostafa Ghalwash" fetchPriority="high" loading="eager" />
+        <div className="heroColorLens" aria-hidden="true"><img src={getAssetUrl("hero/mostafa-hero.webp")} alt="" /></div>
       </div>
       <div className={styles.heroTopline}><span>MG® — PORTFOLIO 2026</span><span>{copy.eyebrow}</span></div>
       <div className={styles.heroContent}>
