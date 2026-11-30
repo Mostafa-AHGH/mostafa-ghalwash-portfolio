@@ -69,8 +69,8 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     <h1>{project.titleEn}</h1>
     {project.titleAr && <h2 dir="rtl" className={styles.titleAr}>{project.titleAr}</h2>}
     {project.descriptionAr && <p className={styles.description} dir="rtl" lang="ar">{project.descriptionAr}</p>}
-    <div className={styles.meta}><div><small>OVERVIEW</small><p>{project.descriptionEn}</p></div><div><small>SERVICES</small><p>{project.services || "—"}</p></div></div>
-    <div className={styles.galleryHeading}><span>THE VISUALS</span><span>{String(gallery.length).padStart(2,"0")} FRAMES</span></div>
+    <div className={styles.meta}><div><small>THE PROJECT</small><p>{project.descriptionEn}</p></div><div><small>MY CONTRIBUTION</small><p>{project.services || "—"}</p></div></div>
+    <div className={styles.galleryHeading}><span>SELECTED VISUALS</span><span>{String(gallery.length).padStart(2,"0")} FRAMES</span></div>
     {gallery.length > 0
       ? <div className={styles.galleryCarousel}>
         <Swiper
@@ -113,7 +113,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
         </div>
       </div>
       : <div className={styles.noGallery}>PROJECT VISUALS WILL BE ADDED SOON</div>}
-    <div className={styles.next}><span>THANKS FOR LOOKING</span><button type="button" onClick={closeProject}>CLOSE PROJECT <b>×</b></button></div>
+    <div className={styles.next}><span>MORE IDEAS. MORE STORIES.</span><button type="button" onClick={closeProject}>BACK TO WORK <b>×</b></button></div>
   </article> : <div className={styles.message}>PROJECT NOT FOUND</div>;
 
   if (isModal) {
