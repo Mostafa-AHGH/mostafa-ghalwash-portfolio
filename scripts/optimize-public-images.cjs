@@ -1,0 +1,58 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const sharp = require("sharp");
+
+const root = path.resolve(__dirname, "..");
+const data = JSON.parse(fs.readFileSync(path.join(root, "data", "portfolio-projects.json"), "utf8"));
+const sourceRoot = path.join(root, "public");
+const outputRoot = path.join(root, "dist", "projects");
+const references = new Set();
+
+for (const project of data.projects ?? []) {
+  if (project.status !== "published") continue;
+  for (const value of [...(project.gallery ?? []), project.previewImage]) {
+    if (typeof value !== "string" || !value.trim()) continue;
+    if (/^https:\/\//i.test(value)) continue;
+    const relative = value.replace(/^\/+/, "").replace(/\\/g, "/");
+    const parts = relative.split("/");
+    if (!relative.startsWith("projects/") || parts.some((part) => part === "." || part === "..")) {
+      throw new Error(`Unsafe or unsupported published image path: ${value}`);
+    }
+    references.add(relative);
+  }
+}
+
+fs.rmSync(outputRoot, { recursive: true, force: true });
+fs.mkdirSync(outputRoot, { recursive: true });
+
+let sourceBytes = 0;
+let outputBytes = 0;
+let converted = 0;
+
+for (const relative of references) {
+  const source = path.join(sourceRoot, relative);
+  const stat = fs.statSync(source, { throwIfNoEntry: false });
+  if (!stat?.isFile()) throw new Error(`Published project image is missing: public/${relative}`);
+  sourceBytes += stat.size;
+
+  const extension = path.extname(relative).toLowerCase();
+  const isRaster = [".png", ".jpg", ".jpeg"].includes(extension);
+  const outputRelative = isRaster ? relative.replace(/\.(png|jpe?g)$/i, ".webp") : relative;
+  const destination = path.join(outputRoot, outputRelative);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+
+  if (isRaster) {
+    await sharp(source, { failOn: "none" })
+      .rotate()
+      .resize({ width: 2560, height: 2560, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 88, effort: 4, smartSubsample: true })
+      .toFile(destination);
+    converted += 1;
+  } else {
+    fs.copyFileSync(source, destination);
+  }
+  outputBytes += fs.statSync(destination).size;
+}
+
+const saved = sourceBytes ? Math.round((1 - outputBytes / sourceBytes) * 100) : 0;
+console.log(`Published images: ${references.size} files · converted ${converted} raster images · ${(sourceBytes / 1048576).toFixed(1)} MB → ${(outputBytes / 1048576).toFixed(1)} MB (${saved}% smaller).`);
