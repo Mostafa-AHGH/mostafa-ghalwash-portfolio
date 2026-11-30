@@ -98,7 +98,8 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
                   className={styles.galleryImage}
                   src={getAssetUrl(src)}
                   alt={(project?.titleEn ?? "Project") + " — visual " + (index + 1)}
-                  loading={index < 2 ? "eager" : "lazy"}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "low"}
                   decoding="async"
                   onLoad={handleImageLoad}
                   onError={handleImageError}
