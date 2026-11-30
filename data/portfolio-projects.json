@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T23:46:00.424Z",
+  "updatedAt": "2026-11-30T23:50:44.769Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -385,6 +385,31 @@
       "sortOrder": 11,
       "updatedAt": "2026-11-30T23:46:00.424Z",
       "createdAt": "2026-11-30T23:46:00.424Z"
+    },
+    {
+      "slug": "mr-smash",
+      "titleEn": "Mr Smash",
+      "titleAr": "مستر سماش",
+      "descriptionEn": "A restaurant specializing in Smash Burgers, bringing together bold flavors and a fast-casual dining experience. The social media visual direction focuses on highlighting the products through appetizing and engaging designs, using a lively, contemporary aesthetic that reflects the brand's personality and connects with burger lovers.",
+      "descriptionAr": "مطعم متخصص في تقديم برجر الـSmash بأسلوب يجمع بين النكهة المميزة والتجربة السريعة. ركزت في تصميم محتوى السوشيال ميديا على إبراز تفاصيل المنتجات وتقديمها بشكل شهي وجذاب، من خلال توجه بصري حيوي يعكس شخصية البراند ويخاطب محبي البرجر بروح شبابية وعصرية.",
+      "category": "SOCIAL MEDIA",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796082513865-7064c24c--2.png",
+        "projects/new-project/1796082519697-95cd393f--5.png",
+        "projects/new-project/1796082527401-d833303d--.png",
+        "projects/new-project/1796082539616-93271286--.png",
+        "projects/new-project/1796082549370-ec3b8026--1.png",
+        "projects/new-project/1796082557408-6f6f6a17--.png",
+        "projects/mr-smash/1796082630971-7f0eceb3--5.png"
+      ],
+      "previewImage": "projects/new-project/1796082557408-6f6f6a17--.png",
+      "status": "published",
+      "id": "034727a7-f3b2-4df8-905b-aa2d96c232c8",
+      "sortOrder": 12,
+      "updatedAt": "2026-11-30T23:50:44.769Z",
+      "createdAt": "2026-11-30T23:50:44.769Z"
     }
   ]
 }
