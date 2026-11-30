@@ -1,10 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { ProjectRecord } from "../app/types";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
 import styles from "./_index.module.css";
 
-function ProjectFrame({ project, index, lang }: { project: ProjectRecord; index: number; lang: "en" | "ar" }) {
+function ShowreelCard({ project, index, lang }: { project: ProjectRecord; index: number; lang: "en" | "ar" }) {
   const isAr = lang === "ar";
   const title = isAr && project.titleAr ? project.titleAr : project.titleEn;
   const description = isAr && project.descriptionAr ? project.descriptionAr : project.descriptionEn;
@@ -12,17 +12,18 @@ function ProjectFrame({ project, index, lang }: { project: ProjectRecord; index:
     ? project.previewImage : (project.gallery ?? []).find(Boolean);
   const location = useLocation();
 
-  return <article className={`${styles.projectFrame} ${index === 0 ? styles.projectLead : ""}`} data-reveal style={{ "--project-index": index } as React.CSSProperties}>
-    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className={styles.projectLink} aria-label={"Open " + title}>
-      <div className={styles.projectVisual}>
-        {preview ? <img src={getAssetUrl(preview)} alt={title + " project artwork"} loading={index < 3 ? "eager" : "lazy"} decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = "true"; }} onError={e => { e.currentTarget.dataset.error = "true"; }} /> : <div className={styles.visualFallback}>MG<span>®</span></div>}
-        <span className={styles.visualIndex}>{String(index + 1).padStart(2, "0")} / {String(index + 1).padStart(2, "0")}</span>
-        <span className={styles.visualAction}>{isAr ? "استكشف المشروع" : "VIEW PROJECT"} <b>↗</b></span>
+  return <article className={`showCard showCard-${index % 4}`} data-reveal style={{ "--card-index": index } as React.CSSProperties}>
+    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="showCardLink" aria-label={"Open " + title}>
+      <div className="showCardMedia">
+        <div className="showCardAura" />
+        {preview ? <img src={getAssetUrl(preview)} alt={title + " project artwork"} loading={index < 3 ? "eager" : "lazy"} decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = "true"; }} onError={e => { e.currentTarget.dataset.error = "true"; }} /> : <div className="showCardFallback">MG<span>®</span></div>}
+        <span className="showCardNumber">{String(index + 1).padStart(2, "0")}</span>
+        <span className="showCardOpen">↗</span>
+        <span className="showCardHover">{isAr ? "استكشف المشروع" : "EXPLORE PROJECT"}</span>
       </div>
-      <div className={styles.projectCaption}>
-        <div><span className={styles.projectCategory}>{project.category} <i>·</i> {project.year}</span><h3>{title}</h3></div>
+      <div className="showCardInfo">
+        <div><span className="showCardMeta">{project.category} <i>—</i> {project.year}</span><h3>{title}</h3></div>
         <p>{description}</p>
-        <span className={styles.projectArrow}>↗</span>
       </div>
     </Link>
   </article>;
@@ -30,7 +31,7 @@ function ProjectFrame({ project, index, lang }: { project: ProjectRecord; index:
 
 export default function HomePage() {
   const [lang, setLang] = useState<"en" | "ar">("en");
-  const [filter, setFilter] = useState("ALL");
+  const [filter, setFilter] = useState("ALL");\n  const railRef = useRef<HTMLDivElement | null>(null);\n  const [railIndex, setRailIndex] = useState(0);
   const projects = getPublishedProjects();
   const isAr = lang === "ar";
   const categories = useMemo(() => ["ALL", ...Array.from(new Set(projects.map(p => p.category).filter(Boolean)))], [projects]);
@@ -116,38 +117,18 @@ export default function HomePage() {
 
     <section className={styles.work} id="work">
       <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>01 / {copy.reel}</span><h2>{copy.selected}<sup>{String(projects.length).padStart(2, "0")}</sup></h2></div><p>{copy.selectedSub}</p></div>
-      <div className={styles.filters}>{categories.map(category => <button key={category} className={filter === category ? styles.filterActive : ""} onClick={() => setFilter(category)}>{category === "ALL" ? copy.all : category}</button>)}</div>
-      <div className={styles.projectGrid}>
-        {visibleProjects.map((project, index) => <ProjectFrame key={project.id} project={project} index={index} lang={lang} />)}
+      <div className="showreelToolbar">
+        <div className={styles.filters}>{categories.map(category => <button key={category} className={filter === category ? styles.filterActive : ""} onClick={() => { setFilter(category); if (railRef.current) railRef.current.scrollTo({ left: 0, behavior: "smooth" }); }}>{category === "ALL" ? copy.all : category}</button>)}</div>
+        <div className="showreelControls"><span>{String(railIndex + 1).padStart(2, "0")} <i>/</i> {String(visibleProjects.length).padStart(2, "0")}</span><button aria-label="Previous project" onClick={() => railRef.current?.scrollBy({ left: -Math.max(320, railRef.current.clientWidth * .72), behavior: "smooth" })}>←</button><button aria-label="Next project" onClick={() => railRef.current?.scrollBy({ left: Math.max(320, railRef.current.clientWidth * .72), behavior: "smooth" })}>→</button></div>
+      </div>
+      <div className="showreelStage">
+        <div className="showreelTopline"><span>MG® — SELECTED WORK</span><span>DRAG / SCROLL TO EXPLORE</span></div>
+        <div className="showreelRail" ref={railRef} key={filter}>
+          {visibleProjects.map((project, index) => <div className="showreelItem" data-card key={project.id}><ShowreelCard project={project} index={index} lang={lang} /></div>)}
+          <div className="showreelEnd"><span>THAT'S THE WORK.</span><b>MG®</b><span>MORE STORIES TO COME ↗</span></div>
+        </div>
+        <div className="showreelProgress"><span style={{ transform: `scaleX(${visibleProjects.length > 1 ? railIndex / (visibleProjects.length - 1) : 1})` }} /></div>
       </div>
       {visibleProjects.length === 0 && <p className={styles.empty}>{isAr ? "مفيش مشاريع منشورة في التصنيف ده." : "NO PROJECTS IN THIS CATEGORY YET."}</p>}
-      <div className={styles.workEnd}><span>END OF SELECTED WORK</span><span>↘</span><span>{String(visibleProjects.length).padStart(2, "0")} PROJECTS</span></div>
     </section>
 
-    <section className={styles.about} id="about">
-      <div className={styles.aboutLabel} data-reveal><span>02 / {copy.about}</span><b>MG®</b></div>
-      <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{copy.years}</small></div><div><strong>{projects.length.toString().padStart(2, "0")}<span>+</span></strong><small>{copy.projects}</small></div><div><strong>∞</strong><small>{copy.focus}</small></div></div></div></div>
-    </section>
-
-    <section className={styles.services}>
-      <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>03 / {copy.servicesEyebrow}</span><h2>{copy.servicesTitle}</h2></div><span className={styles.sectionMark}>✳</span></div>
-      <div className={styles.serviceList}>
-        {[{n:"01",t:copy.service1,d:copy.service1d},{n:"02",t:copy.service2,d:copy.service2d},{n:"03",t:copy.service3,d:copy.service3d},{n:"04",t:copy.service4,d:copy.service4d}].map(item => <div className={styles.serviceRow} key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p><b>↗</b></div>)}
-      </div>
-    </section>
-
-    <section className={styles.process}>
-      <div className={styles.processHead} data-reveal><span className={styles.eyebrow}>04 / {copy.processEyebrow}</span><h2>{copy.processTitle}</h2></div>
-      <div className={styles.processSteps}>
-        {[{n:"01",t:copy.step1,d:copy.step1d},{n:"02",t:copy.step2,d:copy.step2d},{n:"03",t:copy.step3,d:copy.step3d},{n:"04",t:copy.step4,d:copy.step4d}].map(item => <article key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p></article>)}
-      </div>
-    </section>
-
-    <footer className={styles.footer} id="contact">
-      <div className={styles.footerTop}><span className={styles.eyebrow}>05 / {copy.contactEyebrow}</span><span>LET'S CREATE SOMETHING DISTINCT</span></div>
-      <h2>{copy.contactTitle}</h2>
-      <a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.contactButton}<b>↗</b></a>
-      <div className={styles.footerBottom}><a className={styles.logo} href="#top">MG<span>®</span></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN ↗</Link></div>
-    </footer>
-  </main>;
-}
