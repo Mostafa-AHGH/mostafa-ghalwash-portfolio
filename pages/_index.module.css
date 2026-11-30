@@ -918,3 +918,7 @@
 @media(max-width:650px){
   .heroTitle{font-size:clamp(64px,15vw,96px)}
 }
+
+
+/* Keep the footer logo dark against the red footer background. */
+.footerBottom .logo img{filter:brightness(0)}
