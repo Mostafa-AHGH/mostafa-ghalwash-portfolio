@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { ProjectRecord } from "../app/types";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
@@ -125,7 +125,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
 
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    if (!("IntersectionObserver" in window)) { nodes.forEach(n => n.classList.add(styles.revealed)); return; }
+    if (!("IntersectionObserver" in window)) { nodes.forEach(n => n.classList.add("revealed", styles.revealed)); return; }
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add("revealed", styles.revealed); observer.unobserve(entry.target); }
     }), { threshold: .12, rootMargin: "0px 0px -5% 0px" });
