@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T23:41:44.151Z",
+  "updatedAt": "2026-11-30T23:46:00.424Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -354,6 +354,37 @@
       "sortOrder": 10,
       "updatedAt": "2026-11-30T23:41:44.150Z",
       "createdAt": "2026-11-30T23:41:44.150Z"
+    },
+    {
+      "slug": "mr-nuts",
+      "titleEn": "Mr Nuts",
+      "titleAr": "مستر ناتس",
+      "descriptionEn": "A store offering a wide range of snacks and food products, including nuts, roasted treats, candy, instant noodles, and imported chocolates. The visual direction combines white and creamy beige tones to create a clean, modern look, using simplicity and product-focused layouts to present the variety in an appealing way while maintaining the brand's identity.",
+      "descriptionAr": "متجر يقدم تشكيلة متنوعة من السناكس والمنتجات الغذائية، تشمل المكسرات والمحمصات والكاندي والنودلز والشوكولاتات المستوردة. اتجهت في التصميمات إلى استخدام الأبيض والبيج الكريمي لخلق مظهر بصري نظيف وعصري، مع الاعتماد على البساطة وإبراز المنتجات بشكل جذاب يحافظ على شخصية البراند.",
+      "category": "SOCIAL MEDIA",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796082160841-b33a8a1a-3.png",
+        "projects/new-project/1796082179652-00fa8500-4.png",
+        "projects/new-project/1796082197249-e711e490-1.png",
+        "projects/new-project/1796082210562-97d88338-2.png",
+        "projects/new-project/1796082224788-6eb32eac--1.png",
+        "projects/new-project/1796082232205-f8300aa9--2.png",
+        "projects/new-project/1796082238834-1bc9cdec--.png",
+        "projects/new-project/1796082246272-a64fe95e--.png",
+        "projects/new-project/1796082255279-a9633fbb--.png",
+        "projects/new-project/1796082264137-f0f45e9e--.png",
+        "projects/new-project/1796082272950-53e53fec--.png",
+        "projects/mr-nuts/1796082302910-938e201c--.png",
+        "projects/mr-nuts/1796082341310-f6c84f5e--.png"
+      ],
+      "previewImage": "projects/new-project/1796082224788-6eb32eac--1.png",
+      "status": "published",
+      "id": "3a7ac45e-757d-4cfb-b2d7-90e2a2388b64",
+      "sortOrder": 11,
+      "updatedAt": "2026-11-30T23:46:00.424Z",
+      "createdAt": "2026-11-30T23:46:00.424Z"
     }
   ]
 }
