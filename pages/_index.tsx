@@ -183,6 +183,47 @@ function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
   </div>;
 }
 
+const HERO_LINES = [
+  { first: "Ideas", second: "into", accent: "impact." },
+  { first: "Building", second: "brands with", accent: "purpose." },
+  { first: "Turning briefs", second: "into visual", accent: "stories." },
+  { first: "Designing", second: "to make brands", accent: "matter." },
+  { first: "Concept first.", second: "Design that", accent: "connects." }
+];
+
+function HeroTypewriter() {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [typed, setTyped] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  useEffect(() => {
+    const phrase = HERO_LINES[phraseIndex];
+    const full = phrase.first + " " + phrase.second + " " + phrase.accent;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) { setTyped(full); return; }
+    let delay = deleting ? 34 : 68;
+    if (!deleting && typed === full) delay = 1750;
+    else if (deleting && typed === "") delay = 360;
+    const timer = window.setTimeout(() => {
+      if (!deleting && typed === full) setDeleting(true);
+      else if (deleting && typed === "") {
+        setDeleting(false);
+        setPhraseIndex(index => (index + 1) % HERO_LINES.length);
+      } else setTyped(deleting ? full.slice(0, typed.length - 1) : full.slice(0, typed.length + 1));
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [phraseIndex, typed, deleting]);
+  const phrase = HERO_LINES[phraseIndex];
+  const firstEnd = phrase.first.length;
+  const secondEnd = firstEnd + 1 + phrase.second.length;
+  const first = typed.slice(0, firstEnd);
+  const second = typed.length > firstEnd ? typed.slice(firstEnd + 1, secondEnd) : "";
+  const accent = typed.length > secondEnd ? typed.slice(secondEnd + 1) : "";
+  return <h1 className={styles.heroTitle} aria-label={phrase.first + " " + phrase.second + " " + phrase.accent}>
+    <span>{first}{typed.length <= firstEnd && <i className={styles.typingCursor} aria-hidden="true" />}</span>
+    <span>{second}{typed.length > firstEnd && typed.length <= secondEnd && <i className={styles.typingCursor} aria-hidden="true" />} {accent && <em>{accent}</em>}{typed.length > secondEnd && <i className={styles.typingCursor} aria-hidden="true" />}</span>
+  </h1>;
+}
+
 function CursorColorPortrait({ src }: { src: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -224,7 +265,7 @@ function CursorColorPortrait({ src }: { src: string }) {
       const dx = (width - dw) / 2;
       const dy = height - dh;
       ctx.clearRect(0, 0, width, height);
-      ctx.filter = "grayscale(1) contrast(1.08) brightness(.94)";
+      ctx.filter = "grayscale(1) blur(5px) contrast(1.08) brightness(.94)";
       ctx.drawImage(photo, dx, dy, dw, dh);
       ctx.filter = "none";
       if (active) {
@@ -356,10 +397,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
 
         <div className={styles.heroCopy}>
           <p className={styles.heroEyebrow}><i /> GRAPHIC DESIGNER / VISUAL PROBLEM SOLVER</p>
-          <h1 className={styles.heroTitle}>
-            <span>Ideas</span>
-            <span>into <em>impact.</em></span>
-          </h1>
+          <HeroTypewriter />
           <p className={styles.heroDescription}>
             I’m Mostafa Ghalwash — a graphic designer with 3 years of experience turning briefs into distinctive brand identities, campaign visuals, and digital content.
           </p>
