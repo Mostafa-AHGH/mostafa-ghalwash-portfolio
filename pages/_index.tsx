@@ -23,7 +23,6 @@ function SparkIcon() {
 
 function ShowreelCard({ project, index }: { project: ProjectRecord; index: number }) {
   const title = project.titleEn;
-  const description = project.descriptionEn;
   const preview = project.previewImage && (project.gallery ?? []).includes(project.previewImage)
     ? project.previewImage : (project.gallery ?? []).find(Boolean);
   const location = useLocation();
