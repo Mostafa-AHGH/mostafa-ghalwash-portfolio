@@ -646,8 +646,11 @@
 }
 .heroPortraitStamp sup{font-size:.35em;color:var(--red);vertical-align:top;margin-left:2px}
 .heroCopy{
-  position:relative;z-index:2;width:min(68%,790px);
+  position:relative;z-index:2;width:fit-content;max-width:min(68%,790px);min-width:0;box-sizing:border-box;
   padding:clamp(155px,21vh,220px) 0 150px;
+  transform:scale(1);transform-origin:left center;
+  transition:transform .85s cubic-bezier(.16,1,.3,1);
+  will-change:transform;
 }
 .heroEyebrow{
   display:flex;align-items:center;gap:11px;margin:0 0 28px;
@@ -694,7 +697,7 @@
 @media(max-width:900px) and (min-width:651px){
   .hero{min-height:820px;padding-left:6vw;padding-right:6vw}
   .heroPortrait{right:-5%;width:62%;opacity:.92}
-  .heroCopy{width:72%;padding-top:205px}
+  .heroCopy{width:fit-content;max-width:72%;padding-top:205px}
   .heroTitle{font-size:clamp(72px,10vw,110px)}
   .heroDescription{max-width:360px}
 }
@@ -703,7 +706,7 @@
   .heroStage{min-height:calc(100svh - 66px);height:auto;display:flex;flex-direction:column;align-items:stretch}
   .heroMeta{position:relative;top:auto;left:auto;right:auto;order:0;padding-top:22px;font-size:6px;letter-spacing:1px}
   .heroMeta span:last-child{max-width:46%;text-align:right;line-height:1.6}
-  .heroCopy{order:1;width:100%;padding:100px 0 0}
+  .heroCopy{order:1;width:100%;max-width:100%;padding:100px 0 0;transform:none!important;transition:none}
   .heroEyebrow{font-size:7px;letter-spacing:1.4px;margin-bottom:22px}
   .heroTitle{font-size:clamp(58px,13.8vw,88px);line-height:.86;letter-spacing:-.085em}
   .heroTitle>span:last-child{white-space:normal}
@@ -903,6 +906,14 @@
   .heroPortraitImage{transition:none !important}
 }
 
+
+/* Responsive mouse-follow hover zoom for the hero copy: content-sized, not a fixed-width box. */
+@media (hover:hover) and (pointer:fine) and (min-width:651px){
+  .heroCopy:hover{transform:scale(1.025)}
+}
+@media(prefers-reduced-motion:reduce){
+  .heroCopy{transition:none!important}
+}
 
 /* Hero headline emphasis: larger editorial scale with the opening word in brand red. */
 .heroTitle{
