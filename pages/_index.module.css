@@ -544,3 +544,28 @@
   .project { width: 82vw; }
   .previewStage { height: clamp(290px, 108vw, 360px); }
 }
+
+
+/* Subtle illuminated glyphs — small ambient accents, not emoji-like UI icons. */
+.hero { position: relative; isolation: isolate; }
+.ambientIcons { position: absolute; z-index: 3; inset: 0; pointer-events: none; overflow: hidden; }
+.ambientIcons span, .workGlowMark {
+  position: absolute; display: block; color: rgba(255,226,207,.78);
+  font-family: Georgia, serif; font-weight: 400; line-height: 1;
+  text-shadow: 0 0 7px rgba(255,106,74,.38), 0 0 19px rgba(237,41,41,.28), 0 0 34px rgba(237,41,41,.12);
+  filter: drop-shadow(0 0 5px rgba(237,41,41,.24));
+  user-select: none;
+}
+.ambientSpark { top: 20%; right: 13%; font-size: 28px; opacity: .55; animation: iconDrift 8s ease-in-out infinite; }
+.ambientOrbit { top: 56%; right: 7%; font-size: 21px; opacity: .42; animation: iconDrift 10s ease-in-out -2s infinite reverse; }
+.ambientGlint { bottom: 12%; left: 48%; font-size: 17px; opacity: .38; animation: iconDrift 9s ease-in-out -4s infinite; }
+.work { position: relative; }
+.workGlowMark { top: 4%; right: 8%; font-size: 24px; opacity: .32; }
+@keyframes iconDrift { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,-9px,0) rotate(12deg); } }
+@media(max-width:700px) {
+  .ambientSpark { top: 29%; right: 9%; font-size: 22px; }
+  .ambientOrbit { top: 58%; right: 5%; font-size: 17px; }
+  .ambientGlint { bottom: 8%; left: 15%; font-size: 15px; }
+  .workGlowMark { top: 2%; right: 6%; font-size: 18px; }
+}
+@media(prefers-reduced-motion:reduce) { .ambientIcons span { animation: none; } }
