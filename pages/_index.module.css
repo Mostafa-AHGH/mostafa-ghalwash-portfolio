@@ -520,7 +520,7 @@
 
 /* Tall project cards with artwork filling the entire preview area. */
 .previewStage {
-  height: 1080px;
+  height: 540px;
   aspect-ratio: auto;
 }
 .previewImage {
