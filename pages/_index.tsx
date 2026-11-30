@@ -31,7 +31,9 @@ function ShowreelCard({ project, index, lang }: { project: ProjectRecord; index:
 
 export default function HomePage() {
   const [lang, setLang] = useState<"en" | "ar">("en");
-  const [filter, setFilter] = useState("ALL");\n  const railRef = useRef<HTMLDivElement | null>(null);\n  const [railIndex, setRailIndex] = useState(0);
+  const [filter, setFilter] = useState("ALL");
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const [railIndex, setRailIndex] = useState(0);
   const projects = getPublishedProjects();
   const isAr = lang === "ar";
   const categories = useMemo(() => ["ALL", ...Array.from(new Set(projects.map(p => p.category).filter(Boolean)))], [projects]);
