@@ -190,7 +190,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
     <section className={styles.hero} id="top"
       onPointerMove={e => {
         if (!window.matchMedia("(min-width: 901px)").matches) return;
-        const backdrop = e.currentTarget.querySelector<HTMLElement>(".heroBackdrop");
+        const backdrop = e.currentTarget.querySelector<HTMLElement>("[data-hero-backdrop]");
         if (!backdrop) return;
         const rect = backdrop.getBoundingClientRect();
         backdrop.style.setProperty("--lens-x", (e.clientX - rect.left) + "px");
@@ -201,7 +201,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
         const backdrop = e.currentTarget.querySelector<HTMLElement>(".heroBackdrop");
         backdrop?.style.setProperty("--lens-size", "0px");
       }}>
-      <div className={styles.heroBackdrop}>
+      <div className={styles.heroBackdrop} data-hero-backdrop>
         <img className="heroPortraitBase" src={getAssetUrl("hero/mostafa-hero.webp")} alt="Mostafa Ghalwash" fetchPriority="high" loading="eager" />
         <div className="heroColorLens" aria-hidden="true"><img src={getAssetUrl("hero/mostafa-hero.webp")} alt="" /></div>
       </div>
