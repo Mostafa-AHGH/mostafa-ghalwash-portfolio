@@ -313,8 +313,10 @@
  .scrollCue{bottom:30px}
  .work{padding:85px 6vw 70px}
  :global(.socialGrid){grid-template-columns:1fr;gap:34px}
- :global(.socialGridGroup){min-height:auto;padding:38px 0;gap:34px}
-
+ :global(.socialGridGroup){min-height:auto;padding:38px 0;gap:34px;opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:none}
+ :global(.socialGridItem){opacity:0;transform:translateY(42px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+ :global(.socialGridItem.revealed){opacity:1;transform:translateY(0)}
+ :global(.socialGridItem) :global(.showCard){opacity:1;transform:none;transition:none}
  :global(.socialGrid) :global(.showCardMedia){aspect-ratio:4/4.7}
  :global(.socialGrid) :global(.showCardInfo h3){font-size:30px}
  :global(.socialGrid) :global(.showCardInfo p){font-size:10px;max-width:100%}
