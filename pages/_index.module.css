@@ -586,3 +586,15 @@
     height:296px!important;
   }
 }
+
+
+/* One portrait only: grayscale by default, the same image returns to full color on hover. */
+@media (min-width:901px){
+  .heroBackdrop>img.heroPortraitBase{
+    filter:grayscale(1) contrast(1.06)!important;
+    transition:filter .45s ease!important;
+  }
+  .heroBackdrop:hover>img.heroPortraitBase{
+    filter:none!important;
+  }
+}
