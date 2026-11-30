@@ -11,3 +11,24 @@
 .uploadProgressMeta strong{flex:0 0 auto;color:#ed2929;font:700 12px var(--font-family-display);font-variant-numeric:tabular-nums}
 .uploadProgressTrack{height:4px;overflow:hidden;background:#302c28}
 .uploadProgressTrack span{display:block;height:100%;background:#ed2929;transition:width .12s linear}
+
+
+/* Drag-and-drop ordering controls for projects and project galleries. */
+.orderHint{margin:0;padding:9px 14px;border-bottom:1px solid #302c28;color:#827a72;background:#0c0c0c;font:600 8px/1.6 var(--font-family-display);letter-spacing:.7px}
+.projectRow{cursor:default;transition:background .18s,opacity .18s}
+.projectRow[draggable="true"]{cursor:grab}
+.projectRow:active{cursor:grabbing}
+.projectDragging{opacity:.42;background:#241714}
+.dragHandle{width:24px;height:30px;display:grid;place-items:center;border:1px solid #39322d!important;background:#171513!important;color:#a79b8e!important;font-size:17px!important;cursor:grab!important;touch-action:none}
+.dragHandle:hover{border-color:#ed2929!important;color:#fff!important}
+.galleryItem{position:relative;cursor:grab;transition:opacity .18s,transform .18s}
+.galleryItem:active{cursor:grabbing}
+.imageDragging{opacity:.4;transform:scale(.97)}
+.imageDragHandle{display:flex;align-items:center;justify-content:space-between;align-self:stretch!important;width:100%;padding:5px 7px!important;border:1px solid #39322d!important;background:#171513!important;color:#b8afa5!important;font:700 9px var(--font-family-display)!important;cursor:grab!important;touch-action:none}
+.imageDragHandle span{color:#ed2929}
+@media(max-width:650px){
+  .projectRow{grid-template-columns:26px minmax(0,1fr) auto auto;gap:7px}
+  .projectRow>div{min-width:0}
+  .projectRow strong,.projectRow small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .galleryManager{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
