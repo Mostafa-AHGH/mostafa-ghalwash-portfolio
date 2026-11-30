@@ -883,3 +883,22 @@
   .heroPortraitImage{transition:none !important}
   .heroPrimary,.heroPrimary b{transition:none !important}
 }
+
+
+/* The portrait is composited on one canvas; keep CSS filters off so the cursor reveal stays in color. */
+.heroPortraitImage{
+  filter:none !important;
+  transition:transform 1.1s cubic-bezier(.16,1,.3,1) !important;
+  touch-action:pan-y;
+}
+.heroPortrait:hover .heroPortraitImage{
+  filter:none !important;
+  transform:translateY(1%) scale(1.035);
+}
+@media(max-width:650px){
+  .heroPortraitImage{transform:none !important}
+  .heroPortrait:hover .heroPortraitImage{transform:none !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .heroPortraitImage{transition:none !important}
+}
