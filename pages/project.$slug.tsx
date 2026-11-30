@@ -57,7 +57,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   </button>;
 
   const header = <header className={isModal ? styles.modalHeader : styles.header}>
-    <Link to="/" className={styles.logo}>MG<span>®</span></Link>
+    <Link to="/" className={styles.logo} aria-label="Home"><img src={import.meta.env.BASE_URL + "assets/mostafa-logo.svg"} alt="" /></Link>
     <div className={styles.headerRight}>
       {project && <span className={styles.headerMeta}>{project.category} <i>/</i> {project.year}</span>}
       {closeControl}
