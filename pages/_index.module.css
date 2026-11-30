@@ -666,6 +666,9 @@
 .heroTitle>span:first-child{animation:heroTextIn .85s .16s both}
 .heroTitle>span:last-child{animation:heroTextIn .85s .28s both;white-space:nowrap}
 .heroTitle em{font-style:normal;color:var(--red)}
+.typingCursor{display:inline-block;width:.055em;height:.76em;margin-left:.08em;vertical-align:-.02em;background:var(--paper);animation:typingBlink .85s steps(2,start) infinite}
+@keyframes typingBlink{to{visibility:hidden}}
+
 .heroDescription{
   max-width:420px;margin:34px 0 0;color:#aaa39b;
   font-size:clamp(12px,1.12vw,15px);line-height:1.85;
