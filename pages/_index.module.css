@@ -516,3 +516,9 @@
 
 /* Smooth, responsive horizontal project browsing. */
 .railViewport { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+
+
+/* Slightly taller project cards while keeping the artwork naturally cropped. */
+.previewStage {
+  aspect-ratio: 6 / 5;
+}
