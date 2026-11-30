@@ -28,7 +28,7 @@ function ShowreelCard({ project, index }: { project: ProjectRecord; index: numbe
     ? project.previewImage : (project.gallery ?? []).find(Boolean);
   const location = useLocation();
 
-  return <article className={`showCard showCard-${index % 4}`} data-reveal style={{ "--card-index": index } as React.CSSProperties}>
+  return <article className={`showCard showCard-${index % 4}`} style={{ "--card-index": index } as React.CSSProperties}>
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="showCardLink" aria-label={"Open " + title}>
       <div className="showCardMedia">
         <div className="showCardAura" />
