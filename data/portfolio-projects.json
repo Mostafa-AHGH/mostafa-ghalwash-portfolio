@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T16:22:28.367Z",
+  "updatedAt": "2026-11-30T16:57:40.212Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -221,6 +221,34 @@
       "sortOrder": 6,
       "updatedAt": "2026-11-30T16:22:28.367Z",
       "createdAt": "2026-11-30T16:22:28.367Z"
+    },
+    {
+      "slug": "som3a",
+      "titleEn": "Som3a",
+      "titleAr": "سمعة",
+      "descriptionEn": "A men's wellness brand targeting men interested in supporting their health and testosterone levels through natural products such as honey and coffee. The visual direction focuses on creating a bold, masculine identity with natural elements, presenting the products in an engaging style that reflects the brand's character and connects with its target audience.",
+      "descriptionAr": "براند متخصص في منتجات العناية بصحة الرجل، يستهدف الرجال المهتمين بدعم صحتهم ومستويات التستوستيرون من خلال منتجات طبيعية مثل العسل والقهوة. اعتمد التوجه البصري على إبراز الطابع الرجالي والطبيعي للبراند، مع تقديم المنتجات بأسلوب جذاب يعكس القوة والثقة ويرتبط باهتمامات الجمهور المستهدف.",
+      "category": "SOCIAL MEDIA",
+      "year": 2025,
+      "services": "Social Media, Art Direction, Creative Thinking",
+      "gallery": [
+        "projects/new-project/1796057591367-dd617752-carousal-ahlan_03.png",
+        "projects/new-project/1796057595801-7327691c-IG-proddetailes_07.png",
+        "projects/new-project/1796057600341-9564ca2b--.png",
+        "projects/new-project/1796057605675-92b48e4c--.png",
+        "projects/new-project/1796057612947-13b3735d--.png",
+        "projects/new-project/1796057619237-8440fc4c--.png",
+        "projects/new-project/1796057636331-401ef3bd--.png",
+        "projects/new-project/1796057644815-570611d3--.png",
+        "projects/new-project/1796057660652-285ffb6a--.png",
+        "projects/new-project/1796057687744-fb94ee35--.png"
+      ],
+      "previewImage": "projects/new-project/1796057600341-9564ca2b--.png",
+      "status": "published",
+      "id": "81559f80-c596-417b-b31e-66ba48c44652",
+      "sortOrder": 7,
+      "updatedAt": "2026-11-30T16:57:40.212Z",
+      "createdAt": "2026-11-30T16:57:40.212Z"
     }
   ]
 }
