@@ -918,3 +918,41 @@
 @media(prefers-reduced-motion:reduce){
   .heroCopy{transition:none !important}
 }
+
+
+/* Local cursor-tracking fisheye lens for the hero typography. */
+@media (min-width:651px) and (hover:hover) and (pointer:fine){
+  .heroCopy{position:relative}
+  .heroCopyLens{
+    position:absolute;
+    z-index:8;
+    width:236px;
+    height:236px;
+    border-radius:50%;
+    overflow:hidden;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .22s ease;
+    -webkit-mask-image:radial-gradient(circle, #000 0 58%, transparent 76%);
+    mask-image:radial-gradient(circle, #000 0 58%, transparent 76%);
+    will-change:left,top,opacity;
+  }
+  .heroCopyLensContent{
+    position:absolute!important;
+    inset:0 auto auto 0!important;
+    width:100%!important;
+    max-width:none!important;
+    height:100%;
+    margin:0!important;
+    padding:0!important;
+    transform-origin:center center;
+    transition:none!important;
+    pointer-events:none!important;
+    will-change:transform;
+  }
+  .heroCopyLensContent:hover{transform:none!important}
+  .heroCopyLensContent a{pointer-events:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .heroCopyLens{display:none!important}
+}
