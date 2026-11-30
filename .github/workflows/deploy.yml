@@ -1,4 +1,4 @@
-name: Build and deploy portfolio to GitHub Pages
+name: Build and deploy portfolio to GitHub Pages (fresh run)
 
 on:
   push:
