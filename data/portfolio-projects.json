@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T23:22:39.030Z",
+  "updatedAt": "2026-11-30T23:35:52.355Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -290,6 +290,36 @@
       "sortOrder": 8,
       "updatedAt": "2026-11-30T23:22:39.030Z",
       "createdAt": "2026-11-30T20:00:13.318Z"
+    },
+    {
+      "slug": "denty-clinic",
+      "titleEn": "Denty clinic",
+      "titleAr": "د/ أحمد جاسر",
+      "descriptionEn": "A dental professional providing comprehensive oral and dental care, with a focus on raising awareness about oral health through accessible and informative content. The visual direction balances a professional medical feel with a modern aesthetic, presenting services and educational content in a clear and engaging way that builds trust and reflects the doctor's expertise.",
+      "descriptionAr": "د/ أحمد جاسر  يقدم خدمات ورعاية متكاملة لصحة الفم والأسنان، ويهتم بتوعية الجمهور بأهمية العناية بصحة الأسنان من خلال محتوى طبي مبسط. ركزت في التوجه البصري على تحقيق توازن بين الطابع الطبي واللمسة العصرية، مع تقديم المعلومات والخدمات بأسلوب واضح وجذاب يعكس الاحترافية ويبني الثقة مع الجمهور.",
+      "category": "SOCIAL MEDIA",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796081122138-ad7f962a-clinic1.png",
+        "projects/new-project/1796081125061-49c5ef1c-ngi1.png",
+        "projects/new-project/1796081130119-eb2317dc-premium-care-copy.png",
+        "projects/new-project/1796081134694-24424818--.png",
+        "projects/new-project/1796081140318-6f337c28--.png",
+        "projects/new-project/1796081145609-aeaff9e3--.png",
+        "projects/new-project/1796081150518-0b10e11a--.png",
+        "projects/new-project/1796081157515-3354ae51--.png",
+        "projects/new-project/1796081161150-e6445fea--.png",
+        "projects/new-project/1796081199515-c2c31a0a-delta1.png",
+        "projects/new-project/1796081459897-dba68ece-alsunn1.png",
+        "projects/new-project/1796081500268-38311af1--1-1.png"
+      ],
+      "previewImage": "projects/new-project/1796081122138-ad7f962a-clinic1.png",
+      "status": "published",
+      "id": "b5379b90-0270-4f1e-86c0-12bc7b3ab610",
+      "sortOrder": 9,
+      "updatedAt": "2026-11-30T23:35:52.355Z",
+      "createdAt": "2026-11-30T23:35:52.355Z"
     }
   ]
 }
