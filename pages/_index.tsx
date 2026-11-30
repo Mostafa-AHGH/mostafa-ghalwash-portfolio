@@ -50,8 +50,25 @@ function ShowreelCard({ project, index }: { project: ProjectRecord; index: numbe
 
 function KeyVisualCard({ project, index }: { project: ProjectRecord; index: number }) {
   const location = useLocation();
+  const trackRef = useRef<HTMLElement | null>(null);
   const image = project.previewImage && (project.gallery ?? []).includes(project.previewImage) ? project.previewImage : project.gallery?.[0];
-  return <article className="keyVisualTrack" data-keyvisual style={{ "--key-index": index } as React.CSSProperties}>
+  useEffect(() => {
+    const update = () => {
+      const node = trackRef.current;
+      if (!node) return;
+      const rect = node.getBoundingClientRect();
+      const range = Math.max(1, rect.height - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / range));
+      node.style.setProperty("--scale", String(.82 + progress * .18));
+      node.style.setProperty("--detail-opacity", String(Math.max(0, Math.min(1, (progress - .48) / .42))));
+      node.style.setProperty("--detail-y", String((1 - progress) * 34) + "px");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, []);
+  return <article ref={trackRef} className="keyVisualTrack" data-keyvisual style={{ "--key-index": index } as React.CSSProperties}>
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
       <div className="keyVisualArtwork">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " key visual"} loading="lazy" decoding="async"/> : <span>MG®</span>}</div>
       <div className="keyVisualShade"/>
