@@ -10,6 +10,7 @@ import styles from "./admin.module.css";
 const PROJECT_CATEGORIES = [
   "BRAND IDENTITY",
   "SOCIAL MEDIA",
+  "KEY VISUAL",
   "CAMPAIGN",
   "PACKAGING",
   "PRINT DESIGN",
