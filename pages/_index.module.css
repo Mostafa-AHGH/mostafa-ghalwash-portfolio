@@ -528,3 +528,19 @@
   height: 100%;
   object-fit: cover;
 }
+
+
+/* iPhone and compact-screen project cards: preserve the horizontal rail without oversized tiles. */
+@media (max-width: 900px) {
+  .project { width: clamp(270px, 42vw, 390px); }
+  .previewStage { height: clamp(390px, 55vw, 480px); }
+}
+@media (max-width: 700px) {
+  .project { width: min(78vw, 340px); }
+  .previewStage { height: clamp(300px, 112vw, 420px); }
+  .railTrack { gap: 14px; padding: 8px 6vw 28px; }
+}
+@media (max-width: 380px) {
+  .project { width: 82vw; }
+  .previewStage { height: clamp(290px, 108vw, 360px); }
+}
