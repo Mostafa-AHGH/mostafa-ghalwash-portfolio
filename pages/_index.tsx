@@ -98,7 +98,7 @@ export default function HomePage() {
 
     <section className={styles.hero} id="top">
       <div className={styles.heroBackdrop}>
-        <img src={getAssetUrl("hero/mostafa-hero.jpg")} alt="Mostafa Ghalwash" fetchPriority="high" loading="eager" />
+        <img src={getAssetUrl("hero/mostafa-hero.webp")} alt="Mostafa Ghalwash" fetchPriority="high" loading="eager" />
       </div>
       <div className={styles.heroTopline}><span>MG® — PORTFOLIO 2026</span><span>{copy.eyebrow}</span></div>
       <div className={styles.heroContent}>
