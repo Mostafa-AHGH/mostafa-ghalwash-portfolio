@@ -188,23 +188,44 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
     </header>
 
     <section className={styles.hero} id="top">
-      <div className={styles.heroBackdrop} data-hero-backdrop>
-        <div className="heroThoughtOrbit" aria-hidden="true"><i/><i/><i/><i/><b>✳</b></div>
-        <img className="heroPortraitBase" src={getAssetUrl("hero/mostafa-hero.webp")} alt="Mostafa Ghalwash" fetchPriority="high" loading="eager" />
-        
-      </div>
-      <div className={styles.heroTopline}><span>MG® — PORTFOLIO 2026</span><span>{copy.eyebrow}</span></div>
-      
-      <div className={styles.heroContent}>
-        <p className={styles.heroKicker}><i /> {copy.eyebrow}</p>
-        <h1><span>{copy.heroTop}</span><strong>{copy.heroAccent}</strong><em>{copy.heroBottom}</em></h1>
-        <div className={styles.heroFoot}>
-          <p>{copy.intro}</p>
-          <a href="#work" className={styles.heroCta}>{copy.explore}<b><ArrowIcon direction="down" /></b></a>
+      <div className={styles.heroStage}>
+        <div className={styles.heroMeta}>
+          <span>MG® / PORTFOLIO 2026</span>
+          <span>INDEPENDENT GRAPHIC DESIGNER · EGYPT</span>
+        </div>
+
+        <div className={styles.heroPortrait}>
+          <div className={styles.heroPortraitGlow} />
+          <img
+            className={styles.heroPortraitImage}
+            src={getAssetUrl("hero/mostafa-hero.webp")}
+            alt="Mostafa Ghalwash"
+            fetchPriority="high"
+            loading="eager"
+          />
+          <span className={styles.heroPortraitStamp}>MG<sup>®</sup></span>
+        </div>
+
+        <div className={styles.heroCopy}>
+          <p className={styles.heroEyebrow}><i /> GRAPHIC DESIGNER / VISUAL THINKER</p>
+          <h1 className={styles.heroTitle}>
+            <span>Ideas</span>
+            <span>into <em>impact.</em></span>
+          </h1>
+          <p className={styles.heroDescription}>
+            I'm Mostafa Ghalwash — shaping bold visual identities, campaigns, and digital experiences that give ideas a presence.
+          </p>
+          <div className={styles.heroActions}>
+            <a href="#work" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
+            <a href="#contact" className={styles.heroSecondary}>LET'S TALK <ArrowIcon /></a>
+          </div>
+        </div>
+
+        <div className={styles.heroBottomLine}>
+          <span>BRAND IDENTITY&nbsp; / &nbsp;CAMPAIGNS&nbsp; / &nbsp;DIGITAL DESIGN</span>
+          <a href="#work">SCROLL TO DISCOVER <ArrowIcon direction="down" /></a>
         </div>
       </div>
-      <div className={styles.heroSideNote}><span>01 — 04</span><span>BRANDING / CAMPAIGNS / DIGITAL</span></div>
-      <a href="#work" className={styles.scrollCue}><span>{copy.scroll}</span><i><ArrowIcon direction="down" /></i></a>
     </section>
 
     <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>IDEAS INTO IMPACT <b><SparkIcon /></b> STRATEGY / DESIGN / DETAIL <b><SparkIcon /></b> MG® <b><SparkIcon /></b></span>)}</div></div>
