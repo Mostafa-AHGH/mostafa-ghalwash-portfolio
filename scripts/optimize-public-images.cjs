@@ -6,7 +6,8 @@ async function main() {
   const root = path.resolve(__dirname, "..");
   const data = JSON.parse(fs.readFileSync(path.join(root, "data", "portfolio-projects.json"), "utf8"));
   const sourceRoot = path.join(root, "public");
-  const outputRoot = path.join(root, "dist", "projects");
+  const outputRoot = path.join(root, "dist");
+  const projectOutputRoot = path.join(outputRoot, "projects");
   const references = new Set();
 
   for (const project of data.projects ?? []) {
@@ -23,8 +24,8 @@ async function main() {
     }
   }
 
-  fs.rmSync(outputRoot, { recursive: true, force: true });
-  fs.mkdirSync(outputRoot, { recursive: true });
+  fs.rmSync(projectOutputRoot, { recursive: true, force: true });
+  fs.mkdirSync(projectOutputRoot, { recursive: true });
 
   let sourceBytes = 0;
   let outputBytes = 0;
