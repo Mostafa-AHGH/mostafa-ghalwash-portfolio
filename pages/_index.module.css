@@ -590,11 +590,11 @@
 
 /* One portrait only: grayscale by default, the same image returns to full color on hover. */
 @media (min-width:901px){
-  .heroBackdrop>img.heroPortraitBase{
+  .heroBackdrop :global(.heroPortraitBase){
     filter:grayscale(1) contrast(1.06)!important;
     transition:filter .45s ease!important;
   }
-  .heroBackdrop:hover>img.heroPortraitBase{
+  .heroBackdrop:hover :global(.heroPortraitBase){
     filter:none!important;
   }
 }
