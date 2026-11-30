@@ -108,7 +108,8 @@ export async function uploadProjectImage(
 ): Promise<string> {
   const safeName = file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").slice(-90) || "image";
   const unique = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${safeName}`;
-  const path = `public/projects/${slug}/${unique}`;
+  const safeSlug = slug.normalize("NFKD").toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 64) || "new-project";
+  const path = `public/projects/${safeSlug}/${unique}`;
   const url = `${API}/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${urlFor(path)}`;
   const content = await fileToBase64(file);
   await new Promise<void>((resolve, reject) => {
