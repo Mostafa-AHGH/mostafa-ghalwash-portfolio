@@ -11,7 +11,7 @@ function ProjectTile({ project, index, lang }: { project: ProjectRecord; index: 
   const preview = project.previewImage && (project.gallery ?? []).includes(project.previewImage) ? project.previewImage : (project.gallery ?? []).find(Boolean);
   const location = useLocation();
 
-  return <article className={styles.project} style={{ "--card-index": index } as React.CSSProperties}>
+  return <article className={styles.project} data-reveal style={{ "--card-index": index } as React.CSSProperties}>
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className={styles.projectLink} aria-label={"Open " + title}>
       <div className={styles.previewStage}>
         {preview
@@ -81,7 +81,7 @@ export default function HomePage() {
             <a href="#work" className={styles.scroll}>SCROLL TO EXPLORE <b>↓︎</b></a>
           </div>
         </div>
-        <figure className={styles.heroPortrait}>
+        <figure className={styles.heroPortrait} data-reveal>
           <div className={styles.heroPhotoFallback} aria-hidden="true">MG<span>®</span></div>
           <img
             className={styles.heroPortraitImage}
