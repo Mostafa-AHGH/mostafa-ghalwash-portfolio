@@ -904,20 +904,6 @@
 }
 
 
-/* Subtle cursor-hover zoom for the hero copy, matching the portrait interaction. */
-@media (min-width:651px) and (hover:hover) and (pointer:fine){
-  .heroCopy{
-    transform-origin:left center;
-    transition:transform .75s cubic-bezier(.16,1,.3,1);
-    will-change:transform;
-  }
-  .heroCopy:hover{
-    transform:scale(1.018);
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .heroCopy{transition:none !important}
-}
 
 
 /* Local cursor-tracking fisheye lens for the hero typography. */
