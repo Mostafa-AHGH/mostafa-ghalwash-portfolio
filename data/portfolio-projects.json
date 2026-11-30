@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T00:23:52.226Z",
+  "updatedAt": "2026-11-30T00:41:54.851Z",
   "projects": [
     {
       "slug": "suaalplus",
@@ -75,6 +75,40 @@
       "sortOrder": 1,
       "updatedAt": "2026-11-30T00:23:52.226Z",
       "createdAt": "2026-11-30T00:23:52.226Z"
+    },
+    {
+      "slug": "sergany-market",
+      "titleEn": "Sergany – super market",
+      "titleAr": "سوبر ماركت السرجاني",
+      "descriptionEn": "A supermarket specializing in Egyptian products, bringing together the charm of rural Egyptian life with touches inspired by its rich heritage and civilization. This concept shaped the brand's visual identity and social media content through elements, colors, and details inspired by Egyptian culture, creating a distinctive visual experience that reflects the brand's character.",
+      "descriptionAr": "سوبر ماركت متخصص في المنتجات المصرية، يجمع بين روح الريف المصري ولمسات مستوحاة من الحضارة والتراث. انعكس الطابع ده على الهوية البصرية ومحتوى السوشيال ميديا، من خلال استخدام عناصر وألوان وتفاصيل مستوحاة من البيئة المصرية، لتقديم تجربة بصرية لها طابع مميز ومتناسق مع شخصية البراند.",
+      "category": "SOCIAL MEDIA",
+      "year": 2025,
+      "services": "Social Media",
+      "gallery": [
+        "projects/new-project/1795998779032-f4266ba1--.png",
+        "projects/new-project/1795998809358-443aff91--.png",
+        "projects/new-project/1795998840631-7bf3e25a--1-.png",
+        "projects/new-project/1795998870824-bea27bf3--.png",
+        "projects/new-project/1795998907716-d5c71603--.png",
+        "projects/new-project/1795998936124-cf8bb08d--.png",
+        "projects/new-project/1795998962228-fc40db4a--.png",
+        "projects/new-project/1795998991856-fb27eb5b--.png",
+        "projects/new-project/1795999019084-62f242d9--1-.png",
+        "projects/new-project/1795999047956-8eae8a45--.png",
+        "projects/new-project/1795999097502-a777d2d3--.png",
+        "projects/new-project/1795999129399-bbe48e24--.png",
+        "projects/new-project/1795999156817-75259da5--.png",
+        "projects/new-project/1795999185263-18b56015--.png",
+        "projects/new-project/1795999211965-7b6f7945--.png",
+        "projects/new-project/1795999239138-98df48bf--.png"
+      ],
+      "previewImage": "projects/new-project/1795998936124-cf8bb08d--.png",
+      "status": "published",
+      "id": "f9e9ddb3-ad49-43de-83ba-ef388e616f4b",
+      "sortOrder": 2,
+      "updatedAt": "2026-11-30T00:41:54.851Z",
+      "createdAt": "2026-11-30T00:41:54.851Z"
     }
   ]
 }
