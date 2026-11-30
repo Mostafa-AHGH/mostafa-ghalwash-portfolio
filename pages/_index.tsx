@@ -14,7 +14,14 @@ function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left"
   return <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[direction]} /></svg>;
 }
 function SparkIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round"><path d="M12 2.5 14.1 9.9 21.5 12l-7.4 2.1L12 21.5l-2.1-7.4L2.5 12l7.4-2.1L12 2.5Z"/><path d="m19 2 .7 2.3L22 5l-2.3.7L19 8l-.7-2.3L16 5l2.3-.7L19 2Z"/></svg>;
+  return <svg aria-hidden="true" viewBox="0 0 40 40" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 3.5C18.7 9.4 18.8 13.2 20 17"/><path d="M20 36.5C21.3 30.6 21.2 26.8 20 23"/>
+    <path d="M3.5 20C9.4 21.3 13.2 21.2 17 20"/><path d="M36.5 20C30.6 18.7 26.8 18.8 23 20"/>
+    <path d="M8.3 8.3C13.1 11.9 15.5 14.5 17.3 17.3"/><path d="M31.7 31.7C26.9 28.1 24.5 25.5 22.7 22.7"/>
+    <path d="M31.7 8.3C28.1 13.1 25.5 15.5 22.7 17.3"/><path d="M8.3 31.7C11.9 26.9 14.5 24.5 17.3 22.7"/>
+    <path d="M13.7 4.8C15.8 10.2 17.3 13.4 19 16.8"/><path d="M26.3 35.2C24.2 29.8 22.7 26.6 21 23.2"/>
+    <path d="M4.8 26.3C10.2 24.2 13.4 22.7 16.8 21"/><path d="M35.2 13.7C29.8 15.8 26.6 17.3 23.2 19"/>
+  </svg>;
 }
 
 function ShowreelCard({ project, index }: { project: ProjectRecord; index: number }) {
@@ -41,13 +48,42 @@ function ShowreelCard({ project, index }: { project: ProjectRecord; index: numbe
   </article>;
 }
 
+function KeyVisualCard({ project, index }: { project: ProjectRecord; index: number }) {
+  const location = useLocation();
+  const image = project.previewImage && (project.gallery ?? []).includes(project.previewImage) ? project.previewImage : project.gallery?.[0];
+  return <article className="keyVisualTrack" data-keyvisual style={{ "--key-index": index } as React.CSSProperties}>
+    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
+      <div className="keyVisualArtwork">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " key visual"} loading="lazy" decoding="async"/> : <span>MG®</span>}</div>
+      <div className="keyVisualShade"/>
+      <div className="keyVisualDetails"><span>CAMPAIGN / {project.year}</span><h3>{project.titleEn}</h3><p>{project.descriptionEn}</p><b>EXPLORE CAMPAIGN <ArrowIcon/></b></div>
+      <span className="keyVisualCount">{String(index+1).padStart(2,"0")} / KEY VISUAL</span>
+    </Link>
+  </article>;
+}
+
+function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
+  const [phase,setPhase] = useState(0);
+  const location = useLocation();
+  useEffect(() => {
+    const timer = window.setInterval(() => setPhase(value => (value + 1) % 3), 5200);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <div className={`brandingGrid brandingGridPhase${phase}`}>
+    {projects.map((project,index) => {
+      const image = project.previewImage && (project.gallery ?? []).includes(project.previewImage) ? project.previewImage : project.gallery?.[0];
+      return <Link key={project.id} to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="brandingTile" data-reveal style={{ "--brand-index": index } as React.CSSProperties}>
+        <div className="brandingTileImage">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " brand identity"} loading="lazy" decoding="async"/> : <span>MG®</span>}</div>
+        <div className="brandingTileCaption"><span>{String(index+1).padStart(2,"0")} / {project.year}</span><h3>{project.titleEn}</h3><b><ArrowIcon/></b></div>
+      </Link>;
+    })}
+  </div>;
+}
+
 export default function HomePage() {
-  const [filter, setFilter] = useState("ALL");
-  const railRef = useRef<HTMLDivElement | null>(null);
-  const [railIndex, setRailIndex] = useState(0);
   const projects = getPublishedProjects();
-  const categories = useMemo(() => ["ALL", ...Array.from(new Set(projects.map(p => p.category).filter(Boolean)))], [projects]);
-  const visibleProjects = useMemo(() => filter === "ALL" ? projects : projects.filter(p => p.category === filter), [filter, projects]);
+  const socialProjects = projects.filter(p => p.category.toUpperCase().includes("SOCIAL"));
+  const keyVisualProjects = projects.filter(p => /KEY VISUAL|CAMPAIGN/i.test(p.category));
+  const brandingProjects = projects.filter(p => /BRAND IDENTITY|BRANDING/i.test(p.category));
   const copy = {
 work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJECTS",
     eyebrow:"INDEPENDENT GRAPHIC DESIGNER · EGYPT", heroTop:"I TURN IDEAS INTO", heroAccent:"VISUAL STORIES", heroBottom:"THAT STAY.",
@@ -74,11 +110,11 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
     if (!("IntersectionObserver" in window)) { nodes.forEach(n => n.classList.add(styles.revealed)); return; }
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add(styles.revealed); observer.unobserve(entry.target); }
+      if (entry.isIntersecting) { entry.target.classList.add("revealed", styles.revealed); observer.unobserve(entry.target); }
     }), { threshold: .12, rootMargin: "0px 0px -5% 0px" });
     nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
-  }, [filter]);
+  }, [projects.length]);
 
   return <main className={styles.page} dir="ltr">
     <div className={styles.grain} aria-hidden="true" />
@@ -108,20 +144,23 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
     <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>IDEAS INTO IMPACT <b><SparkIcon /></b> STRATEGY / DESIGN / DETAIL <b><SparkIcon /></b> MG® <b><SparkIcon /></b></span>)}</div></div>
 
     <section className={styles.work} id="work">
-      <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>01 / {copy.reel}</span><h2>{copy.selected}<sup>{String(projects.length).padStart(2, "0")}</sup></h2></div><p>{copy.selectedSub}</p></div>
-      <div className="showreelToolbar">
-        <div className={styles.filters}>{categories.map(category => <button key={category} className={filter === category ? styles.filterActive : ""} onClick={() => { setFilter(category); if (railRef.current) railRef.current.scrollTo({ left: 0, behavior: "smooth" }); }}>{category === "ALL" ? copy.all : category}</button>)}</div>
-        <div className="showreelControls"><span>{String(railIndex + 1).padStart(2, "0")} <i>/</i> {String(visibleProjects.length).padStart(2, "0")}</span><button aria-label="Previous project" onClick={() => railRef.current?.scrollBy({ left: -Math.max(320, railRef.current.clientWidth * .72), behavior: "smooth" })}><ArrowIcon direction="left" /></button><button aria-label="Next project" onClick={() => railRef.current?.scrollBy({ left: Math.max(320, railRef.current.clientWidth * .72), behavior: "smooth" })}><ArrowIcon direction="right" /></button></div>
+      <div className={styles.sectionIntro} data-reveal>
+        <div><span className={styles.eyebrow}>01 / SOCIAL MEDIA</span><h2>Social stories<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
+        <p>Campaigns, content systems, and social-first visual directions built to make brands stand out.</p>
       </div>
-      <div className="showreelStage">
-        <div className="showreelTopline"><span>MG® — SELECTED WORK</span><span>SCROLL TO EXPLORE</span></div>
-        <div className="showreelRail" ref={railRef} key={filter}>
-          {visibleProjects.map((project, index) => <div className="showreelItem" data-card key={project.id}><ShowreelCard project={project} index={index} /></div>)}
-          <div className="showreelEnd"><span>THAT'S THE WORK.</span><b>MG®</b><span>MORE STORIES TO COME <ArrowIcon /></span></div>
-        </div>
-        <div className="showreelProgress"><span style={{ transform: `scaleX(${visibleProjects.length > 1 ? railIndex / (visibleProjects.length - 1) : 1})` }} /></div>
-      </div>
-      {visibleProjects.length === 0 && <p className={styles.empty}>NO PROJECTS IN THIS CATEGORY YET.</p>}
+      {socialProjects.length ? <div className="socialGrid">
+        {socialProjects.map((project,index)=><div className="socialGridItem" data-reveal key={project.id}><ShowreelCard project={project} index={index}/></div>)}
+      </div> : <div className="emptyWork" data-reveal>NEW SOCIAL WORK IS ON THE WAY.</div>}
+    </section>
+
+    <section className="keyVisualSection" id="key-visuals">
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>02 / KEY VISUALS</span><h2>One idea.<br/><em>One visual world.</em></h2><p>Campaign visuals built around one strong central idea.</p></div>
+      {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>KEY VISUAL PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
+    </section>
+
+    <section className="brandingSection" id="branding">
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / BRANDING</span><h2>Built to be<br/><em>recognised.</em></h2><p>Distinct identities, systems, and visual languages with a life beyond the logo.</p></div>
+      {brandingProjects.length ? <BrandingGrid projects={brandingProjects}/> : <div className="emptyWork" data-reveal>BRAND IDENTITY PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
     </section>
 
     <section className={styles.about} id="about">
