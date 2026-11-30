@@ -236,11 +236,11 @@
 
 
 /* Three distinct portfolio showcases */
-.socialShowcase{position:relative}
-.socialGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.2vw,52px) 20px}
-.socialGridGroup{min-height:min(84svh,900px);align-items:center;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,54px,0) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),visibility .7s}
-.socialGridGroup.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0) scale(1)}
-.socialGridItem{min-width:0;opacity:1;transform:none}
+:global(.socialShowcase){position:relative}
+:global(.socialGrid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.2vw,52px) 20px}
+:global(.socialGridGroup){min-height:min(84svh,900px);align-items:center;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,54px,0) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),visibility .7s}
+:global(.socialGridGroup.is-active){opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0) scale(1)}
+:global(.socialGridItem){min-width:0;opacity:1;transform:none}
 :global(.socialGrid) :global(.showCard){height:100%;opacity:0;transform:translateY(32px) scale(.985);transition:opacity .8s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
 :global(.socialGrid) :global(.showCard.revealed){opacity:1;transform:translateY(0) scale(1)}
 :global(.socialGrid) :global(.showCardMedia){height:auto;aspect-ratio:4/5;min-height:0;background:#151311}
@@ -293,8 +293,8 @@
 @keyframes gridShuffleIn{from{opacity:.35;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 :global(.emptyWork){margin:0 7vw 80px;padding:55px 0;border-top:1px solid #38312d;border-bottom:1px solid #38312d;color:#f3f0eb;font:800 clamp(30px,5vw,64px)/.95 var(--font-family-display);letter-spacing:-.06em}
 @media(max-width:900px){
- .socialGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px}
- .socialGridGroup{min-height:78svh}
+ :global(.socialGrid){grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px}
+ :global(.socialGridGroup){min-height:78svh}
  :global(.workSectionHeading){padding-left:5vw;padding-right:5vw}
  :global(.brandingGrid){padding:0 5vw}
 }
@@ -312,9 +312,9 @@
  .heroSideNote{bottom:30px}
  .scrollCue{bottom:30px}
  .work{padding:85px 6vw 70px}
- .socialGrid{grid-template-columns:1fr;gap:34px}
- .socialGridGroup{min-height:auto;padding:38px 0;gap:34px}
- .socialGridGroup:not(.is-active){display:none}
+ :global(.socialGrid){grid-template-columns:1fr;gap:34px}
+ :global(.socialGridGroup){min-height:auto;padding:38px 0;gap:34px}
+
  :global(.socialGrid) :global(.showCardMedia){aspect-ratio:4/4.7}
  :global(.socialGrid) :global(.showCardInfo h3){font-size:30px}
  :global(.socialGrid) :global(.showCardInfo p){font-size:10px;max-width:100%}
@@ -360,3 +360,6 @@
  .heroContent{width:68%;padding:70px 0 78px}
  .hero h1{font-size:clamp(58px,8.2vw,82px)}
 }
+
+/* Social cards inherit the active group's reveal, so they can fade both in and out. */
+:global(.socialGridGroup) :global(.showCard){opacity:1;transform:none;transition:none}
