@@ -276,6 +276,87 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
     footer:"MADE WITH CURIOSITY & INTENT.", scroll:"SCROLL TO EXPLORE"
   };
 
+  const heroCopyRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const host = heroCopyRef.current;
+    if (!host || !window.matchMedia("(min-width: 651px) and (hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const lens = document.createElement("div");
+    lens.className = styles.heroCopyLens;
+    lens.setAttribute("aria-hidden", "true");
+    const magnified = host.cloneNode(true) as HTMLDivElement;
+    magnified.classList.add(styles.heroCopyLensContent);
+    magnified.removeAttribute("id");
+    magnified.setAttribute("aria-hidden", "true");
+    magnified.setAttribute("inert", "");
+    lens.appendChild(magnified);
+    host.appendChild(lens);
+
+    let x = 0, y = 0, targetX = 0, targetY = 0, raf = 0;
+    let active = false;
+    const radius = 118;
+    const zoom = 1.28;
+
+    const placeLens = () => {
+      lens.style.left = `${x - radius}px`;
+      lens.style.top = `${y - radius}px`;
+      magnified.style.transformOrigin = `${x}px ${y}px`;
+      magnified.style.transform = `scale(${zoom})`;
+    };
+
+    const animate = () => {
+      x += (targetX - x) * .2;
+      y += (targetY - y) * .2;
+      placeLens();
+      if (active && (Math.abs(targetX - x) > .12 || Math.abs(targetY - y) > .12)) {
+        raf = window.requestAnimationFrame(animate);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const onMove = (event: PointerEvent) => {
+      const rect = host.getBoundingClientRect();
+      targetX = event.clientX - rect.left;
+      targetY = event.clientY - rect.top;
+      if (!active) {
+        active = true;
+        x = targetX;
+        y = targetY;
+        lens.style.opacity = "1";
+        placeLens();
+      }
+      if (!raf) raf = window.requestAnimationFrame(animate);
+    };
+
+    const onLeave = () => {
+      active = false;
+      lens.style.opacity = "0";
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    const syncSize = () => {
+      const rect = host.getBoundingClientRect();
+      magnified.style.width = `${rect.width}px`;
+      magnified.style.height = `${rect.height}px`;
+    };
+
+    syncSize();
+    const observer = new ResizeObserver(syncSize);
+    observer.observe(host);
+    host.addEventListener("pointermove", onMove);
+    host.addEventListener("pointerleave", onLeave);
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      observer.disconnect();
+      host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerleave", onLeave);
+      lens.remove();
+    };
+  }, []);
+
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
     if (!("IntersectionObserver" in window)) { nodes.forEach(n => n.classList.add("revealed", styles.revealed)); return; }
@@ -313,7 +394,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
           <span className={styles.heroPortraitSide}>THE HUMAN BEHIND THE VISUALS</span>
         </div>
 
-        <div className={styles.heroCopy}>
+        <div className={styles.heroCopy} ref={heroCopyRef}>
           <p className={styles.heroEyebrow}><i /> GRAPHIC DESIGNER / VISUAL THINKER</p>
           <h1 className={styles.heroTitle}>
             <span>Ideas</span>
