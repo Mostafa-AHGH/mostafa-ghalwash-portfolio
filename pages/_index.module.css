@@ -197,3 +197,39 @@
 @media(prefers-reduced-motion:reduce){
  :global(.showCard),:global(.showCardMedia img),:global(.showCardAura),:global(.showCardOpen),:global(.showCardHover){transition:none;transform:none}
 }
+
+
+/* More expressive motion language: staged reveals, slow image drift, and depth cues. */
+.heroBackdrop:before{content:"";position:absolute;z-index:2;width:46%;aspect-ratio:1;right:13%;top:13%;border:1px solid rgba(237,41,41,.3);border-radius:50%;box-shadow:0 0 0 22px rgba(237,41,41,.025),0 0 0 54px rgba(237,41,41,.018);animation:orbitBreath 8s ease-in-out infinite;pointer-events:none}
+.heroBackdrop img{animation:heroPortraitDrift 9s ease-in-out infinite;transform-origin:58% 48%}
+.hero:after{content:"";position:absolute;z-index:1;top:0;bottom:0;left:5.5vw;width:1px;background:linear-gradient(transparent,rgba(237,41,41,.4) 30%,rgba(237,41,41,.08) 70%,transparent);opacity:.65}
+.heroContent{animation:heroContentIn 1.1s cubic-bezier(.16,.75,.2,1) both}
+.hero h1 span,.hero h1 strong,.hero h1 em{clip-path:inset(0 0 0 0);will-change:transform,opacity}
+.hero h1 span{animation:heroLineIn 1s .12s cubic-bezier(.16,.75,.2,1) both}
+.hero h1 strong{animation:heroLineIn 1s .24s cubic-bezier(.16,.75,.2,1) both}
+.hero h1 em{animation:heroLineIn 1s .36s cubic-bezier(.16,.75,.2,1) both}
+.sectionIntro[data-reveal],.aboutLabel[data-reveal],.aboutMain[data-reveal],.processHead[data-reveal]{opacity:0;transform:translateY(36px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.sectionIntro.revealed,.aboutLabel.revealed,.aboutMain.revealed,.processHead.revealed{opacity:1;transform:translateY(0)}
+.aboutMain.revealed h2{animation:aboutHeadlineIn .95s .12s cubic-bezier(.16,.75,.2,1) both}
+.stats>div{transition:transform .35s}.stats>div:hover{transform:translateY(-8px)}
+.stats>div strong{transition:color .3s}.stats>div:hover strong{color:#ed2929}
+.serviceRow{position:relative;overflow:hidden}
+.serviceRow:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#ed2929;transform:scaleY(0);transform-origin:bottom;transition:transform .4s}
+.serviceRow:hover:before{transform:scaleY(1)}
+.processSteps article{position:relative;overflow:hidden}
+.processSteps article:after{content:"";position:absolute;left:0;right:18px;top:-1px;height:2px;background:#ed2929;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.processSteps article.revealed:after{transform:scaleX(1)}
+.footer h2{transform-origin:left center;animation:footerPulse 7s ease-in-out infinite alternate}
+@keyframes heroPortraitDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-1.1%, -1.4%,0) scale(1.025)}}
+@keyframes orbitBreath{0%,100%{transform:scale(.94) rotate(-8deg);opacity:.45}50%{transform:scale(1.06) rotate(8deg);opacity:.95}}
+@keyframes heroLineIn{from{opacity:0;transform:translate3d(0,115%,0);filter:blur(12px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes heroContentIn{from{opacity:0}to{opacity:1}}
+@keyframes aboutHeadlineIn{from{opacity:0;transform:translateY(28px);letter-spacing:-.04em}to{opacity:1;transform:translateY(0);letter-spacing:-.08em}}
+@keyframes footerPulse{from{transform:scale(1)}to{transform:scale(1.012)}}
+@media(max-width:650px){.heroBackdrop:before{right:8%;top:22%;width:56%}.hero:after{left:3vw}.footer h2{animation:none}}
+@media(prefers-reduced-motion:reduce){
+ .heroBackdrop:before,.heroBackdrop img,.heroContent,.hero h1 span,.hero h1 strong,.hero h1 em,.footer h2{animation:none}
+ .sectionIntro[data-reveal],.aboutLabel[data-reveal],.aboutMain[data-reveal],.processHead[data-reveal]{opacity:1;transform:none;transition:none}
+ .aboutMain.revealed h2{animation:none}
+ .processSteps article:after{transition:none}
+}
