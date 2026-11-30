@@ -902,3 +902,19 @@
 @media(prefers-reduced-motion:reduce){
   .heroPortraitImage{transition:none !important}
 }
+
+
+/* Hero headline emphasis: larger editorial scale with the opening word in brand red. */
+.heroTitle{
+  font-size:clamp(86px,10.4vw,154px);
+}
+.heroTitle>span:first-child{
+  color:var(--red);
+}
+@media(max-width:900px) and (min-width:651px){
+  .heroTitle{font-size:clamp(82px,11.2vw,124px)}
+}
+@media(max-width:650px){
+  .heroTitle{font-size:clamp(64px,15vw,96px)}
+  .heroTitle>span:first-child{color:var(--red)}
+}
