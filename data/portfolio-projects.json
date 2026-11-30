@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T01:49:45.118Z",
+  "updatedAt": "2026-11-30T16:22:28.367Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -193,6 +193,34 @@
       "sortOrder": 5,
       "updatedAt": "2026-11-30T00:42:36.549Z",
       "createdAt": "2026-11-30T00:41:54.851Z"
+    },
+    {
+      "slug": "mashrek",
+      "titleEn": " Mashrek – Solar Energy",
+      "titleAr": "مشرق  – للطاقة الشمسية",
+      "descriptionEn": "A company specializing in solar energy solutions, primarily targeting agricultural and industrial projects, as well as small and medium-sized businesses. Its vision focuses on supporting Egypt's transition to clean, renewable energy by providing solutions that help businesses adopt solar power. This vision shaped the visual direction, reflecting sustainability, innovation, and the technical nature of the industry.",
+      "descriptionAr": "شركة متخصصة في حلول الطاقة الشمسية، تستهدف بشكل أساسي المشروعات الزراعية والصناعية، إلى جانب المشروعات الصغيرة والمتوسطة. يرتكز توجهها على دعم التحول نحو الطاقة النظيفة والمتجددة في مصر، من خلال توفير حلول تساعد الأنشطة المختلفة على الاعتماد على الطاقة الشمسية. انعكس ذلك على المحتوى البصري من خلال توجه يعكس الاستدامة والتطور والطابع التقني للمجال.",
+      "category": "SOCIAL MEDIA",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/mashrek/1796055514601-44f4f4f1--copy.png",
+        "projects/mashrek/1796055519904-c290e3e2-8-.png",
+        "projects/mashrek/1796055545700-8fc679f7-albu-solarfriArtboard-1.png",
+        "projects/mashrek/1796055559666-829ce478-solarcells-caroslArtboard-1-copy-5.png",
+        "projects/mashrek/1796055569233-7fb6939a--25.png",
+        "projects/mashrek/1796055581696-9edd4a70--.png",
+        "projects/mashrek/1796055631489-9f0b8153--cover.png",
+        "projects/mashrek/1796055649443-9ea29ab1--.png",
+        "projects/mashrek/1796055698004-666a8eee--1010.png",
+        "projects/mashrek/1796055728287-519b02f1--03.jpg"
+      ],
+      "previewImage": "projects/mashrek/1796055728287-519b02f1--03.jpg",
+      "status": "published",
+      "id": "40e21182-7a86-440e-a706-78a183029729",
+      "sortOrder": 6,
+      "updatedAt": "2026-11-30T16:22:28.367Z",
+      "createdAt": "2026-11-30T16:22:28.367Z"
     }
   ]
 }
