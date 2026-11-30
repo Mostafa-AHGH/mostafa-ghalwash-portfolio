@@ -8,7 +8,7 @@
     "build": "vite build && node scripts/optimize-public-images.cjs",
     "preview": "vite preview --host 0.0.0.0",
     "predev": "node scripts/assemble-hero.cjs && node scripts/prepare-published-data.cjs",
-    "prebuild": "node scripts/prepare-published-data.cjs"
+    "prebuild": "node scripts/assemble-hero.cjs && node scripts/prepare-published-data.cjs"
   },
   "dependencies": {
     "react": "19.2.1",
