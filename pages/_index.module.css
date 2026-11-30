@@ -727,3 +727,111 @@
   .heroEyebrow,.heroTitle>span,.heroDescription,.heroActions,.heroPortraitImage{animation:none!important}
   .heroPrimary,.heroSecondary,.heroBottomLine a{transition:none!important}
 }
+
+
+/* Hero visual layer: graphic orbit, editorial markers and a real one-image hover reveal */
+.heroPortrait{
+  pointer-events:auto;
+  overflow:visible;
+}
+.heroPortrait:before{
+  content:"";position:absolute;z-index:-1;inset:12% 1% 7% 7%;
+  border:1px solid rgba(243,240,235,.15);
+  clip-path:polygon(0 0,100% 0,100% 86%,86% 100%,0 100%);
+}
+.heroPortrait:after{
+  content:"";position:absolute;z-index:2;left:8%;top:18%;width:18px;height:18px;
+  border-left:1px solid var(--red);border-top:1px solid var(--red);
+  box-shadow:calc(min(57vw,820px) * .74) 0 0 -1px rgba(237,41,41,0);
+  pointer-events:none;
+}
+.heroPortraitImage{
+  position:relative;z-index:1;
+  filter:grayscale(1) contrast(1.08) brightness(.94) drop-shadow(0 22px 52px rgba(0,0,0,.4));
+  transition:filter .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);
+  transform:translateY(2%) scale(1.015);
+  will-change:filter,transform;
+}
+.heroPortrait:hover .heroPortraitImage{
+  filter:grayscale(0) saturate(1.06) contrast(1.02) drop-shadow(0 26px 65px rgba(0,0,0,.48));
+  transform:translateY(1%) scale(1.045);
+}
+.heroPortraitOrbit{
+  position:absolute;z-index:0;width:min(78%,620px);aspect-ratio:1;
+  right:0;top:13%;border:1px solid rgba(243,240,235,.2);border-radius:50%;
+  transform:rotate(-18deg);pointer-events:none;
+}
+.heroPortraitOrbit:before,.heroPortraitOrbit:after{
+  content:"";position:absolute;inset:8%;border:1px dashed rgba(237,41,41,.42);border-radius:50%;
+  animation:heroOrbitSpin 28s linear infinite;
+}
+.heroPortraitOrbit:after{
+  inset:19%;border-style:solid;border-color:rgba(243,240,235,.12);
+  animation:heroOrbitSpin 36s linear infinite reverse;
+}
+.heroPortraitOrbit i{
+  position:absolute;left:50%;top:-4px;width:8px;height:8px;border-radius:50%;
+  background:var(--red);box-shadow:0 0 18px rgba(237,41,41,.85);
+}
+.heroPortraitOrbit i:nth-child(2){left:auto;right:12%;top:76%;width:5px;height:5px;background:var(--paper)}
+.heroPortraitOrbit i:nth-child(3){left:15%;top:23%;width:4px;height:4px;background:var(--red)}
+.heroPortraitOrbit b{
+  position:absolute;right:8%;top:13%;display:grid;place-items:center;width:35px;height:35px;
+  border:1px solid rgba(237,41,41,.65);border-radius:50%;background:#090909;
+  color:var(--red);font:400 18px serif;animation:heroSpark 3s ease-in-out infinite;
+}
+.heroPortraitIndex{
+  position:absolute;z-index:0;left:-4%;top:12%;
+  color:rgba(243,240,235,.055);font:800 clamp(130px,19vw,270px)/.8 var(--font-family-display);
+  letter-spacing:-.12em;pointer-events:none;user-select:none;
+}
+.heroPortraitStamp{
+  z-index:4;right:2%;bottom:11%;width:56px;height:56px;
+  display:grid;place-items:center;border:1px solid rgba(243,240,235,.5);
+  border-radius:50%;background:rgba(9,9,9,.72);backdrop-filter:blur(8px);
+  font-size:17px;transform:rotate(10deg);transition:transform .5s,border-color .5s,color .5s;
+}
+.heroPortrait:hover .heroPortraitStamp{transform:rotate(0) scale(1.08);border-color:var(--red);color:var(--red)}
+.heroPortraitHint{
+  position:absolute;z-index:4;left:2%;bottom:13%;display:flex;align-items:center;gap:9px;
+  color:#b5aea6;font:700 7px var(--font-family-display);letter-spacing:1.5px;
+  transition:color .35s,transform .35s;
+}
+.heroPortraitHint i{display:block;width:23px;height:1px;background:var(--red);transition:width .35s}
+.heroPortrait:hover .heroPortraitHint{color:var(--paper);transform:translateX(5px)}
+.heroPortrait:hover .heroPortraitHint i{width:36px}
+.heroPortraitSide{
+  position:absolute;z-index:4;right:-2.5%;top:35%;writing-mode:vertical-rl;
+  color:#77716a;font:700 7px var(--font-family-display);letter-spacing:2px;
+}
+@keyframes heroOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes heroSpark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.13)}}
+.heroCopy{width:min(62%,780px)}
+.heroTitle{font-size:clamp(76px,9.3vw,138px);text-shadow:0 10px 50px rgba(0,0,0,.2)}
+.heroDescription{max-width:390px}
+.heroMeta{z-index:5}
+@media(max-width:900px) and (min-width:651px){
+  .heroPortrait{right:-4%;width:62%}
+  .heroPortraitSide{right:-1%}
+  .heroPortraitHint{font-size:6px;letter-spacing:1px}
+  .heroCopy{width:72%}
+}
+@media(max-width:650px){
+  .heroPortrait{pointer-events:auto;overflow:visible}
+  .heroPortraitImage{
+    filter:grayscale(1) contrast(1.06) brightness(.96);
+    transform:none;
+  }
+  .heroPortrait:active .heroPortraitImage{filter:grayscale(0) saturate(1.05)}
+  .heroPortraitOrbit{width:90%;right:2%;top:7%}
+  .heroPortraitIndex{left:0;top:4%;font-size:150px}
+  .heroPortraitSide{right:-3%;top:26%;font-size:5px}
+  .heroPortraitHint{left:0;bottom:9%;font-size:6px}
+  .heroPortraitStamp{right:1%;bottom:7%;width:43px;height:43px;font-size:14px}
+  .heroPortrait:after{display:none}
+  .heroPortrait:hover .heroPortraitImage{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .heroPortraitOrbit:before,.heroPortraitOrbit:after,.heroPortraitOrbit b{animation:none!important}
+  .heroPortraitImage,.heroPortraitStamp,.heroPortraitHint,.heroPortraitHint i{transition:none!important}
+}
