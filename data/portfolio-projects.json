@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T23:50:44.769Z",
+  "updatedAt": "2026-11-30T23:55:05.016Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -410,6 +410,43 @@
       "sortOrder": 12,
       "updatedAt": "2026-11-30T23:50:44.769Z",
       "createdAt": "2026-11-30T23:50:44.769Z"
+    },
+    {
+      "slug": "monaco",
+      "titleEn": "Monaco - Real Estate",
+      "titleAr": "موناكو - للتطوير العقاري",
+      "descriptionEn": "A real estate development company focused on creating projects that bring together thoughtful design and property value. The visual direction follows a Premium Minimalist approach, using clean and elegant layouts, subtle details, and refined compositions to communicate a sense of sophistication that reflects the brand's character and positioning in the real estate market.",
+      "descriptionAr": "شركة متخصصة في التطوير العقاري، تهتم بتقديم مشروعات تجمع بين جودة التصميم والقيمة العقارية. اعتمدت في التوجه البصري على أسلوب الـPremium Minimalism، من خلال تصميمات بسيطة وأنيقة، مع التركيز على التفاصيل والمساحات والتكوينات الهادئة لإبراز طابع راقٍ يعكس شخصية البراند ومكانته في السوق العقاري.",
+      "category": "SOCIAL MEDIA",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796082734333-34472f53--.png",
+        "projects/new-project/1796082742066-f9e64e12--.png",
+        "projects/new-project/1796082748470-28c0fbf3--.png",
+        "projects/new-project/1796082751628-27d88baf--.png",
+        "projects/new-project/1796082757665-e3861b1a--3.png",
+        "projects/new-project/1796082764956-518ea4a0--.png",
+        "projects/new-project/1796082773255-d4deca5d--.png",
+        "projects/new-project/1796082783103-3deefdc3--.png",
+        "projects/new-project/1796082788765-ee9cd9d6--.png",
+        "projects/new-project/1796082795602-aa2f5a0b--.png",
+        "projects/new-project/1796082801930-1910aad9--.png",
+        "projects/new-project/1796082808043-d23b086b--.png",
+        "projects/new-project/1796082816222-b1ce6c42--.png",
+        "projects/new-project/1796082824359-788b466c--.png",
+        "projects/new-project/1796082830613-abe9eba5--.png",
+        "projects/new-project/1796082838333-0ec7ee0b--.png",
+        "projects/new-project/1796082846313-a389ac71--.png",
+        "projects/new-project/1796082853420-0e6363b8--.png",
+        "projects/new-project/1796082861682-4f9b8bf2--.png"
+      ],
+      "previewImage": "projects/new-project/1796082751628-27d88baf--.png",
+      "status": "published",
+      "id": "5d883c96-3c27-4416-be71-3434a21c2d01",
+      "sortOrder": 13,
+      "updatedAt": "2026-11-30T23:55:05.016Z",
+      "createdAt": "2026-11-30T23:55:05.016Z"
     }
   ]
 }
