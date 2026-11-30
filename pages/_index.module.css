@@ -424,30 +424,29 @@
 }
 
 
-/* Final desktop hero pass: remove unwanted glow, give the copy room, and bring the portrait forward. */
+/* Corrected desktop hero: all effects target their actual global hooks. */
 @media (min-width:901px){
  .hero:before{background:#090909!important}
- .heroBackdrop:before,.heroContent:before{display:none!important;content:none!important;background:none!important}
- .heroBackdrop{width:min(61vw,930px)!important;right:-1.5vw!important;overflow:visible}
- .heroBackdrop img{object-fit:contain!important;object-position: right 22%!important;transform:scale(1.13);transform-origin:72% 28%}
- .heroBackdrop :global(.heroPortraitBase){transform:scale(1.13);transform-origin:72% 28%}
- :global(.heroColorLens) img{object-fit:contain!important;object-position:right 22%!important;transform:scale(1.13);transform-origin:72% 28%}
- .heroContent{width:min(63%,900px)!important;max-width:900px;padding:clamp(50px,7vh,82px) 0 76px!important}
- .hero h1{width:100%;max-width:none!important;font-size:clamp(52px,6.15vw,98px)!important;line-height:.94!important;letter-spacing:-.075em!important;overflow:visible!important}
- .hero h1 span,.hero h1 strong,.hero h1 em{max-width:100%;white-space:nowrap;overflow:visible}
- .heroFoot{max-width:680px;margin-top:34px}
- .heroThoughtOrbit{position:absolute;z-index:4;left:69%;top:22%;width:clamp(220px,25vw,370px);height:clamp(125px,14vw,205px);transform:translate(-50%,-50%);pointer-events:none}
- .heroThoughtOrbit:before,.heroThoughtOrbit:after{content:"";position:absolute;inset:8% 3%;border:1px solid rgba(243,240,235,.38);border-radius:50%;transform:rotate(-22deg);animation:thoughtOrbit 18s linear infinite}
- .heroThoughtOrbit:after{inset:20% -4%;border-color:rgba(237,41,41,.55);transform:rotate(34deg);animation:thoughtOrbitReverse 24s linear infinite}
- .heroThoughtOrbit i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ed2929;box-shadow:0 0 12px rgba(237,41,41,.9);left:50%;top:2%;animation:thoughtFloat 3.5s ease-in-out infinite}
- .heroThoughtOrbit i:nth-child(2){left:4%;top:54%;animation-delay:-.8s;background:#f3f0eb}
- .heroThoughtOrbit i:nth-child(3){left:89%;top:38%;animation-delay:-1.7s}
- .heroThoughtOrbit i:nth-child(4){left:62%;top:91%;animation-delay:-2.4s;background:#f3f0eb}
- .heroThoughtOrbit b{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(243,240,235,.25);border-radius:50%;background:rgba(9,9,9,.5);color:#ed2929;font:400 18px serif;transform:translate(-50%,-50%);animation:thoughtPulse 4s ease-in-out infinite}
+ .heroBackdrop:before,.heroBackdrop:after,.heroContent:before{display:none!important;content:none!important;background:none!important;box-shadow:none!important}
+ .heroBackdrop{width:min(64vw,980px)!important;right:-2vw!important;overflow:visible}
+ .heroBackdrop :global(.heroPortraitBase){object-fit:contain!important;object-position:right top!important;transform:scale(1.2)!important;transform-origin:72% 18%!important}
+ :global(.heroColorLens) img{object-fit:contain!important;object-position:right top!important;transform:scale(1.2)!important;transform-origin:72% 18%!important}
+ .heroContent{width:min(59%,850px)!important;max-width:850px;padding:clamp(44px,6vh,72px) 0 68px!important}
+ .hero h1{width:100%;max-width:100%!important;font-size:clamp(44px,5.15vw,82px)!important;line-height:.98!important;letter-spacing:-.072em!important;overflow:visible!important}
+ .hero h1 span,.hero h1 strong,.hero h1 em{display:block;max-width:100%;white-space:normal!important;overflow:visible!important}
+ .heroFoot{max-width:650px;margin-top:30px}
+ :global(.heroThoughtOrbit){position:absolute;z-index:4;left:70%;top:20%;width:clamp(220px,25vw,370px);height:clamp(125px,14vw,205px);transform:translate(-50%,-50%);pointer-events:none}
+ :global(.heroThoughtOrbit):before,:global(.heroThoughtOrbit):after{content:"";position:absolute;inset:8% 3%;border:1px solid rgba(243,240,235,.38);border-radius:50%;transform:rotate(-22deg);animation:thoughtOrbit 18s linear infinite}
+ :global(.heroThoughtOrbit):after{inset:20% -4%;border-color:rgba(237,41,41,.55);transform:rotate(34deg);animation:thoughtOrbitReverse 24s linear infinite}
+ :global(.heroThoughtOrbit) i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ed2929;box-shadow:0 0 12px rgba(237,41,41,.9);left:50%;top:2%;animation:thoughtFloat 3.5s ease-in-out infinite}
+ :global(.heroThoughtOrbit) i:nth-child(2){left:4%;top:54%;animation-delay:-.8s;background:#f3f0eb}
+ :global(.heroThoughtOrbit) i:nth-child(3){left:89%;top:38%;animation-delay:-1.7s}
+ :global(.heroThoughtOrbit) i:nth-child(4){left:62%;top:91%;animation-delay:-2.4s;background:#f3f0eb}
+ :global(.heroThoughtOrbit) b{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(243,240,235,.25);border-radius:50%;background:rgba(9,9,9,.5);color:#ed2929;font:400 18px serif;transform:translate(-50%,-50%);animation:thoughtPulse 4s ease-in-out infinite}
 }
 @keyframes thoughtOrbit{to{transform:rotate(338deg)}}
 @keyframes thoughtOrbitReverse{to{transform:rotate(-326deg)}}
 @keyframes thoughtFloat{0%,100%{translate:0 0;opacity:.65}50%{translate:0 -7px;opacity:1}}
 @keyframes thoughtPulse{0%,100%{scale:.88;opacity:.65}50%{scale:1.12;opacity:1}}
-@media(max-width:900px){.heroThoughtOrbit{display:none}}
-@media(prefers-reduced-motion:reduce){.heroThoughtOrbit,.heroThoughtOrbit:before,.heroThoughtOrbit:after,.heroThoughtOrbit i,.heroThoughtOrbit b{animation:none!important}}
+@media(max-width:900px){:global(.heroThoughtOrbit){display:none}}
+@media(prefers-reduced-motion:reduce){:global(.heroThoughtOrbit),:global(.heroThoughtOrbit):before,:global(.heroThoughtOrbit):after,:global(.heroThoughtOrbit) i,:global(.heroThoughtOrbit) b{animation:none!important}}
