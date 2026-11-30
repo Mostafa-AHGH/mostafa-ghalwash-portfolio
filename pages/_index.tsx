@@ -122,7 +122,7 @@ export default function HomePage() {
         <div className="showreelControls"><span>{String(railIndex + 1).padStart(2, "0")} <i>/</i> {String(visibleProjects.length).padStart(2, "0")}</span><button aria-label="Previous project" onClick={() => railRef.current?.scrollBy({ left: -Math.max(320, railRef.current.clientWidth * .72), behavior: "smooth" })}>←</button><button aria-label="Next project" onClick={() => railRef.current?.scrollBy({ left: Math.max(320, railRef.current.clientWidth * .72), behavior: "smooth" })}>→</button></div>
       </div>
       <div className="showreelStage">
-        <div className="showreelTopline"><span>MG® — SELECTED WORK</span><span>DRAG / SCROLL TO EXPLORE</span></div>
+        <div className="showreelTopline"><span>MG® — SELECTED WORK</span><span>SCROLL TO EXPLORE</span></div>
         <div className="showreelRail" ref={railRef} key={filter}>
           {visibleProjects.map((project, index) => <div className="showreelItem" data-card key={project.id}><ShowreelCard project={project} index={index} lang={lang} /></div>)}
           <div className="showreelEnd"><span>THAT'S THE WORK.</span><b>MG®</b><span>MORE STORIES TO COME ↗</span></div>
