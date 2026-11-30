@@ -14,13 +14,10 @@ function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left"
   return <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[direction]} /></svg>;
 }
 function SparkIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 40 40" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 3.5C18.7 9.4 18.8 13.2 20 17"/><path d="M20 36.5C21.3 30.6 21.2 26.8 20 23"/>
-    <path d="M3.5 20C9.4 21.3 13.2 21.2 17 20"/><path d="M36.5 20C30.6 18.7 26.8 18.8 23 20"/>
-    <path d="M8.3 8.3C13.1 11.9 15.5 14.5 17.3 17.3"/><path d="M31.7 31.7C26.9 28.1 24.5 25.5 22.7 22.7"/>
-    <path d="M31.7 8.3C28.1 13.1 25.5 15.5 22.7 17.3"/><path d="M8.3 31.7C11.9 26.9 14.5 24.5 17.3 22.7"/>
-    <path d="M13.7 4.8C15.8 10.2 17.3 13.4 19 16.8"/><path d="M26.3 35.2C24.2 29.8 22.7 26.6 21 23.2"/>
-    <path d="M4.8 26.3C10.2 24.2 13.4 22.7 16.8 21"/><path d="M35.2 13.7C29.8 15.8 26.6 17.3 23.2 19"/>
+  return <svg aria-hidden="true" viewBox="0 0 48 48" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
+    <path d="M24 3.5V14 M24 34V44.5 M3.5 24H14 M34 24H44.5"/>
+    <path d="M9.5 9.5 17 17 M31 31 38.5 38.5 M38.5 9.5 31 17 M17 31 9.5 38.5"/>
+    <path d="M24 7.5V14.5 M24 33.5V40.5 M7.5 24H14.5 M33.5 24H40.5" opacity=".55"/>
   </svg>;
 }
 
@@ -46,6 +43,50 @@ function ShowreelCard({ project, index }: { project: ProjectRecord; index: numbe
       </div>
     </Link>
   </article>;
+}
+
+function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
+  const groups = Array.from({ length: Math.ceil(projects.length / 3) }, (_, index) => projects.slice(index * 3, index * 3 + 3));
+  const rootRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const updateActiveGroup = () => {
+      const nodes = Array.from(root.querySelectorAll<HTMLElement>("[data-social-group]"));
+      const viewportCenter = window.innerHeight * 0.52;
+      let active: HTMLElement | null = null;
+      let closestDistance = Number.POSITIVE_INFINITY;
+      nodes.forEach(node => {
+        const rect = node.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+        const distance = Math.abs((rect.top + rect.bottom) / 2 - viewportCenter);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          active = node;
+        }
+      });
+      nodes.forEach(node => node.classList.toggle("is-active", node === active));
+    };
+    updateActiveGroup();
+    window.addEventListener("scroll", updateActiveGroup, { passive: true });
+    window.addEventListener("resize", updateActiveGroup);
+    return () => {
+      window.removeEventListener("scroll", updateActiveGroup);
+      window.removeEventListener("resize", updateActiveGroup);
+    };
+  }, [projects.length]);
+
+  return <div ref={rootRef} className="socialShowcase">
+    {groups.map((group, groupIndex) => <div key={groupIndex} className="socialGrid socialGridGroup" data-social-group>
+      {group.map((project, index) => {
+        const absoluteIndex = groupIndex * 3 + index;
+        return <div className="socialGridItem" key={project.id}>
+          <ShowreelCard project={project} index={absoluteIndex} />
+        </div>;
+      })}
+    </div>)}
+  </div>;
 }
 
 function KeyVisualCard({ project, index }: { project: ProjectRecord; index: number }) {
@@ -165,9 +206,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
         <div><span className={styles.eyebrow}>01 / SOCIAL MEDIA</span><h2>Social stories<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
         <p>Campaigns, content systems, and social-first visual directions built to make brands stand out.</p>
       </div>
-      {socialProjects.length ? <div className="socialGrid">
-        {socialProjects.map((project,index)=><div className="socialGridItem" data-reveal key={project.id}><ShowreelCard project={project} index={index}/></div>)}
-      </div> : <div className="emptyWork" data-reveal>NEW SOCIAL WORK IS ON THE WAY.</div>}
+      {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>NEW SOCIAL WORK IS ON THE WAY.</div>}
     </section>
 
     <section className="keyVisualSection" id="key-visuals">
