@@ -204,6 +204,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
       <div className={styles.heroBackdrop} data-hero-backdrop>
         <img className="heroPortraitBase" src={getAssetUrl("hero/mostafa-hero.webp")} alt="Mostafa Ghalwash" fetchPriority="high" loading="eager" />
         <div className="heroColorLens" aria-hidden="true"><img src={getAssetUrl("hero/mostafa-hero.webp")} alt="" /></div>
+        <div className="heroThoughtOrbit" aria-hidden="true"><i/><i/><i/><i/><b>✳</b></div>
       </div>
       <div className={styles.heroTopline}><span>MG® — PORTFOLIO 2026</span><span>{copy.eyebrow}</span></div>
       <div className={styles.heroContent}>
