@@ -1,7 +1,33 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T01:13:38.514Z",
+  "updatedAt": "2026-11-30T01:41:03.170Z",
   "projects": [
+    {
+      "slug": "ultra-lux",
+      "titleEn": "Ultra Lux",
+      "titleAr": "ألترا لوكس - للتشطيبات",
+      "descriptionEn": "An Egyptian company specializing in luxury real estate and high-end finishing, primarily targeting the A+ market segment. This shaped the visual direction of its social media presence, with designs that reflect elegance, attention to detail, and the expectations of its target audience. The creative direction also supported the company's marketing efforts, contributing to sales worth millions of Egyptian pounds.",
+      "descriptionAr": "شركة مصرية متخصصة في التشطيبات الفاخرة والعقارات الراقية، تستهدف بشكل أساسي فئة A+. انعكس ذلك على التوجه البصري للمحتوى، من خلال تصميمات تعكس الفخامة والاهتمام بالتفاصيل، وتتناسب مع طبيعة الجمهور المستهدف. وقد ساهم هذا التوجه في دعم جهود الشركة التسويقية وتحقيق مبيعات بملايين الجنيهات.",
+      "category": "SOCIAL MEDIA",
+      "year": 2024,
+      "services": "Socian Media, Art Direction",
+      "gallery": [
+        "projects/ultra-lux/1795998023024-ff3e8526-dream2-thum.png",
+        "projects/ultra-lux/1795998058564-c85603af-luxury-fri-copy.png",
+        "projects/ultra-lux/1795998073136-3431e85b-PROJECTreel.png",
+        "projects/ultra-lux/1795998119503-c8511836-WhatsApp-Image-2024-10-15-at-9.46.44-AM.jpeg",
+        "projects/ultra-lux/1795998123053-6582e5e9--.png",
+        "projects/ultra-lux/1795998133720-1a157e2a--.png",
+        "projects/ultra-lux/1795998149612-b52e7ef6--.png",
+        "projects/ultra-lux/1795998166067-3e2f1746--01.png"
+      ],
+      "previewImage": "projects/ultra-lux/1795998149612-b52e7ef6--.png",
+      "status": "published",
+      "id": "568d0a7f-a437-410e-885d-22bb6d1383ee",
+      "sortOrder": 0,
+      "updatedAt": "2026-11-30T00:23:52.226Z",
+      "createdAt": "2026-11-30T00:23:52.226Z"
+    },
     {
       "slug": "suaalplus",
       "titleEn": "Suaal+ News Agency",
@@ -46,35 +72,9 @@
       "previewImage": "projects/suaalplus/1795987411772-33821085-comeback-1-.png",
       "status": "published",
       "id": "1",
-      "sortOrder": 0,
+      "sortOrder": 1,
       "updatedAt": "2026-11-30T00:43:21.160Z",
       "createdAt": "2026-11-28T21:54:22.509Z"
-    },
-    {
-      "slug": "ultra-lux",
-      "titleEn": "Ultra Lux",
-      "titleAr": "ألترا لوكس - للتشطيبات",
-      "descriptionEn": "An Egyptian company specializing in luxury real estate and high-end finishing, primarily targeting the A+ market segment. This shaped the visual direction of its social media presence, with designs that reflect elegance, attention to detail, and the expectations of its target audience. The creative direction also supported the company's marketing efforts, contributing to sales worth millions of Egyptian pounds.",
-      "descriptionAr": "شركة مصرية متخصصة في التشطيبات الفاخرة والعقارات الراقية، تستهدف بشكل أساسي فئة A+. انعكس ذلك على التوجه البصري للمحتوى، من خلال تصميمات تعكس الفخامة والاهتمام بالتفاصيل، وتتناسب مع طبيعة الجمهور المستهدف. وقد ساهم هذا التوجه في دعم جهود الشركة التسويقية وتحقيق مبيعات بملايين الجنيهات.",
-      "category": "SOCIAL MEDIA",
-      "year": 2024,
-      "services": "Socian Media, Art Direction",
-      "gallery": [
-        "projects/ultra-lux/1795998023024-ff3e8526-dream2-thum.png",
-        "projects/ultra-lux/1795998058564-c85603af-luxury-fri-copy.png",
-        "projects/ultra-lux/1795998073136-3431e85b-PROJECTreel.png",
-        "projects/ultra-lux/1795998119503-c8511836-WhatsApp-Image-2024-10-15-at-9.46.44-AM.jpeg",
-        "projects/ultra-lux/1795998123053-6582e5e9--.png",
-        "projects/ultra-lux/1795998133720-1a157e2a--.png",
-        "projects/ultra-lux/1795998149612-b52e7ef6--.png",
-        "projects/ultra-lux/1795998166067-3e2f1746--01.png"
-      ],
-      "previewImage": "projects/ultra-lux/1795998149612-b52e7ef6--.png",
-      "status": "published",
-      "id": "568d0a7f-a437-410e-885d-22bb6d1383ee",
-      "sortOrder": 1,
-      "updatedAt": "2026-11-30T00:23:52.226Z",
-      "createdAt": "2026-11-30T00:23:52.226Z"
     },
     {
       "slug": "sergany-market",
