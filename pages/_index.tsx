@@ -66,12 +66,21 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
       });
       nodes.forEach(node => node.classList.toggle("is-active", node === active));
     };
-    updateActiveGroup();
-    window.addEventListener("scroll", updateActiveGroup, { passive: true });
-    window.addEventListener("resize", updateActiveGroup);
+    let frame = 0;
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateActiveGroup();
+      });
+    };
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
     return () => {
-      window.removeEventListener("scroll", updateActiveGroup);
-      window.removeEventListener("resize", updateActiveGroup);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
     };
   }, [projects.length]);
 
@@ -109,10 +118,22 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
       node.style.setProperty("--detail-opacity", String(Math.max(0, Math.min(1, (progress - .48) / .42))));
       node.style.setProperty("--detail-y", String((1 - progress) * 34) + "px");
     };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    let frame = 0;
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
   return <article ref={trackRef} className="keyVisualTrack" data-keyvisual style={{ "--key-index": index } as React.CSSProperties}>
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
@@ -127,11 +148,31 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
 function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
   const [phase,setPhase] = useState(0);
   const location = useLocation();
+  const rootRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    const timer = window.setInterval(() => setPhase(value => (value + 1) % 3), 5200);
-    return () => window.clearInterval(timer);
+    const root = rootRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: number | undefined;
+    const start = () => {
+      if (timer === undefined) timer = window.setInterval(() => setPhase(value => (value + 1) % 3), 5200);
+    };
+    const stop = () => {
+      if (timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) start();
+      else stop();
+    }, { threshold: 0.1 });
+    observer.observe(root);
+    return () => {
+      stop();
+      observer.disconnect();
+    };
   }, []);
-  return <div className={`brandingGrid brandingGridPhase${phase}`}>
+  return <div ref={rootRef} className={`brandingGrid brandingGridPhase${phase}`}>
     {projects.map((project,index) => {
       const image = project.previewImage && (project.gallery ?? []).includes(project.previewImage) ? project.previewImage : project.gallery?.[0];
       return <Link key={project.id} to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="brandingTile" data-reveal style={{ "--brand-index": index } as React.CSSProperties}>
