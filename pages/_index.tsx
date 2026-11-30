@@ -222,7 +222,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
             I'm Mostafa Ghalwash — shaping bold visual identities, campaigns, and digital experiences that give ideas a presence.
           </p>
           <div className={styles.heroActions}>
-            <a href="#work" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
+            <a href="#social-media" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
             <a href="#contact" className={styles.heroSecondary}>LET'S TALK <ArrowIcon /></a>
           </div>
         </div>
@@ -236,7 +236,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
 
     <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>IDEAS INTO IMPACT <b><SparkIcon /></b> STRATEGY / DESIGN / DETAIL <b><SparkIcon /></b> MG® <b><SparkIcon /></b></span>)}</div></div>
 
-    <section className={styles.work} id="work">
+    <section className={styles.work} id="social-media">
       <div className={styles.sectionIntro} data-reveal>
         <div><span className={styles.eyebrow}>01 / SOCIAL MEDIA</span><h2>Social stories<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
         <p>Campaigns, content systems, and social-first visual directions built to make brands stand out.</p>
