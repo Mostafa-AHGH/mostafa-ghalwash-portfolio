@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T01:41:03.170Z",
+  "updatedAt": "2026-11-30T01:41:22.801Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -70,10 +70,10 @@
         "projects/suaalplus/1795988004942-57bab94f--.png"
       ],
       "previewImage": "projects/suaalplus/1795987411772-33821085-comeback-1-.png",
-      "status": "published",
+      "status": "draft",
       "id": "1",
       "sortOrder": 1,
-      "updatedAt": "2026-11-30T00:43:21.160Z",
+      "updatedAt": "2026-11-30T01:41:22.801Z",
       "createdAt": "2026-11-28T21:54:22.509Z"
     },
     {
