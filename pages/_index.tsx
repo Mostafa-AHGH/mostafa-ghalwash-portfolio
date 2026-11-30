@@ -31,7 +31,7 @@ function ShowreelCard({ project, index }: { project: ProjectRecord; index: numbe
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="showCardLink" aria-label={"Open " + title}>
       <div className="showCardMedia">
         <div className="showCardAura" />
-        {preview ? <img src={getAssetUrl(preview)} alt={title + " project artwork"} loading={index < 3 ? "eager" : "lazy"} decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = "true"; }} onError={e => { e.currentTarget.dataset.error = "true"; }} /> : <div className="showCardFallback">MG<span>®</span></div>}
+        {preview ? <img src={getAssetUrl(preview)} alt={title + " project artwork"} loading="lazy" decoding="async" fetchPriority="low" onLoad={e => { e.currentTarget.dataset.loaded = "true"; }} onError={e => { e.currentTarget.dataset.error = "true"; }} /> : <div className="showCardFallback">MG<span>®</span></div>}
         <span className="showCardNumber">{String(index + 1).padStart(2, "0")}</span>
         <span className="showCardOpen"><ArrowIcon /></span>
         <span className="showCardHover">EXPLORE PROJECT</span>
@@ -165,7 +165,7 @@ function CursorColorPortrait({ src }: { src: string }) {
       const rect = host.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       reveal.width = canvas.width;
