@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T01:42:17.387Z",
+  "updatedAt": "2026-11-30T01:42:31.202Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -133,34 +133,6 @@
       "createdAt": "2026-11-30T01:00:44.627Z"
     },
     {
-      "slug": "te-dent",
-      "titleEn": " Dental Clinic – TEDENT",
-      "titleAr": "TEDENT  – عيادة أسنان",
-      "descriptionEn": "A dental clinic based in Istanbul, Turkey, primarily targeting the Arab community. For its social media presence, I adopted a Minimalist approach with prominent Grain textures to add depth and character to the visuals. The direction balances simplicity with a modern aesthetic while keeping the content clear, engaging, and relevant to its target audience.",
-      "descriptionAr": "عيادة أسنان في إسطنبول، تركيا، تستهدف بشكل أساسي الجالية العربية. اعتمدت في تصميم محتوى السوشيال ميديا على أسلوب الـMinimalism، مع استخدام ملمس الـGrain بشكل واضح لإضافة عمق وشخصية للتصميمات، وتحقيق توازن بين البساطة والطابع العصري، مع الحفاظ على وضوح الرسائل وسهولة التواصل مع الجمهور المستهدف.",
-      "category": "SOCIAL MEDIA",
-      "year": 2025,
-      "services": "Social Media, Art Direction, Creative Thinking",
-      "gallery": [
-        "projects/te-dent/1796000914162-9029bf0b-chechup.png",
-        "projects/te-dent/1796000937621-a8d3a044-fact1.png",
-        "projects/te-dent/1796000965768-332e223c--.png",
-        "projects/te-dent/1796000996646-743a07c2--.png",
-        "projects/te-dent/1796001024924-c79b07ad--.png",
-        "projects/te-dent/1796001056817-4f694d08--.png",
-        "projects/te-dent/1796001082972-14f46395--.png",
-        "projects/te-dent/1796001110652-9822cbcc--1-.gif",
-        "projects/te-dent/1796001141768-b30f8012--.png",
-        "projects/te-dent/1796001169195-11461cd5--.png"
-      ],
-      "previewImage": "projects/te-dent/1796001141768-b30f8012--.png",
-      "status": "published",
-      "id": "1d8b1fdb-7987-4c3a-8adb-df0928efc4fb",
-      "sortOrder": 4,
-      "updatedAt": "2026-11-30T01:13:38.514Z",
-      "createdAt": "2026-11-30T01:13:38.514Z"
-    },
-    {
       "slug": "sergany-market",
       "titleEn": "Sergany – super market",
       "titleAr": "سوبر ماركت السرجاني",
@@ -190,9 +162,37 @@
       "previewImage": "projects/new-project/1795998936124-cf8bb08d--.png",
       "status": "published",
       "id": "f9e9ddb3-ad49-43de-83ba-ef388e616f4b",
-      "sortOrder": 5,
+      "sortOrder": 4,
       "updatedAt": "2026-11-30T00:42:36.549Z",
       "createdAt": "2026-11-30T00:41:54.851Z"
+    },
+    {
+      "slug": "te-dent",
+      "titleEn": " Dental Clinic – TEDENT",
+      "titleAr": "TEDENT  – عيادة أسنان",
+      "descriptionEn": "A dental clinic based in Istanbul, Turkey, primarily targeting the Arab community. For its social media presence, I adopted a Minimalist approach with prominent Grain textures to add depth and character to the visuals. The direction balances simplicity with a modern aesthetic while keeping the content clear, engaging, and relevant to its target audience.",
+      "descriptionAr": "عيادة أسنان في إسطنبول، تركيا، تستهدف بشكل أساسي الجالية العربية. اعتمدت في تصميم محتوى السوشيال ميديا على أسلوب الـMinimalism، مع استخدام ملمس الـGrain بشكل واضح لإضافة عمق وشخصية للتصميمات، وتحقيق توازن بين البساطة والطابع العصري، مع الحفاظ على وضوح الرسائل وسهولة التواصل مع الجمهور المستهدف.",
+      "category": "SOCIAL MEDIA",
+      "year": 2025,
+      "services": "Social Media, Art Direction, Creative Thinking",
+      "gallery": [
+        "projects/te-dent/1796000914162-9029bf0b-chechup.png",
+        "projects/te-dent/1796000937621-a8d3a044-fact1.png",
+        "projects/te-dent/1796000965768-332e223c--.png",
+        "projects/te-dent/1796000996646-743a07c2--.png",
+        "projects/te-dent/1796001024924-c79b07ad--.png",
+        "projects/te-dent/1796001056817-4f694d08--.png",
+        "projects/te-dent/1796001082972-14f46395--.png",
+        "projects/te-dent/1796001110652-9822cbcc--1-.gif",
+        "projects/te-dent/1796001141768-b30f8012--.png",
+        "projects/te-dent/1796001169195-11461cd5--.png"
+      ],
+      "previewImage": "projects/te-dent/1796001141768-b30f8012--.png",
+      "status": "published",
+      "id": "1d8b1fdb-7987-4c3a-8adb-df0928efc4fb",
+      "sortOrder": 5,
+      "updatedAt": "2026-11-30T01:13:38.514Z",
+      "createdAt": "2026-11-30T01:13:38.514Z"
     }
   ]
 }
