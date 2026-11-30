@@ -835,3 +835,51 @@
   .heroPortraitOrbit:before,.heroPortraitOrbit:after,.heroPortraitOrbit b{animation:none!important}
   .heroPortraitImage,.heroPortraitStamp,.heroPortraitHint,.heroPortraitHint i{transition:none!important}
 }
+
+
+/* Final interaction polish: slow, fluid grayscale-to-color reveal and a quiet text CTA. */
+.heroPortraitImage{
+  transition:
+    filter 1.45s cubic-bezier(.16,1,.3,1),
+    transform 1.45s cubic-bezier(.16,1,.3,1) !important;
+}
+.heroPortrait:hover .heroPortraitImage{
+  filter:grayscale(0) saturate(1.06) contrast(1.02) drop-shadow(0 26px 65px rgba(0,0,0,.48));
+  transform:translateY(1%) scale(1.035);
+}
+.heroPrimary{
+  min-height:42px;
+  padding:0 0 8px;
+  gap:13px;
+  background:transparent !important;
+  color:var(--paper) !important;
+  border-bottom:1px solid rgba(243,240,235,.42);
+  font-size:8px;
+  letter-spacing:1.55px;
+  transition:gap .45s cubic-bezier(.16,1,.3,1),color .35s,border-color .35s !important;
+}
+.heroPrimary b{
+  width:auto;
+  height:auto;
+  background:transparent !important;
+  color:var(--red) !important;
+  font-size:15px;
+  transition:transform .45s cubic-bezier(.16,1,.3,1),color .35s;
+}
+.heroPrimary:hover{
+  gap:19px;
+  background:transparent !important;
+  color:#fff !important;
+  border-color:var(--red);
+  transform:none;
+}
+.heroPrimary:hover b{transform:translateX(4px);color:#ff5555 !important}
+@media(max-width:650px){
+  .heroPrimary{min-height:38px;padding:0 0 7px;font-size:7px;gap:10px}
+  .heroPrimary b{width:auto;height:auto}
+  .heroPrimary:hover{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .heroPortraitImage{transition:none !important}
+  .heroPrimary,.heroPrimary b{transition:none !important}
+}
