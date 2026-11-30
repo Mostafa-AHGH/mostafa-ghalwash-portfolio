@@ -137,7 +137,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   }, []);
   return <article ref={trackRef} className="keyVisualTrack" data-keyvisual style={{ "--key-index": index } as React.CSSProperties}>
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
-      <div className="keyVisualArtwork">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " key visual"} loading="lazy" decoding="async"/> : <span>MG®</span>}</div>
+      <div className="keyVisualArtwork">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " key visual"} loading="lazy" decoding="async"/> : <span>VISUAL</span>}</div>
       <div className="keyVisualShade"/>
       <div className="keyVisualDetails"><span>CAMPAIGN / {project.year}</span><h3>{project.titleEn}</h3><p>{project.descriptionEn}</p><b>EXPLORE CAMPAIGN <ArrowIcon/></b></div>
       <span className="keyVisualCount">{String(index+1).padStart(2,"0")} / KEY VISUAL</span>
@@ -176,7 +176,7 @@ function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
     {projects.map((project,index) => {
       const image = project.previewImage && (project.gallery ?? []).includes(project.previewImage) ? project.previewImage : project.gallery?.[0];
       return <Link key={project.id} to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="brandingTile" data-reveal style={{ "--brand-index": index } as React.CSSProperties}>
-        <div className="brandingTileImage">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " brand identity"} loading="lazy" decoding="async"/> : <span>MG®</span>}</div>
+        <div className="brandingTileImage">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " brand identity"} loading="lazy" decoding="async"/> : <span>VISUAL</span>}</div>
         <div className="brandingTileCaption"><span>{String(index+1).padStart(2,"0")} / {project.year}</span><h3>{project.titleEn}</h3><b><ArrowIcon/></b></div>
       </Link>;
     })}
@@ -338,7 +338,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
     <section className={styles.hero} id="top">
       <div className={styles.heroStage}>
         <div className={styles.heroMeta}>
-          <span>MG® / PORTFOLIO 2026</span>
+          <span>PORTFOLIO 2026</span>
           <span>INDEPENDENT GRAPHIC DESIGNER · EGYPT</span>
         </div>
 
@@ -349,7 +349,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
           <div className={styles.heroPortraitGlow} />
           <span className={styles.heroPortraitIndex} aria-hidden="true">01</span>
           <CursorColorPortrait src={getAssetUrl("hero/mostafa-hero.webp")} />
-          <span className={styles.heroPortraitStamp}>MG<sup>®</sup></span>
+          
           <span className={styles.heroPortraitHint}>HOVER TO REVEAL COLOR <i /></span>
           <span className={styles.heroPortraitSide}>THE THINKING BEHIND THE VISUALS</span>
         </div>
@@ -376,7 +376,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
       </div>
     </section>
 
-    <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>THINKING INTO VISUALS <b><SparkIcon /></b> CONCEPT / CRAFT / DETAIL <b><SparkIcon /></b> MG® <b><SparkIcon /></b></span>)}</div></div>
+    <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>THINKING INTO VISUALS <b><SparkIcon /></b> CONCEPT / CRAFT / DETAIL</span>)}</div></div>
 
     <section className={styles.work} id="social-media">
       <div className={styles.sectionIntro} data-reveal>
@@ -397,7 +397,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
     </section>
 
     <section className={styles.about} id="about">
-      <div className={styles.aboutLabel} data-reveal><span>04 / {copy.about}</span><b>MG®</b></div>
+      <div className={styles.aboutLabel} data-reveal><span>04 / {copy.about}</span><b>✳</b></div>
       <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{copy.years}</small></div><div><strong>{projects.length.toString().padStart(2, "0")}<span>+</span></strong><small>{copy.projects}</small></div><div><strong>∞</strong><small>{copy.focus}</small></div></div></div></div>
     </section>
 
