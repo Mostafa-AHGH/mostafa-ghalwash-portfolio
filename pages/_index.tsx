@@ -290,24 +290,28 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
     magnified.removeAttribute("id");
     magnified.setAttribute("aria-hidden", "true");
     magnified.setAttribute("inert", "");
+    magnified.querySelectorAll<HTMLElement>("*").forEach(node => {
+      node.style.animation = "none";
+    });
     lens.appendChild(magnified);
     host.appendChild(lens);
 
     let x = 0, y = 0, targetX = 0, targetY = 0, raf = 0;
     let active = false;
-    const radius = 118;
-    const zoom = 1.28;
+    const radius = 108;
+    const zoom = 1.24;
 
     const placeLens = () => {
       lens.style.left = `${x - radius}px`;
       lens.style.top = `${y - radius}px`;
-      magnified.style.transformOrigin = `${x}px ${y}px`;
+      magnified.style.left = `${radius - zoom * x}px`;
+      magnified.style.top = `${radius - zoom * y}px`;
       magnified.style.transform = `scale(${zoom})`;
     };
 
     const animate = () => {
-      x += (targetX - x) * .2;
-      y += (targetY - y) * .2;
+      x += (targetX - x) * .24;
+      y += (targetY - y) * .24;
       placeLens();
       if (active && (Math.abs(targetX - x) > .12 || Math.abs(targetY - y) > .12)) {
         raf = window.requestAnimationFrame(animate);
