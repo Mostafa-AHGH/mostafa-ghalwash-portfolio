@@ -19,10 +19,10 @@ function ProjectTile({ project, index, lang }: { project: ProjectRecord; index: 
           <img className={styles.previewImage} src={getAssetUrl(preview)} alt={title + " — project preview"} loading={index < 2 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} decoding="async" onLoad={event => { event.currentTarget.dataset.loaded = "true"; }} onError={event => { event.currentTarget.dataset.error = "true"; }} />
           <span className={styles.imageLoader} aria-hidden="true" />
           </>
-          : <div className={styles.previewFallback}><span>{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><i>✳</i></div>}
+          : <div className={styles.previewFallback}><span>{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><i>✳︎</i></div>}
         <span className={styles.previewIndex}>{String(index + 1).padStart(2, "0")} <b>/</b> SELECTED WORK</span>
         <span className={styles.previewCategory}>{project.category} <i>·</i> {project.year}</span>
-        <span className={styles.previewOpen}><span>{isAr ? "استكشف المشروع" : "EXPLORE PROJECT"}</span><b>↗</b></span>
+        <span className={styles.previewOpen}><span>{isAr ? "استكشف المشروع" : "EXPLORE PROJECT"}</span><b>↗︎</b></span>
       </div>
       <div className={styles.projectInfo}>
         <div className={styles.projectMeta}><span>{project.category}</span><span>{project.year}</span></div>
@@ -70,7 +70,7 @@ export default function HomePage() {
 
   return <main className={styles.page} dir={isAr ? "rtl" : "ltr"} onPointerMove={e => { const rect = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--px", (e.clientX - rect.left) + "px"); e.currentTarget.style.setProperty("--py", (e.clientY - rect.top) + "px"); }}>
     <div className={styles.noise}/>
-    <header className={styles.header}><a className={styles.logo} href="#top">MG<span>®</span></a><nav className={styles.nav}><a href="#work">{copy.navWork}</a><a href="#about">{copy.navAbout}</a><a href="#contact">{copy.navContact}</a></nav><div className={styles.headerRight}><button className={styles.lang} onClick={()=>setLang(isAr?"en":"ar")}>{isAr?"EN ↗":"عربي ↗"}</button><span className={styles.available}><i/> {isAr?"متاح لمشاريع جديدة":"AVAILABLE FOR PROJECTS"}</span></div></header>
+    <header className={styles.header}><a className={styles.logo} href="#top">MG<span>®</span></a><nav className={styles.nav}><a href="#work">{copy.navWork}</a><a href="#about">{copy.navAbout}</a><a href="#contact">{copy.navContact}</a></nav><div className={styles.headerRight}><button className={styles.lang} onClick={()=>setLang(isAr?"en":"ar")}>{isAr?"EN ↗︎":"عربي ↗︎"}</button><span className={styles.available}><i/> {isAr?"متاح لمشاريع جديدة":"AVAILABLE FOR PROJECTS"}</span></div></header>
     <section className={styles.hero} id="top">
       <div className={styles.heroMeta}><span>01 / 04</span><span>{copy.kicker}</span></div>
       <div className={styles.heroComposition}>
@@ -78,7 +78,7 @@ export default function HomePage() {
           <h1><span className={styles.heroLine}>{copy.heroA}</span><br/><span className={styles.outlineLine}>{copy.heroB}</span><br/><em>{copy.heroC}</em></h1>
           <div className={styles.heroBottom}>
             <p>{copy.intro}</p>
-            <a href="#work" className={styles.scroll}>SCROLL TO EXPLORE <b>↓</b></a>
+            <a href="#work" className={styles.scroll}>SCROLL TO EXPLORE <b>↓︎</b></a>
           </div>
         </div>
         <figure className={styles.heroPortrait}>
@@ -102,9 +102,9 @@ export default function HomePage() {
       </div>
       <div className={styles.heroIndex}>MG® — 2026</div>
     </section>
-    <div className={styles.ticker} aria-hidden="true"><div>{Array.from({length:4}).map((_,i)=><span key={i}>STRATEGY <b>✳</b> DESIGN <b>✳</b> IMPACT <b>✳</b> {isAr?"فكرة · شكل · أثر":"IDEA · FORM · IMPACT"} <b>✳</b></span>)}</div></div>
-    <section className={styles.work} id="work"><div className={styles.sectionHead} data-reveal><div><span className={styles.eyebrow}>02 / THE PORTFOLIO</span><h2>{copy.selected}<sup>({String(projects.length).padStart(2,"0")})</sup></h2></div><p>{copy.selectedSub}</p></div><div className={styles.filterRow}><div className={styles.filters}>{categories.map(c=><button key={c} className={filter===c?styles.activeFilter:""} onClick={()=>setFilter(c)}>{c}</button>)}</div><span className={styles.railHint}><i/>{copy.railHint}</span></div><div className={styles.railViewport} ref={railRef} dir="ltr" onWheel={e=>{const el=e.currentTarget;const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;const max=el.scrollWidth-el.clientWidth;const canMove=delta>0?el.scrollLeft<max-1:el.scrollLeft>1;if(delta!==0&&max>0&&canMove){e.preventDefault();e.stopPropagation();el.scrollBy({left:delta*1.8,behavior:"smooth"});}}}>{visibleProjects.length===0?<p className={styles.emptyState}>{isAr?"مفيش مشاريع منشورة حاليًا.":"NO PUBLISHED PROJECTS YET."}</p>:<div className={styles.railTrack} key={filter}>{visibleProjects.map((p,i)=><ProjectTile key={p.id} project={p} index={i} lang={lang}/>)}</div>}</div><div className={styles.railFooter}><span>SCROLL HORIZONTALLY ↔</span><span>{String(visibleProjects.length).padStart(2,"0")} PROJECTS / {filter}</span></div></section>
+    <div className={styles.ticker} aria-hidden="true"><div>{Array.from({length:4}).map((_,i)=><span key={i}>STRATEGY <b>✳︎</b> DESIGN <b>✳︎</b> IMPACT <b>✳︎</b> {isAr?"فكرة · شكل · أثر":"IDEA · FORM · IMPACT"} <b>✳︎</b></span>)}</div></div>
+    <section className={styles.work} id="work"><div className={styles.sectionHead} data-reveal><div><span className={styles.eyebrow}>02 / THE PORTFOLIO</span><h2>{copy.selected}<sup>({String(projects.length).padStart(2,"0")})</sup></h2></div><p>{copy.selectedSub}</p></div><div className={styles.filterRow}><div className={styles.filters}>{categories.map(c=><button key={c} className={filter===c?styles.activeFilter:""} onClick={()=>setFilter(c)}>{c}</button>)}</div><span className={styles.railHint}><i/>{copy.railHint}</span></div><div className={styles.railViewport} ref={railRef} dir="ltr" onWheel={e=>{const el=e.currentTarget;const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;const max=el.scrollWidth-el.clientWidth;const canMove=delta>0?el.scrollLeft<max-1:el.scrollLeft>1;if(delta!==0&&max>0&&canMove){e.preventDefault();e.stopPropagation();el.scrollBy({left:delta*1.8,behavior:"smooth"});}}}>{visibleProjects.length===0?<p className={styles.emptyState}>{isAr?"مفيش مشاريع منشورة حاليًا.":"NO PUBLISHED PROJECTS YET."}</p>:<div className={styles.railTrack} key={filter}>{visibleProjects.map((p,i)=><ProjectTile key={p.id} project={p} index={i} lang={lang}/>)}</div>}</div><div className={styles.railFooter}><span>SCROLL HORIZONTALLY ↔︎</span><span>{String(visibleProjects.length).padStart(2,"0")} PROJECTS / {filter}</span></div></section>
     <section className={styles.about} id="about" data-reveal><div className={styles.aboutLabel}>03 / A LITTLE ABOUT ME</div><div className={styles.aboutBody}><h2>{copy.about}</h2><p>{copy.aboutSub}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{isAr?"سنوات خبرة":"YEARS OF EXPERIENCE"}</small></div><div><strong>30<span>+</span></strong><small>{isAr?"مشروع إبداعي":"CREATIVE PROJECTS"}</small></div><div><strong>∞</strong><small>{isAr?"أفكار لسه جاية":"IDEAS TO COME"}</small></div></div></div></section>
-    <footer className={styles.footer} id="contact"><span className={styles.eyebrow}>04 / LET'S TALK</span><h2>{copy.contact}</h2><a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.email} <b>↗</b></a><div className={styles.footerBottom}><a className={styles.logo} href="#top">MG<span>®</span></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN ↗</Link></div></footer>
+    <footer className={styles.footer} id="contact"><span className={styles.eyebrow}>04 / LET'S TALK</span><h2>{copy.contact}</h2><a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.email} <b>↗︎</b></a><div className={styles.footerBottom}><a className={styles.logo} href="#top">MG<span>®</span></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN ↗︎</Link></div></footer>
   </main>;
 }
