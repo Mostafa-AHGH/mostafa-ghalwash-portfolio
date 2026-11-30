@@ -922,3 +922,7 @@
 
 /* Keep the footer logo dark against the red footer background. */
 .footerBottom .logo img{filter:brightness(0)}
+
+
+/* Slightly enlarge the footer logo while preserving its dark treatment. */
+.footerBottom .logo{width:clamp(48px,4.8vw,64px);height:46px}
