@@ -602,6 +602,7 @@
 
 /* 2026 editorial hero — single portrait, no lens or duplicate layer */
 .hero{
+  min-height:min(920px,calc(100vh - 78px));
   min-height:min(920px,calc(100svh - 78px));
   padding:0 7vw 26px;
   display:block;
@@ -703,7 +704,7 @@
 }
 @media(max-width:650px){
   .hero{min-height:0;padding:0 6vw 24px}
-  .heroStage{min-height:calc(100svh - 66px);height:auto;display:flex;flex-direction:column;align-items:stretch}
+  .heroStage{min-height:calc(100vh - 66px);min-height:calc(100svh - 66px);height:auto;display:flex;flex-direction:column;align-items:stretch}
   .heroMeta{position:relative;top:auto;left:auto;right:auto;order:0;padding-top:22px;font-size:6px;letter-spacing:1px}
   .heroMeta span:last-child{max-width:46%;text-align:right;line-height:1.6}
   .heroCopy{order:1;width:100%;max-width:100%;padding:100px 0 0;transform:none!important;transition:none}
