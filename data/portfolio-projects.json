@@ -1,10 +1,10 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-11-30T00:42:36.550Z",
+  "updatedAt": "2026-11-30T00:43:21.160Z",
   "projects": [
     {
       "slug": "suaalplus",
-      "titleEn": "Suaal+ News Agency-Adan",
+      "titleEn": "Suaal+ News Agency",
       "titleAr": "وكالة سؤال+ الإخبارية",
       "descriptionEn": "Suaal+ News Agency, based in Aden, Yemen, delivers the latest local updates to the community through fast-paced and engaging visual content. For this project, I used a Collage Art approach to create dynamic designs that reflect the nature of current events and the speed at which news unfolds.",
       "descriptionAr": "وكالة سؤال+ الإخبارية، ومقرها عدن – اليمن، تهتم بنقل آخر مستجدات الشأن المحلي إلى الشارع العدني من خلال محتوى بصري سريع ومباشر. اعتمدت في المشروع على أسلوب الـCollage Art لتقديم الأخبار بشكل حيوي، يعكس طبيعة الأحداث وسرعة تداولها.",
@@ -47,7 +47,7 @@
       "status": "published",
       "id": "1",
       "sortOrder": 0,
-      "updatedAt": "2026-11-29T22:13:52.906Z",
+      "updatedAt": "2026-11-30T00:43:21.160Z",
       "createdAt": "2026-11-28T21:54:22.509Z"
     },
     {
