@@ -117,7 +117,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
         <div className="showreelTopline"><span>MG® — SELECTED WORK</span><span>SCROLL TO EXPLORE</span></div>
         <div className="showreelRail" ref={railRef} key={filter}>
           {visibleProjects.map((project, index) => <div className="showreelItem" data-card key={project.id}><ShowreelCard project={project} index={index} /></div>)}
-          <div className="showreelEnd"><span>THAT'S THE WORK.</span><b>MG®</b><span>MORE STORIES TO COME ↗</span></div>
+          <div className="showreelEnd"><span>THAT'S THE WORK.</span><b>MG®</b><span>MORE STORIES TO COME <ArrowIcon /></span></div>
         </div>
         <div className="showreelProgress"><span style={{ transform: `scaleX(${visibleProjects.length > 1 ? railIndex / (visibleProjects.length - 1) : 1})` }} /></div>
       </div>
@@ -147,7 +147,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
       <div className={styles.footerTop}><span className={styles.eyebrow}>05 / {copy.contactEyebrow}</span><span>LET'S CREATE SOMETHING DISTINCT</span></div>
       <h2>{copy.contactTitle}</h2>
       <a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.contactButton}<b><ArrowIcon /></b></a>
-      <div className={styles.footerBottom}><a className={styles.logo} href="#top">MG<span>®</span></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN ↗</Link></div>
+      <div className={styles.footerBottom}><a className={styles.logo} href="#top">MG<span>®</span></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN <ArrowIcon /></Link></div>
     </footer>
   </main>;
 }
