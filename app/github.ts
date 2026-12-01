@@ -176,3 +176,30 @@ export async function checkRepositoryAccess(token: string) {
   await request(token, `/repos/${REPOSITORY.owner}/${REPOSITORY.name}`);
   return readPortfolio(token);
 }
+
+export async function readBrandingLogos(token: string): Promise<{ logos: string[]; sha: string }> {
+  const path = `/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/data/branding-logos.json?ref=${REPOSITORY.branch}`;
+  const file = await request<GitHubContent>(token, path);
+  if (!file.content) throw new Error("The brand logos file is empty or unavailable.");
+  const parsed = JSON.parse(decodeBase64Utf8(file.content)) as { logos?: unknown };
+  if (!Array.isArray(parsed.logos) || !parsed.logos.every((logo) => typeof logo === "string")) {
+    throw new Error("The brand logos file has an invalid format.");
+  }
+  return { logos: parsed.logos, sha: file.sha };
+}
+
+export async function writeBrandingLogos(token: string, sha: string, logos: string[]) {
+  const path = `/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/data/branding-logos.json`;
+  const result = await request<{ content?: { sha?: string } }>(token, path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: "Update brand logo showcase from dashboard",
+      content: encodeBase64Utf8(JSON.stringify({ logos }, null, 2) + "\n"),
+      sha,
+      branch: REPOSITORY.branch,
+    }),
+  });
+  if (!result.content?.sha) throw new Error("GitHub saved the logos but did not return the updated file SHA.");
+  return result.content.sha;
+}
