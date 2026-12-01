@@ -1065,3 +1065,11 @@
  :global(.indexPreviewEmpty)>span{animation:none}
  :global(.indexRow),:global(.indexRowMain) strong,:global(.indexRowArrow),:global(.indexPreviewFrame) img{transition:none}
 }
+
+
+/* Keep sticky editorial previews working without creating a nested scroll container. */
+.page{overflow:clip}
+@supports not (overflow:clip){.page{overflow-x:hidden;overflow-y:visible}}
+/* Shared-element project opening: the preview image becomes the case-study hero. */
+::view-transition-group(*){animation-duration:.9s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.65s}
