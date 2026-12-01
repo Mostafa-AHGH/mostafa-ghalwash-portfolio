@@ -3,7 +3,27 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 const HomePage = lazy(() => import("../pages/_index"));
 const AdminPage = lazy(() => import("../pages/admin"));
-const ProjectPage = lazy(() => import("../pages/project.$slug"));
+
+const PROJECT_CHUNK_RETRY_KEY = "mostafa-portfolio-project-chunk-retry";
+async function loadProjectPage() {
+  try {
+    const page = await import("../pages/project.$slug");
+    try { window.sessionStorage.removeItem(PROJECT_CHUNK_RETRY_KEY); } catch { /* storage may be unavailable */ }
+    return page;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (/dynamically imported|importing a module script|loading chunk|chunkloaderror|failed to fetch|load failed/i.test(message)) {
+      try {
+        if (window.sessionStorage.getItem(PROJECT_CHUNK_RETRY_KEY) !== "1") {
+          window.sessionStorage.setItem(PROJECT_CHUNK_RETRY_KEY, "1");
+          window.location.reload();
+        }
+      } catch { /* the route error boundary below still provides a manual recovery */ }
+    }
+    throw error;
+  }
+}
+const ProjectPage = lazy(loadProjectPage);
 
 function RouteReady({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -18,11 +38,58 @@ function RouteReady({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-function ReadyRoute({ children }: { children: React.ReactNode }) {
+function RouteLoading({ modal = false }: { modal?: boolean }) {
   return (
-    <Suspense fallback={null}>
-      <RouteReady>{children}</RouteReady>
-    </Suspense>
+    <div
+      role="status"
+      aria-live="polite"
+      style={{
+        position: modal ? "fixed" : "relative",
+        inset: modal ? 0 : undefined,
+        zIndex: modal ? 1100 : undefined,
+        minHeight: modal ? "100vh" : "60vh",
+        display: "grid",
+        placeItems: "center",
+        gap: 12,
+        background: modal ? "rgba(9,9,9,.96)" : "#090909",
+        color: "#f3f0eb",
+        font: "700 10px var(--font-family-display)",
+        letterSpacing: "2px",
+      }}
+    >
+      <span style={{ color: "#ed2929", fontSize: 24 }}>✳</span>
+      <span>OPENING PROJECT</span>
+    </div>
+  );
+}
+
+class RouteErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (this.state.failed) {
+      return (
+        <div role="alert" style={{ minHeight: "70vh", display: "grid", placeContent: "center", gap: 14, padding: 24, background: "#090909", color: "#f3f0eb", textAlign: "center" }}>
+          <strong style={{ color: "#ed2929", font: "700 11px var(--font-family-display)", letterSpacing: "2px" }}>PROJECT COULD NOT OPEN</strong>
+          <span style={{ color: "#aaa39b", fontSize: 12 }}>Reload the page to retry loading this project.</span>
+          <button type="button" onClick={() => window.location.reload()} style={{ justifySelf: "center", border: "1px solid #ed2929", background: "#ed2929", color: "#fff", padding: "12px 18px", font: "700 9px var(--font-family-display)", letterSpacing: "1px" }}>RELOAD PROJECT ↗</button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function ReadyRoute({ children, modal = false }: { children: React.ReactNode; modal?: boolean }) {
+  return (
+    <RouteErrorBoundary>
+      <Suspense fallback={<RouteLoading modal={modal} />}>
+        <RouteReady>{children}</RouteReady>
+      </Suspense>
+    </RouteErrorBoundary>
   );
 }
 
@@ -40,7 +107,7 @@ export default function App() {
       </Routes>
       {backgroundLocation && (
         <Routes>
-          <Route path="/project/:slug" element={<ReadyRoute><ProjectPage modal /></ReadyRoute>} />
+          <Route path="/project/:slug" element={<ReadyRoute modal><ProjectPage modal /></ReadyRoute>} />
         </Routes>
       )}
     </>
