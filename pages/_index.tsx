@@ -112,18 +112,27 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   useEffect(() => {
     const node = trackRef.current;
     if (!node) return;
-    let phase = 0;
+    let phase = 1;
     let frame = 0;
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
     const render = () => {
       frame = 0;
-      const activeIndex = Math.min(sequence.length - 1, Math.floor(phase));
-      const visualProgress = clamp(phase - activeIndex);
       const layers = node.querySelectorAll<HTMLElement>("[data-visual-layer]");
       layers.forEach((layer, layerIndex) => {
-        const active = layerIndex === activeIndex;
-        layer.style.opacity = active ? "1" : "0";
-        layer.style.transform = `scale(${.82 + .18 * (active ? visualProgress : 0)})`;
+        const offset = phase - (layerIndex + 1);
+        let opacity = 0;
+        let y = 100;
+        if (offset >= 0 && offset <= 1) {
+          opacity = 1 - offset;
+          y = -offset * 100;
+        } else if (offset < 0 && offset >= -1) {
+          opacity = 1 + offset;
+          y = -offset * 100;
+        } else if (offset > 1) {
+          y = -100;
+        }
+        layer.style.opacity = String(clamp(opacity));
+        layer.style.transform = `translate3d(0, ${y}%, 0)`;
       });
       const details = clamp(phase - sequence.length);
       node.style.setProperty("--detail-opacity", String(details));
@@ -136,7 +145,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     const onWheel = (event: WheelEvent) => {
       if (window.matchMedia("(max-width:650px)").matches) return;
       const maxPhase = sequence.length + 1;
-      const next = Math.max(0, Math.min(maxPhase, phase + event.deltaY / 620));
+      const next = Math.max(1, Math.min(maxPhase, phase + event.deltaY / 620));
       if (next === phase) return;
       event.preventDefault();
       phase = next;
@@ -148,7 +157,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
       if (frame) window.cancelAnimationFrame(frame);
       node.removeEventListener("wheel", onWheel);
     };
-  }, [sequence.length]);
+
   return <article
     ref={trackRef}
     className="keyVisualTrack"
@@ -157,7 +166,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   >
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
       {sequence.map((image, imageIndex) => (
-        <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "scale(.82)" }}>
+        <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
           {image ? <img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/> : <span>VISUAL</span>}
         </div>
       ))}
