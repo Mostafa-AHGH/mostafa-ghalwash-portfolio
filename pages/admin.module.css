@@ -32,3 +32,27 @@
   .projectRow strong,.projectRow small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .galleryManager{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+.logoManager{width:100%;max-width:1200px}
+.logoIntro{max-width:620px;color:#8f8880;font-size:12px;line-height:1.8;margin:8px 0 26px}
+.logoUpload{position:relative;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:26px;border:1px dashed #62574e;background:#121212;cursor:pointer;transition:border-color .2s,background .2s}
+.logoUpload:hover{border-color:#ed2929;background:#171313}
+.logoUpload>span{color:#f3f0eb;font:700 11px var(--font-family-display);letter-spacing:1.4px}
+.logoUpload>small{color:#827b73;font:500 9px var(--font-family-display);letter-spacing:.5px}
+.logoUpload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.logoUpload input:disabled{cursor:wait}
+.logoProgress{margin-top:14px;padding:12px 14px;background:#171717;border:1px solid #302c28}
+.logoProgress>div{display:flex;justify-content:space-between;color:#a8a198;font:600 9px var(--font-family-display);letter-spacing:1px;margin-bottom:9px}
+.logoProgress strong{color:#f3f0eb}
+.logoProgress>i{display:block;height:3px;background:#302c28;overflow:hidden}
+.logoProgress>i>b{display:block;height:100%;background:#ed2929;transition:width .15s linear}
+.logoList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:24px}
+.logoCard{min-width:0;background:#121212;border:1px solid #302c28}
+.logoCard>div{height:112px;padding:14px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#242424,#101010)}
+.logoCard img{width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
+.logoCard>button{width:100%;padding:10px;border:0;border-top:1px solid #302c28;background:#171717;color:#9d948a;font:700 8px var(--font-family-display);letter-spacing:1px;cursor:pointer}
+.logoCard>button:hover{color:#ed2929}
+.logoCard>button:disabled{opacity:.45;cursor:wait}
+.logoEmpty{padding:28px 0;color:#77716a;font:600 9px var(--font-family-display);letter-spacing:1px}
+@media(max-width:700px){.logoList{grid-template-columns:repeat(2,minmax(0,1fr))}.logoUpload{padding:20px}}
