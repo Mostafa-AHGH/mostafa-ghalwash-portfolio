@@ -269,13 +269,15 @@
 :global(.keyVisualEmpty){margin:0 7vw 100px;min-height:42vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #38312d;border-bottom:1px solid #38312d;font:800 clamp(38px,7vw,92px)/.9 var(--font-family-display);letter-spacing:-.07em}
 :global(.keyVisualEmpty) span,:global(.emptyWork) span{color:var(--red)}
 :global(.brandingSection){padding-bottom:clamp(90px,12vw,160px)}
-:global(.brandingLogoCarousel){width:100%;overflow:hidden;padding:clamp(30px,5vw,64px) 0;position:relative;mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%)}
-:global(.brandingLogoTrack){display:flex;width:max-content;animation:brandingLogoRoll 38s linear infinite;will-change:transform}
+:global(.brandingLogoCarousel){width:100%;overflow:hidden;padding:clamp(30px,5vw,64px) 0;position:relative;mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+:global(.brandingLogoCarousel:active){cursor:grabbing}
+:global(.brandingLogoTrack){display:flex;width:max-content;animation:brandingLogoRoll 38s linear infinite;will-change:transform;cursor:inherit;touch-action:pan-y}
+:global(.brandingLogoTrack img){pointer-events:none}
 :global(.brandingLogoCarousel:hover) :global(.brandingLogoTrack){animation-play-state:paused}
 :global(.brandingLogoGroup){display:flex;align-items:center;flex:0 0 auto;gap:clamp(48px,7vw,108px);padding-right:clamp(48px,7vw,108px)}
-:global(.brandingLogoItem){width:240px;height:140px;flex:0 0 240px;display:grid;place-items:center;overflow:visible}
+:global(.brandingLogoItem){width:290px;height:170px;flex:0 0 290px;display:grid;place-items:center;overflow:visible}
 :global(.brandingLogoItem) img{display:block!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;padding:8px;box-sizing:border-box;object-fit:contain!important;object-position:center;filter:brightness(0) invert(1);opacity:.92}
-@media(max-width:650px){:global(.brandingLogoItem){width:190px;height:112px;flex-basis:190px}}
+@media(max-width:650px){:global(.brandingLogoItem){width:220px;height:130px;flex-basis:220px}}
 @keyframes brandingLogoRoll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(prefers-reduced-motion:reduce){
  :global(.brandingLogoTrack){animation:none}
