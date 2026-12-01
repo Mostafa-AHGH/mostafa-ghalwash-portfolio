@@ -5,8 +5,13 @@ on:
     branches:
       - video/desktop-walkthrough-2026-12-01
 
+concurrency:
+  group: desktop-walkthrough
+  cancel-in-progress: true
+
 permissions:
   contents: read
+  actions: read
 
 jobs:
   record:
@@ -19,16 +24,24 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install project dependencies
-        run: npm install
-      - name: Build the exact deployed portfolio
-        run: npm run build
+      - name: Download the exact deployed site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: downloaded
+          repository: ${{ github.repository }}
+          run-id: 46553877770
+          github-token: ${{ github.token }}
+      - name: Extract the deployed static site
+        run: |
+          mkdir -p dist
+          tar -xf downloaded/artifact.tar -C dist
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Start local preview
-        run: npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/portfolio-preview.log 2>&1 &
+        run: npx http-server dist -p 4173 -a 127.0.0.1 --cors -c-1 > /tmp/portfolio-preview.log 2>&1 &
       - name: Record 1600x900 desktop walkthrough
         run: node scripts/record-desktop-walkthrough.mjs
       - name: Upload walkthrough video
