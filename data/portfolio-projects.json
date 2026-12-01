@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T18:27:31.056Z",
+  "updatedAt": "2026-12-01T18:35:15.353Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -568,6 +568,36 @@
       "sortOrder": 19,
       "updatedAt": "2026-12-01T18:27:31.056Z",
       "createdAt": "2026-12-01T18:27:31.056Z"
+    },
+    {
+      "slug": "slice-pizza",
+      "titleEn": "Slice Pizza",
+      "titleAr": "بيتزا سلايس",
+      "descriptionEn": "A social media design project for Slice, a pizza and bakery restaurant. The visual direction focuses on making the food look irresistible through bold compositions, appetizing colors, and engaging layouts that highlight the variety of pizzas and freshly baked pies. Each design is crafted to capture attention, communicate the brand’s offerings, and build a mouthwatering connection with its audience.",
+      "descriptionAr": "مشروع تصميم محتوى السوشيال ميديا لمطعم Slice المتخصص في البيتزا والفطائر، اعتمدت فيه على تكوينات بصرية جذابة وألوان شهية لإبراز المنتجات وفتح شهية الجمهور. ركزت التصاميم على تقديم تنوع المنيو بشكل ملفت، مع الحفاظ على أسلوب بصري متناسق يساعد البراند على جذب الانتباه وتعزيز حضوره على منصات التواصل الاجتماعي.",
+      "category": "SOCIAL MEDIA",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796149756623-a4d1e708-14-.png",
+        "projects/new-project/1796149765825-4f80abe5-80k-.png",
+        "projects/new-project/1796149775330-e3c51c78--copy.png",
+        "projects/new-project/1796149783598-00912edf--3.png",
+        "projects/new-project/1796149791927-45cb6521--4.png",
+        "projects/new-project/1796149799360-44d0336c--5.png",
+        "projects/new-project/1796149805855-8512318e--0.png",
+        "projects/new-project/1796149813575-adf0e6c8--copy.png",
+        "projects/new-project/1796149822321-494c9c89--.png",
+        "projects/new-project/1796149829980-1f9f26a3-10-copy.png",
+        "projects/slice-pizza/1796149930812-9ab87ca4--.png",
+        "projects/slice-pizza/1796150095407-9d5dbdc5--cover.png"
+      ],
+      "previewImage": "projects/new-project/1796149805855-8512318e--0.png",
+      "status": "published",
+      "id": "5418efe3-15ee-489a-afbc-5e21f5cfdf54",
+      "sortOrder": 20,
+      "updatedAt": "2026-12-01T18:35:15.353Z",
+      "createdAt": "2026-12-01T18:35:15.353Z"
     }
   ]
 }
