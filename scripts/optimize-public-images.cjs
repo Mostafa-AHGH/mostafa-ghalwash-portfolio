@@ -36,6 +36,12 @@ async function main() {
   fs.mkdirSync(path.join(outputRoot, "hero"), { recursive: true });
   fs.copyFileSync(heroSource, path.join(outputRoot, "hero", "mostafa-hero.webp"));
 
+  // The active homepage portrait is a separate source image and must be copied
+  // because Vite's publicDir is disabled for production builds.
+  const activeHeroSource = path.join(sourceRoot, "hero", "hero-pic.jpg");
+  if (!fs.existsSync(activeHeroSource)) throw new Error("The active hero portrait public/hero/hero-pic.jpg is missing.");
+  fs.copyFileSync(activeHeroSource, path.join(outputRoot, "hero", "hero-pic.jpg"));
+
   let sourceBytes = 0;
   let outputBytes = 0;
   let converted = 0;
