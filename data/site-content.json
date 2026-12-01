@@ -70,5 +70,14 @@
   "footerTopLine": "LET’S MAKE SOMETHING THAT FEELS RIGHT",
   "copyright": "© 2026 MOSTAFA GHALWASH",
   "adminLink": "ADMIN",
-  "heroTalk": "LET'S TALK"
+  "heroTalk": "LET'S TALK",
+  "homeUrl": "#top",
+  "navWorkUrl": "#work",
+  "navAboutUrl": "#about",
+  "navContactUrl": "#contact",
+  "heroExploreUrl": "#social-media",
+  "heroTalkUrl": "#contact",
+  "heroScrollUrl": "#work",
+  "contactButtonUrl": "mailto:hello@mostafaghalwash.com",
+  "adminUrl": "/admin"
 }
