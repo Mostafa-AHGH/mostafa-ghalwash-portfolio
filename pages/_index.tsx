@@ -419,43 +419,43 @@ export default function HomePage() {
 
     <section className={styles.work} id="social-media">
       <div className={styles.sectionIntro} data-reveal>
-        <div><span className={styles.eyebrow}>{copy.socialEyebrow}</span><h2>{copy.socialTitle}<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
+        <div><span className={styles.eyebrow}>02 / {copy.socialEyebrow}</span><h2>{copy.socialTitle}<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
         <p>{copy.socialDescription}</p>
       </div>
       {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>{copy.socialEmpty}</div>}
     </section>
 
     <section className="keyVisualSection" id="key-visuals">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>{copy.keyVisualEyebrow}</span><h2>{copy.keyVisualTitle}<br/><em>{copy.keyVisualAccent}</em></h2><p>{copy.keyVisualDescription}</p></div>
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / {copy.keyVisualEyebrow}</span><h2>{copy.keyVisualTitle}<br/><em>{copy.keyVisualAccent}</em></h2><p>{copy.keyVisualDescription}</p></div>
       {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>{copy.keyVisualEmpty}</div>}
     </section>
 
     <section className="brandingSection" id="branding">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>{copy.brandingEyebrow}</span><h2>{copy.brandingTitle}<br/><em>{copy.brandingAccent}</em></h2><p>{copy.brandingDescription}</p></div>
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>04 / {copy.brandingEyebrow}</span><h2>{copy.brandingTitle}<br/><em>{copy.brandingAccent}</em></h2><p>{copy.brandingDescription}</p></div>
       {brandingLogos.length ? <BrandingLogosCarousel logos={brandingLogos}/> : <div className="emptyWork" data-reveal>{copy.brandingEmpty}</div>}
     </section>
 
     <section className={styles.about} id="about">
-      <div className={styles.aboutLabel} data-reveal><span>04 / {copy.about}</span><b>✳</b></div>
+      <div className={styles.aboutLabel} data-reveal><span>05 / {copy.about}</span><b>✳</b></div>
       <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{copy.years}</small></div><div><strong>{projects.length.toString().padStart(2, "0")}<span>+</span></strong><small>{copy.projects}</small></div><div><strong>∞</strong><small>{copy.focus}</small></div></div></div></div>
     </section>
 
     <section className={styles.services}>
-      <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>05 / {copy.servicesEyebrow}</span><h2>{copy.servicesTitle}</h2></div><span className={styles.sectionMark}><SparkIcon /></span></div>
+      <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>06 / {copy.servicesEyebrow}</span><h2>{copy.servicesTitle}</h2></div><span className={styles.sectionMark}><SparkIcon /></span></div>
       <div className={styles.serviceList}>
         {[{n:"01",t:copy.service1,d:copy.service1d},{n:"02",t:copy.service2,d:copy.service2d},{n:"03",t:copy.service3,d:copy.service3d},{n:"04",t:copy.service4,d:copy.service4d}].map(item => <div className={styles.serviceRow} key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p><b><ArrowIcon /></b></div>)}
       </div>
     </section>
 
     <section className={styles.process}>
-      <div className={styles.processHead} data-reveal><span className={styles.eyebrow}>06 / {copy.processEyebrow}</span><h2>{copy.processTitle}</h2></div>
+      <div className={styles.processHead} data-reveal><span className={styles.eyebrow}>07 / {copy.processEyebrow}</span><h2>{copy.processTitle}</h2></div>
       <div className={styles.processSteps}>
         {[{n:"01",t:copy.step1,d:copy.step1d},{n:"02",t:copy.step2,d:copy.step2d},{n:"03",t:copy.step3,d:copy.step3d},{n:"04",t:copy.step4,d:copy.step4d}].map(item => <article key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p></article>)}
       </div>
     </section>
 
     <footer className={styles.footer} id="contact">
-      <div className={styles.footerTop}><span className={styles.eyebrow}>07 / {copy.contactEyebrow}</span><span>{copy.footerTopLine}</span></div>
+      <div className={styles.footerTop}><span className={styles.eyebrow}>08 / {copy.contactEyebrow}</span><span>{copy.footerTopLine}</span></div>
       <h2>{copy.contactTitle}</h2>
       <a className={styles.contactLink} href={copy.contactButtonUrl}>{copy.contactButton}<b><ArrowIcon /></b></a>
       <div className={styles.footerBottom}><a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>{copy.copyright}</span><span>{copy.footer}</span><a href={copy.adminUrl} className={styles.adminLink}>{copy.adminLink} <ArrowIcon /></a></div>
