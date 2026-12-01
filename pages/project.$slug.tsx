@@ -27,9 +27,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   useEffect(() => {
     const root = sequenceRef.current;
     if (!isKeyVisual || !root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const scrollTarget: HTMLElement | Window = isModal
-      ? (root.closest("." + styles.modalScroll) as HTMLElement || window)
-      : window;
+    const modalScroller = isModal ? root.closest("." + styles.modalScroll) as HTMLElement | null : null;
     let raf = 0;
     const render = () => {
       raf = 0;
@@ -47,11 +45,13 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
       raf = window.requestAnimationFrame(render);
     };
     render();
-    scrollTarget.addEventListener("scroll", schedule, { passive: true });
+    if (modalScroller) modalScroller.addEventListener("scroll", schedule, { passive: true });
+    else window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       if (raf) window.cancelAnimationFrame(raf);
-      scrollTarget.removeEventListener("scroll", schedule);
+      if (modalScroller) modalScroller.removeEventListener("scroll", schedule);
+      else window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
   }, [isKeyVisual, isModal, storyImages.length]);
