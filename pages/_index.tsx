@@ -278,8 +278,9 @@ function HeroTypewriter() {
   const second = typed.length > firstEnd ? typed.slice(firstEnd + 1, secondEnd) : "";
   const accent = typed.length > secondEnd ? typed.slice(secondEnd + 1) : "";
   return <h1 className={styles.heroTitle} aria-label={phrase.first + " " + phrase.second + " " + phrase.accent}>
-    <span>{first}</span>
-    <span>{second} {accent && <em>{accent}</em>}</span>
+    <span>{first}{typed.length <= firstEnd && <i className={styles.typingCursor} aria-hidden="true" />}</span>
+    <span>{second}{typed.length > firstEnd && typed.length <= secondEnd && <i className={styles.typingCursor} aria-hidden="true" />}</span>
+    <span><em>{accent}</em>{typed.length > secondEnd && <i className={styles.typingCursor} aria-hidden="true" />}</span>
   </h1>;
 }
 function CursorColorPortrait({ src }: { src: string }) {
