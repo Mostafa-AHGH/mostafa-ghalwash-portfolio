@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T15:29:55.837Z",
+  "updatedAt": "2026-12-01T18:27:31.056Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -548,6 +548,26 @@
       "sortOrder": 18,
       "updatedAt": "2026-12-01T15:29:55.837Z",
       "createdAt": "2026-12-01T15:29:55.837Z"
+    },
+    {
+      "slug": "smas-key",
+      "titleEn": "Mr Smash - keys",
+      "titleAr": "",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "category": "KEY VISUAL",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796149602685-b39f8832-1.jpg",
+        "projects/new-project/1796149610505-ed43fd76-2.jpg"
+      ],
+      "previewImage": "projects/new-project/1796149602685-b39f8832-1.jpg",
+      "status": "published",
+      "id": "0a4ffdba-8240-4df4-800a-f6880921d26d",
+      "sortOrder": 19,
+      "updatedAt": "2026-12-01T18:27:31.056Z",
+      "createdAt": "2026-12-01T18:27:31.056Z"
     }
   ]
 }
