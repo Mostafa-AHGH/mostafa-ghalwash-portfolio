@@ -10,10 +10,10 @@ const groups: { title: string; description: string; fields: { key: string; label
     {key:"work",label:"Work navigation"},{key:"about",label:"About navigation"},{key:"contact",label:"Contact navigation"},{key:"availability",label:"Availability status"}
   ]},
   { title: "Hero section", description: "The introduction and first impression.", fields: [
-    {key:"heroRole",label:"Hero role line"},{key:"heroPhrases",label:"Animated headline phrases (one per line: first | second | accent)",multiline:true},{key:"intro",label:"Hero introduction paragraph",multiline:true},{key:"explore",label:"Explore button"},{key:"scroll",label:"Scroll hint"}
+    {key:"metaYear",label:"Portfolio meta label"},{key:"metaRole",label:"Hero meta role"},{key:"heroRole",label:"Hero role line"},{key:"heroPhrases",label:"Animated headline phrases (one per line: first | second | accent)",multiline:true},{key:"intro",label:"Hero introduction paragraph",multiline:true},{key:"heroSpecialties",label:"Hero specialties line"},{key:"heroScroll",label:"Hero scroll hint"}
   ]},
   { title: "Work sections", description: "Text around your selected projects.", fields: [
-    {key:"reel",label:"Work section eyebrow"},{key:"selected",label:"Selected work title"},{key:"selectedSub",label:"Selected work description",multiline:true},{key:"all",label:"All filter"},{key:"view",label:"View project button"}
+    {key:"marqueeOne",label:"Marquee phrase one"},{key:"marqueeTwo",label:"Marquee phrase two"},{key:"socialEyebrow",label:"Social media eyebrow"},{key:"socialTitle",label:"Social media heading"},{key:"socialDescription",label:"Social media description",multiline:true},{key:"socialEmpty",label:"Social media empty state"},{key:"keyVisualEyebrow",label:"Key Visual eyebrow"},{key:"keyVisualTitle",label:"Key Visual heading — first line"},{key:"keyVisualAccent",label:"Key Visual heading — accent line"},{key:"keyVisualDescription",label:"Key Visual description",multiline:true},{key:"keyVisualEmpty",label:"Key Visual empty state"},{key:"brandingEyebrow",label:"Branding eyebrow"},{key:"brandingTitle",label:"Branding heading — first line"},{key:"brandingAccent",label:"Branding heading — accent line"},{key:"brandingDescription",label:"Branding description",multiline:true},{key:"brandingEmpty",label:"Branding empty state"}
   ]},
   { title: "About", description: "Your approach, background and profile.", fields: [
     {key:"aboutEyebrow",label:"About eyebrow"},{key:"aboutTitle",label:"About headline"},{key:"aboutText",label:"About description",multiline:true},{key:"years",label:"Experience statistic label"},{key:"projects",label:"Projects statistic label"},{key:"focus",label:"Industries statistic label"}
@@ -33,7 +33,7 @@ const groups: { title: string; description: string; fields: { key: string; label
     {key:"step4",label:"Step 04 title"},{key:"step4d",label:"Step 04 description",multiline:true}
   ]},
   { title: "Contact & footer", description: "Closing message and contact call to action.", fields: [
-    {key:"contactEyebrow",label:"Contact eyebrow"},{key:"contactTitle",label:"Contact headline"},{key:"contactButton",label:"Contact button"},{key:"footer",label:"Footer tagline"}
+    {key:"contactEyebrow",label:"Contact eyebrow"},{key:"footerTopLine",label:"Footer supporting line"},{key:"contactTitle",label:"Contact headline"},{key:"contactButton",label:"Contact button"},{key:"footer",label:"Footer tagline"},{key:"copyright",label:"Copyright line"},{key:"adminLink",label:"Admin link label"}
   ]}
 ];
 
