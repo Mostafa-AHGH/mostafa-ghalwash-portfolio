@@ -9,6 +9,17 @@ const groups: { title: string; description: string; fields: { key: string; label
   { title: "Navigation & availability", description: "Header links and availability label.", fields: [
     {key:"work",label:"Work navigation"},{key:"about",label:"About navigation"},{key:"contact",label:"Contact navigation"},{key:"availability",label:"Availability status"}
   ]},
+  { title: "Link destinations", description: "Change where each homepage link sends visitors. Use #section for an on-page section, a full https:// URL for an external page, or mailto: for email.", fields: [
+    {key:"homeUrl",label:"Logo destination — header & footer"},
+    {key:"navWorkUrl",label:"Work navigation destination"},
+    {key:"navAboutUrl",label:"About navigation destination"},
+    {key:"navContactUrl",label:"Contact navigation destination"},
+    {key:"heroExploreUrl",label:"Hero — Explore the work destination"},
+    {key:"heroTalkUrl",label:"Hero — Let's talk destination"},
+    {key:"heroScrollUrl",label:"Hero — Scroll hint destination"},
+    {key:"contactButtonUrl",label:"Footer contact button destination"},
+    {key:"adminUrl",label:"Admin link destination"}
+  ]},
   { title: "Hero section", description: "The introduction and first impression.", fields: [
     {key:"metaYear",label:"Portfolio meta label"},{key:"metaRole",label:"Hero meta role"},{key:"heroRole",label:"Hero role line"},{key:"heroPhrases",label:"Animated headline phrases (one per line: first | second | accent)",multiline:true},{key:"intro",label:"Hero introduction paragraph",multiline:true},{key:"heroSpecialties",label:"Hero specialties line"},{key:"explore",label:"Hero primary button"},{key:"heroTalk",label:"Hero secondary button"},{key:"heroScroll",label:"Hero scroll hint"}
   ]},
@@ -67,7 +78,7 @@ export default function SiteContentEditor({ token, onBack }: { token: string; on
   if(loading)return <div className={styles.loading}>LOADING SITE CONTENT…</div>;
   return <div className={styles.editor}>
     <div className={styles.heading}>
-      <div><span className={styles.eyebrow}>CONTENT / WEBSITE COPY</span><h2>SITE CONTENT</h2><p>Edit the words across your homepage. Layout, images and animations stay untouched.</p></div>
+      <div><span className={styles.eyebrow}>CONTENT / WEBSITE COPY</span><h2>SITE CONTENT</h2><p>Edit homepage text and link destinations. Layout, images and animations stay untouched.</p></div>
       <div className={styles.actions}><button type="button" onClick={onBack}>← PROJECTS</button><Button onClick={()=>void load()} variant="secondary" disabled={saving}>↻ RELOAD</Button></div>
     </div>
     {notice&&<div className={styles.notice}>{notice}</div>}
