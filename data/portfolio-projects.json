@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T18:35:15.353Z",
+  "updatedAt": "2026-12-01T18:37:57.791Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -553,7 +553,7 @@
       "slug": "smas-key",
       "titleEn": "Mr Smash - keys",
       "titleAr": "",
-      "descriptionEn": "",
+      "descriptionEn": "A creative key visual project for Smash, built around playful concepts and unexpected visual storytelling. The campaign uses humor, relatable everyday situations, and clever visual metaphors to turn burger cravings into engaging ideas. From comforting someone whose message went unanswered to using a burger as irresistible bait in a clever trap, each visual delivers a fun twist that captures attention and reinforces Smash's personality as a brand that's simply too hard to resist.",
       "descriptionAr": "",
       "category": "KEY VISUAL",
       "year": 2026,
@@ -566,7 +566,7 @@
       "status": "published",
       "id": "0a4ffdba-8240-4df4-800a-f6880921d26d",
       "sortOrder": 19,
-      "updatedAt": "2026-12-01T18:27:31.056Z",
+      "updatedAt": "2026-12-01T18:37:57.791Z",
       "createdAt": "2026-12-01T18:27:31.056Z"
     },
     {
