@@ -61,7 +61,13 @@ function normalizeLinkDestination(key:string,raw:string):string {
   if(value.includes(" ")||value.includes("\n")||value.includes("\t")) {
     throw new Error("The link for "+key+" contains spaces. Paste a complete URL such as https://example.com.");
   }
-  if(key==="contactEmailUrl"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))return "mailto:"+value;
+  if(key==="contactEmailUrl"){
+    const address=value.replace(/^mailto:/i,"");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)){
+      throw new Error("Enter a valid email address, such as name@example.com. You can paste it with or without mailto:.");
+    }
+    return "mailto:"+address;
+  }
   if(key==="socialInstagramUrl"){
     const handle=value.replace(/^@/,"");
     if(/^[a-z0-9._]{1,30}$/i.test(handle))return "https://www.instagram.com/"+handle+"/";

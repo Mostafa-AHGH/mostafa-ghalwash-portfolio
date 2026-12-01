@@ -401,12 +401,17 @@ export default function HomePage() {
   const keyVisualProjects = projects.filter(p => /KEY VISUAL|CAMPAIGN/i.test(p.category));
   const brandingLogos = brandingLogoData.logos;
   const copy = siteContent;
+  const storedEmail = (copy.contactEmailUrl || "").trim().replace(/^mailto:/i, "");
+  const emailAddress = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(storedEmail)
+    ? storedEmail
+    : "mostafaghlwash1@gmail.com";
+  const emailHref = "mailto:" + emailAddress;
   const footerContacts = [
     { label: "BEHANCE", detail: "VIEW PORTFOLIO", href: copy.socialBehanceUrl },
     { label: "LINKEDIN", detail: "PROFESSIONAL PROFILE", href: copy.socialLinkedInUrl },
     { label: "FACEBOOK", detail: "FOLLOW", href: copy.socialFacebookUrl },
     { label: "INSTAGRAM", detail: "FOLLOW", href: copy.socialInstagramUrl },
-    { label: "EMAIL", detail: (copy.contactEmailUrl || "").replace(/^mailto:/i, ""), href: copy.contactEmailUrl },
+    { label: "EMAIL", detail: emailAddress, href: emailHref },
     { label: "WHATSAPP", detail: copy.whatsappNumber || "SEND A MESSAGE", href: copy.contactWhatsappUrl || copy.contactButtonUrl },
   ].filter(item => item.href && item.href.trim());
   const [showFirstProjectButton, setShowFirstProjectButton] = useState(false);
