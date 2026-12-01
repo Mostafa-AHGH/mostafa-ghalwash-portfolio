@@ -403,8 +403,8 @@ export default function HomePage() {
     <section className={styles.hero} id="top">
       <div className={styles.heroStage}>
         <div className={styles.heroMeta}>
-          <span>PORTFOLIO 2026</span>
-          <span>INDEPENDENT GRAPHIC DESIGNER · EGYPT</span>
+          <span>{copy.metaYear}</span>
+          <span>{copy.metaRole}</span>
         </div>
 
         <div className={styles.heroPortrait}>
@@ -432,30 +432,30 @@ export default function HomePage() {
         </div>
 
         <div className={styles.heroBottomLine}>
-          <span>BRAND IDENTITY&nbsp; / &nbsp;CAMPAIGNS&nbsp; / &nbsp;DIGITAL DESIGN</span>
-          <a href="#work">SCROLL TO DISCOVER <ArrowIcon direction="down" /></a>
+          <span>{copy.heroSpecialties}</span>
+          <a href="#work">{copy.heroScroll} <ArrowIcon direction="down" /></a>
         </div>
       </div>
     </section>
 
-    <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>THINKING INTO VISUALS <b><SparkIcon /></b> CONCEPT / CRAFT / DETAIL</span>)}</div></div>
+    <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>{copy.marqueeOne} <b><SparkIcon /></b> {copy.marqueeTwo}</span>)}</div></div>
 
     <section className={styles.work} id="social-media">
       <div className={styles.sectionIntro} data-reveal>
-        <div><span className={styles.eyebrow}>01 / SOCIAL MEDIA</span><h2>Social stories<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
-        <p>Social-first visuals and connected content that keep the message clear, the brand consistent, and the audience engaged.</p>
+        <div><span className={styles.eyebrow}>{copy.socialEyebrow}</span><h2>{copy.socialTitle}<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
+        <p>{copy.socialDescription}</p>
       </div>
-      {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>NEW SOCIAL WORK IS ON THE WAY.</div>}
+      {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>{copy.socialEmpty}</div>}
     </section>
 
     <section className="keyVisualSection" id="key-visuals">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>02 / KEY VISUALS</span><h2>One idea.<br/><em>One visual world.</em></h2><p>Concept-led campaign visuals built around one clear idea and a strong visual hook.</p></div>
-      {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>KEY VISUAL PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>{copy.keyVisualEyebrow}</span><h2>{copy.keyVisualTitle}<br/><em>{copy.keyVisualAccent}</em></h2><p>{copy.keyVisualDescription}</p></div>
+      {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>{copy.keyVisualEmpty}</div>}
     </section>
 
     <section className="brandingSection" id="branding">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / BRANDING</span><h2>Built to be<br/><em>recognised.</em></h2><p>Distinctive identities and flexible visual systems designed to work consistently beyond the logo.</p></div>
-      {brandingProjects.length ? <BrandingGrid projects={brandingProjects}/> : <div className="emptyWork" data-reveal>BRAND IDENTITY PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>{copy.brandingEyebrow}</span><h2>{copy.brandingTitle}<br/><em>{copy.brandingAccent}</em></h2><p>{copy.brandingDescription}</p></div>
+      {brandingProjects.length ? <BrandingGrid projects={brandingProjects}/> : <div className="emptyWork" data-reveal>{copy.brandingEmpty}</div>}
     </section>
 
     <section className={styles.about} id="about">
@@ -478,10 +478,10 @@ export default function HomePage() {
     </section>
 
     <footer className={styles.footer} id="contact">
-      <div className={styles.footerTop}><span className={styles.eyebrow}>07 / {copy.contactEyebrow}</span><span>LET’S MAKE SOMETHING THAT FEELS RIGHT</span></div>
+      <div className={styles.footerTop}><span className={styles.eyebrow}>07 / {copy.contactEyebrow}</span><span>{copy.footerTopLine}</span></div>
       <h2>{copy.contactTitle}</h2>
       <a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.contactButton}<b><ArrowIcon /></b></a>
-      <div className={styles.footerBottom}><a className={styles.logo} href="#top" aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN <ArrowIcon /></Link></div>
+      <div className={styles.footerBottom}><a className={styles.logo} href="#top" aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>{copy.copyright}</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>{copy.adminLink} <ArrowIcon /></Link></div>
     </footer>
   </main>;
 }
