@@ -35,7 +35,7 @@
 .modalBackdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2.5vw,34px);background:rgba(0,0,0,.84);animation:backdropIn .24s ease both}
 .modalWindow{position:relative;width:min(1380px,100%);height:min(94vh,1200px);min-height:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #48403a;background:#090909;box-shadow:0 32px 120px rgba(0,0,0,.72);animation:modalIn .28s ease both}
 .modalHeader{position:absolute;z-index:5;top:0;left:0;right:0;height:70px;min-height:70px;padding:0 clamp(16px,4vw,55px);display:flex;align-items:center;justify-content:space-between;border-bottom:0;background:linear-gradient(180deg,rgba(9,9,9,.82),rgba(9,9,9,.12) 75%,transparent);backdrop-filter:none}
-.modalScroll{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#51443c #111;background:#090909}
+.modalScroll{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#51443c #111;background:#090909}
 .modalContent{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:clamp(95px,9vw,130px) clamp(22px,6vw,90px) clamp(40px,6vw,85px)}
 .modalContent h1{font-size:clamp(48px,8vw,112px);margin:20px 0 22px}
 .modalContent .description{margin-bottom:42px}.modalContent .meta{margin-bottom:60px}.modalContent .next{margin-top:60px}

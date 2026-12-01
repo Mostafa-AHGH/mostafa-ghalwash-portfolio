@@ -24,6 +24,29 @@ function SparkIcon() {
   </svg>;
 }
 
+type FooterContactIconName = "behance" | "linkedin" | "facebook" | "instagram" | "email" | "whatsapp";
+
+function FooterContactIcon({ name }: { name: FooterContactIconName }) {
+  return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    {name === "behance" && <text x="2" y="17.5" fill="currentColor" stroke="none" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="800" letterSpacing="-1.1">Be</text>}
+    {name === "linkedin" && <text x="2.5" y="17.5" fill="currentColor" stroke="none" fontFamily="Arial, sans-serif" fontSize="16" fontWeight="800" letterSpacing="-1">in</text>}
+    {name === "facebook" && <path d="M13.5 21v-8h2.8l.4-3.1h-3.2V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z" fill="currentColor" stroke="none" />}
+    {name === "instagram" && <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.1" />
+      <circle cx="17.6" cy="6.7" r="1" fill="currentColor" stroke="none" />
+    </>}
+    {name === "email" && <>
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
+      <path d="m3.5 6 8.5 7 8.5-7" />
+    </>}
+    {name === "whatsapp" && <>
+      <path d="M20.2 3.8A10.6 10.6 0 0 0 3.5 17.1L2.3 21.7l4.8-1.2A10.6 10.6 0 1 0 20.2 3.8Z" />
+      <path d="M8.4 7.8c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.5 4 6.1 5.1 3 .9 3.6.7 4.2.6.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.2-1.1c-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.1-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.6L8.4 7.8Z" fill="currentColor" stroke="none" />
+    </>}
+  </svg>;
+}
+
 function preloadProjectPage() {
   void import("../pages/project.$slug").catch(() => undefined);
 }
@@ -406,15 +429,36 @@ export default function HomePage() {
     ? storedEmail
     : "mostafaghlwash1@gmail.com";
   const emailHref = "mailto:" + emailAddress;
-  const footerContacts = [
-    { label: "BEHANCE", detail: "VIEW PORTFOLIO", href: copy.socialBehanceUrl },
-    { label: "LINKEDIN", detail: "PROFESSIONAL PROFILE", href: copy.socialLinkedInUrl },
-    { label: "FACEBOOK", detail: "FOLLOW", href: copy.socialFacebookUrl },
-    { label: "INSTAGRAM", detail: "FOLLOW", href: copy.socialInstagramUrl },
-    { label: "EMAIL", detail: emailAddress, href: emailHref },
-    { label: "WHATSAPP", detail: copy.whatsappNumber || "SEND A MESSAGE", href: copy.contactWhatsappUrl || copy.contactButtonUrl },
+  const footerContacts: { label: string; detail: string; href: string; icon: FooterContactIconName }[] = [
+    { label: "BEHANCE", detail: "VIEW PORTFOLIO", href: copy.socialBehanceUrl, icon: "behance" },
+    { label: "LINKEDIN", detail: "PROFESSIONAL PROFILE", href: copy.socialLinkedInUrl, icon: "linkedin" },
+    { label: "FACEBOOK", detail: "FOLLOW", href: copy.socialFacebookUrl, icon: "facebook" },
+    { label: "INSTAGRAM", detail: "FOLLOW", href: copy.socialInstagramUrl, icon: "instagram" },
+    { label: "EMAIL", detail: emailAddress, href: emailHref, icon: "email" },
+    { label: "WHATSAPP", detail: copy.whatsappNumber || "SEND A MESSAGE", href: copy.contactWhatsappUrl || copy.contactButtonUrl, icon: "whatsapp" },
   ].filter(item => item.href && item.href.trim());
   const [showFirstProjectButton, setShowFirstProjectButton] = useState(false);
+
+  useEffect(() => {
+    const handleSectionNavigation = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const origin = event.target;
+      if (!(origin instanceof Element)) return;
+      const link = origin.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+      const href = link.getAttribute("href");
+      if (!href || href === "#" || href.startsWith("#/")) return;
+      let targetId = href.slice(1);
+      try { targetId = decodeURIComponent(targetId); } catch { /* Keep the literal fragment. */ }
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      event.preventDefault();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    };
+    document.addEventListener("click", handleSectionNavigation);
+    return () => document.removeEventListener("click", handleSectionNavigation);
+  }, []);
 
   useEffect(() => {
     const section = document.getElementById("social-media");
@@ -553,7 +597,11 @@ export default function HomePage() {
         <div className={styles.footerContactsLabel}>FIND ME / SAY HELLO</div>
         <div className={styles.footerContactsList}>
           {footerContacts.map(item => <a className={styles.footerContactLink} key={item.label} href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
-            <span>{item.label}</span><strong>{item.detail}</strong>
+            <span className={styles.footerContactHeading}>
+              <span className={styles.footerContactIcon}><FooterContactIcon name={item.icon} /></span>
+              <span className={styles.footerContactLabel}>{item.label}</span>
+            </span>
+            <strong>{item.detail}</strong>
           </a>)}
         </div>
       </div>}

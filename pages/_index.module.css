@@ -1277,7 +1277,23 @@
   color:#090909;
   transition:color .25s ease,transform .25s ease;
 }
-.footerContactLink>span{
+.footerContactHeading{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.footerContactIcon{
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+  color:#ed2929;
+  transition:color .25s ease,transform .25s ease;
+}
+.footerContactIcon svg{display:block;width:19px;height:19px}
+.footerContactLabel{
   font:800 10px var(--font-family-display);
   letter-spacing:1.25px;
 }
@@ -1289,6 +1305,7 @@
   letter-spacing:.65px;
 }
 .footerContactLink:hover{color:#fff;transform:translateY(-2px)}
+.footerContactLink:hover .footerContactIcon{color:#fff;transform:translateY(-1px)}
 .footerContactLink:hover>strong{color:rgba(255,255,255,.82)}
 .footerContacts+.footerBottom{margin-top:clamp(58px,8vw,105px)}
 
@@ -1312,7 +1329,7 @@
 @media(max-width:650px){
   .footerContacts{grid-template-columns:1fr;gap:20px;margin-top:48px;padding:20px 0}
   .footerContactsList{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
-  .footerContactLink>span{font-size:9px}
+  .footerContactLabel{font-size:9px}
   .footerContactLink>strong{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){
