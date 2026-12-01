@@ -136,3 +136,7 @@
  .caseHeroImage,.caseHeroCopy h1,.caseHeroCopy p,.caseSequenceFrame,.caseGalleryFrame,.caseBrandFrame{animation:none}
  .caseImage{transition:none;opacity:1}
 }
+
+/* Key Visual case studies: scroll-linked reveal, scale-up and exit. */
+.caseSequenceFrame{opacity:var(--sequence-opacity,1);transform:scale(var(--sequence-scale,1));animation:none;will-change:opacity,transform}
+@media(prefers-reduced-motion:reduce){.caseSequenceFrame{opacity:1;transform:none;will-change:auto}}
