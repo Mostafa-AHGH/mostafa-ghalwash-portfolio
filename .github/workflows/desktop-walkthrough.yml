@@ -41,7 +41,10 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Start local preview
-        run: npx http-server dist -p 4173 -a 127.0.0.1 --cors -c-1 > /tmp/portfolio-preview.log 2>&1 &
+        run: |
+          mkdir -p publicroot
+          ln -s "$PWD/dist" publicroot/mostafa-ghalwash-portfolio
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory publicroot > /tmp/portfolio-preview.log 2>&1 &
       - name: Record 1600x900 desktop walkthrough
         run: node scripts/record-desktop-walkthrough.mjs
       - name: Upload walkthrough video
