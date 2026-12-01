@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T14:35:40.027Z",
+  "updatedAt": "2026-12-01T14:55:20.174Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -468,6 +468,27 @@
       "sortOrder": 14,
       "updatedAt": "2026-12-01T14:35:40.027Z",
       "createdAt": "2026-12-01T00:24:54.189Z"
+    },
+    {
+      "slug": "nissan-patrol",
+      "titleEn": "Nissan Patrol - Unofficial",
+      "titleAr": "نيسان باترول - غير رسمي",
+      "descriptionEn": "In late 2025, the Nissan Patrol 2026 caught my attention with its commanding presence and distinctive blend of power and luxury. That sparked a simple idea: a vehicle with this much presence deserves more than one gate — it deserves two.\n\nThe visual direction combines deep charcoal tones to express strength and sophistication, with bold red accents that create contrast and draw the eye. The result is an unofficial creative campaign concept, selected as my first key visual of 2026.",
+      "descriptionAr": "في أواخر 2025، لفتت Nissan Patrol 2026 انتباهي بحضورها الاستثنائي ومزيجها من القوة والفخامة. ومن هنا بدأت الفكرة: سيارة بهذه الهيبة لا تحتاج إلى بوابة واحدة، بل إلى بوابتين تليقان بحضورها.\n\nاعتمدت الحملة على الرمادي الداكن ليعكس القوة والرقي، مع لمسات حمراء تضيف جرأة وتخلق تباينًا بصريًا لافتًا. وكانت النتيجة تصورًا إبداعيًا غير رسمي للسيارة، اختير ليكون أول Key Visual أقدمه في 2026.",
+      "category": "KEY VISUAL",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796136574652-634685ee-patrol-key1.jpg",
+        "projects/new-project/1796136587311-d016aa74-patrol-key2.jpg",
+        "projects/new-project/1796136593952-6f88877e-patrol-key4.jpg"
+      ],
+      "previewImage": "projects/new-project/1796136587311-d016aa74-patrol-key2.jpg",
+      "status": "published",
+      "id": "84bb6edf-69aa-483f-9746-bf074df76635",
+      "sortOrder": 15,
+      "updatedAt": "2026-12-01T14:55:20.174Z",
+      "createdAt": "2026-12-01T14:55:20.174Z"
     }
   ]
 }
