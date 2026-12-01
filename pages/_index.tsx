@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { ProjectRecord } from "../app/types";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
 import styles from "./_index.module.css";
@@ -211,6 +211,158 @@ function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
   </div>;
 }
 
+
+function EditorialProjectIndex({ projects }: { projects: ProjectRecord[] }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const rootRef = useRef<HTMLElement | null>(null);
+  const [activeId, setActiveId] = useState("");
+  const activeProject = projects.find(project => project.id === activeId) ?? null;
+  const activeIndex = activeProject ? projects.findIndex(project => project.id === activeProject.id) : -1;
+  const previewImage = activeProject
+    ? (activeProject.previewImage && (activeProject.gallery ?? []).includes(activeProject.previewImage)
+      ? activeProject.previewImage
+      : activeProject.gallery?.[0] || activeProject.previewImage || "")
+    : "";
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !projects.length || window.matchMedia("(hover: none)").matches) return;
+    const rows = Array.from(root.querySelectorAll<HTMLElement>("[data-index-row]"));
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - window.innerHeight / 2)
+          - Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - window.innerHeight / 2));
+      if (visible[0]) setActiveId((visible[0].target as HTMLElement).dataset.projectId || "");
+    }, { rootMargin: "-43% 0px -43% 0px", threshold: 0 });
+    rows.forEach(row => observer.observe(row));
+    return () => observer.disconnect();
+  }, [projects]);
+
+  const openProject = (event: React.MouseEvent<HTMLAnchorElement>, project: ProjectRecord) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (window.matchMedia("(hover: none)").matches && activeId !== project.id) {
+      event.preventDefault();
+      setActiveId(project.id);
+      return;
+    }
+    event.preventDefault();
+    const go = () => {
+      document.body.dataset.projectModal = "true";
+      navigate("/project/" + project.slug, { state: { backgroundLocation: location }, flushSync: true });
+    };
+    const viewDocument = document as Document & { startViewTransition?: (callback: () => void) => unknown };
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && viewDocument.startViewTransition) {
+      viewDocument.startViewTransition(go);
+    } else {
+      go();
+    }
+  };
+
+  const movePreview = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / Math.max(1, rect.width) - .5;
+    const y = (event.clientY - rect.top) / Math.max(1, rect.height) - .5;
+    event.currentTarget.style.setProperty("--preview-shift-x", Math.max(-9, Math.min(9, x * 18)) + "px");
+    event.currentTarget.style.setProperty("--preview-shift-y", Math.max(-9, Math.min(9, y * 18)) + "px");
+  };
+
+  return <section ref={rootRef} className="projectIndexSection" id="work">
+    <div className="indexHeader" data-reveal>
+      <div>
+        <span className={styles.eyebrow}>01 / SELECTED WORK</span>
+        <h2>A selection of<br/><em>visual stories.</em></h2>
+      </div>
+      <div className="indexHeaderAside">
+        <p>A collection of identities, campaigns, and digital work shaped around different brands, audiences, and ideas.</p>
+        <span>SCROLL TO EXPLORE <b>↓</b></span>
+      </div>
+    </div>
+
+    <div className="indexLayout">
+      <div className="indexList" role="list" aria-label="Selected projects">
+        {projects.map((project, index) => {
+          const active = project.id === activeId;
+          return <Link
+            key={project.id}
+            to={"/project/" + project.slug}
+            state={{ backgroundLocation: location }}
+            className={"indexRow" + (active ? " is-active" : "")}
+            role="listitem"
+            aria-current={active ? "true" : undefined}
+            data-index-row
+            data-project-id={project.id}
+            style={{ "--index-row": index } as React.CSSProperties}
+            aria-label={"Open " + project.titleEn}
+            onPointerEnter={event => { if (event.pointerType !== "touch") setActiveId(project.id); }}
+            onFocus={() => { if (!window.matchMedia("(hover: none)").matches) setActiveId(project.id); }}
+            onKeyDown={event => {
+              if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+              event.preventDefault();
+              const rows = Array.from(rootRef.current?.querySelectorAll<HTMLAnchorElement>("[data-index-row]") ?? []);
+              const current = rows.indexOf(event.currentTarget);
+              const next = Math.max(0, Math.min(rows.length - 1, current + (event.key === "ArrowDown" ? 1 : -1)));
+              rows[next]?.focus();
+            }}
+            onClick={event => openProject(event, project)}
+          >
+            <span className="indexRowNumber">{String(index + 1).padStart(2, "0")}</span>
+            <span className="indexRowMain">
+              <strong>{project.titleEn}</strong>
+              <small>{project.category} <i>—</i> {project.year}</small>
+            </span>
+            <span className="indexRowCategory">{project.category}</span>
+            <span className="indexRowArrow"><ArrowIcon /></span>
+          </Link>;
+        })}
+      </div>
+
+      <aside className="indexPreview" aria-live="polite">
+        <div className="indexPreviewTopline">
+          <span>PROJECT PREVIEW</span>
+          <span>{activeProject ? String(activeIndex + 1).padStart(2, "0") : "--"} <i>/</i> {String(projects.length).padStart(2, "0")}</span>
+        </div>
+        <div className="indexPreviewFrame" onPointerMove={movePreview} onPointerLeave={event => {
+          event.currentTarget.style.setProperty("--preview-shift-x", "0px");
+          event.currentTarget.style.setProperty("--preview-shift-y", "0px");
+        }}>
+          {activeProject && previewImage
+            ? <img
+                key={activeProject.id}
+                src={getAssetUrl(previewImage)}
+                alt={activeProject.titleEn + " project preview"}
+                loading="lazy"
+                decoding="async"
+                style={{ viewTransitionName: "project-art-" + activeProject.slug } as unknown as React.CSSProperties}
+                onLoad={event => { event.currentTarget.dataset.loaded = "true"; }}
+                onError={event => { event.currentTarget.dataset.error = "true"; }}
+              />
+            : <div className="indexPreviewEmpty"><span>✳</span><b>MOVE THROUGH<br/>THE INDEX.</b><small>SELECT A PROJECT TO PREVIEW</small></div>}
+          {activeProject && <span className="indexPreviewImageNumber">{String(activeIndex + 1).padStart(2, "0")} / {activeProject.year}</span>}
+        </div>
+        <div className="indexPreviewCaption">
+          <div>
+            <span>{activeProject ? activeProject.category : "INTERACTIVE PORTFOLIO"}</span>
+            <h3>{activeProject ? activeProject.titleEn : "Discover the work."}</h3>
+          </div>
+          {activeProject
+            ? <Link to={"/project/" + activeProject.slug} state={{ backgroundLocation: location }} onClick={event => openProject(event, activeProject)} aria-label={"Open " + activeProject.titleEn}><ArrowIcon /></Link>
+            : <span className="indexPreviewHint">HOVER / SELECT</span>}
+        </div>
+      </aside>
+    </div>
+
+    <div className="indexFooter">
+      <span>END OF INDEX</span>
+      <span>{String(projects.length).padStart(2, "0")} PROJECTS <i>·</i> ONE CREATIVE PRACTICE</span>
+      <a href="#about">MEET THE DESIGNER <b>↘</b></a>
+    </div>
+  </section>;
+}
+
 const HERO_LINES = [
   { first: "Ideas", second: "into", accent: "impact." },
   { first: "Building", second: "brands with", accent: "purpose." },
@@ -361,9 +513,6 @@ function CursorColorPortrait({ src }: { src: string }) {
 
 export default function HomePage() {
   const projects = getPublishedProjects();
-  const socialProjects = projects.filter(p => p.category.toUpperCase().includes("SOCIAL"));
-  const keyVisualProjects = projects.filter(p => /KEY VISUAL|CAMPAIGN/i.test(p.category));
-  const brandingProjects = projects.filter(p => /BRAND IDENTITY|BRANDING/i.test(p.category));
   const copy = {
 work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJECTS",
     eyebrow:"INDEPENDENT GRAPHIC DESIGNER · EGYPT", heroTop:"I TURN IDEAS INTO", heroAccent:"VISUAL STORIES", heroBottom:"THAT STAY.",
@@ -430,7 +579,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
             I’m Mostafa Ghalwash — a graphic designer with 3 years of experience turning briefs into distinctive brand identities, campaign visuals, and digital content.
           </p>
           <div className={styles.heroActions}>
-            <a href="#social-media" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
+            <a href="#work" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
             <a href="#contact" className={styles.heroSecondary}>LET'S TALK <ArrowIcon /></a>
           </div>
         </div>
@@ -444,23 +593,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
 
     <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>THINKING INTO VISUALS <b><SparkIcon /></b> CONCEPT / CRAFT / DETAIL</span>)}</div></div>
 
-    <section className={styles.work} id="social-media">
-      <div className={styles.sectionIntro} data-reveal>
-        <div><span className={styles.eyebrow}>01 / SOCIAL MEDIA</span><h2>Social stories<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
-        <p>Social-first visuals and connected content that keep the message clear, the brand consistent, and the audience engaged.</p>
-      </div>
-      {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>NEW SOCIAL WORK IS ON THE WAY.</div>}
-    </section>
-
-    <section className="keyVisualSection" id="key-visuals">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>02 / KEY VISUALS</span><h2>One idea.<br/><em>One visual world.</em></h2><p>Concept-led campaign visuals built around one clear idea and a strong visual hook.</p></div>
-      {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>KEY VISUAL PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
-    </section>
-
-    <section className="brandingSection" id="branding">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / BRANDING</span><h2>Built to be<br/><em>recognised.</em></h2><p>Distinctive identities and flexible visual systems designed to work consistently beyond the logo.</p></div>
-      {brandingProjects.length ? <BrandingGrid projects={brandingProjects}/> : <div className="emptyWork" data-reveal>BRAND IDENTITY PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
-    </section>
+    <EditorialProjectIndex projects={projects} />
 
     <section className={styles.about} id="about">
       <div className={styles.aboutLabel} data-reveal><span>04 / {copy.about}</span><b>✳</b></div>
