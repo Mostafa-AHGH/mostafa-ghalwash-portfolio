@@ -520,7 +520,7 @@ export default function HomePage() {
     <section className={styles.about} id="about">
       <span className={styles.sectionNumber} aria-hidden="true">05</span>
       <div className={styles.aboutLabel} data-reveal><span>05 / {copy.about}</span><b>✳</b></div>
-      <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{copy.years}</small></div><div><strong>{projects.length.toString().padStart(2, "0")}<span>+</span></strong><small>{copy.projects}</small></div></div></div></div>
+      <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>03<span>+</span></strong><small>{copy.years}</small></div><div><strong>35<span>+</span></strong><small>{copy.projects}</small></div></div></div></div>
     </section>
 
     <section className={styles.services}>
