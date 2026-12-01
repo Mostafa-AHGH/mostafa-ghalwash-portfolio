@@ -101,7 +101,7 @@ export default function AdminPage() {
         setUploadProgress(Math.round(completedBytes/totalBytes*100));
       }
       setForm(prev=>({...prev,gallery:[...prev.gallery,...urls],previewImage:prev.previewImage||urls[0]||""}));
-      setNotice(`${urls.length} image(s) uploaded to GitHub.`);
+      setNotice(`${urls.length} image(s) uploaded to GitHub and added to this form. To show the project on the website, choose PUBLISHED below, then click CREATE PROJECT.`);
     }catch(e){setError(e instanceof Error?e.message:"Gallery upload failed");}
     finally{setUploading(false);setUploadFileLabel("");setTimeout(()=>setUploadProgress(0),700);}
   };
