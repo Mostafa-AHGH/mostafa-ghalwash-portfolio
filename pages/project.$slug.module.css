@@ -52,3 +52,87 @@
 .galleryImage[data-error="true"]{opacity:0}
 @keyframes galleryImageSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.gallerySlide:has(.galleryImage:not([data-loaded="true"]):not([data-error="true"])):before{animation:none}}
+
+
+
+/* ART DIRECTION 2.0 — immersive case study layouts */
+.caseContent{max-width:none!important;margin:0!important;padding:0 0 30px!important;overflow:visible}
+.modalContent.caseContent{padding:0!important}
+.caseHero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(92svh,980px);height:min(92svh,980px);overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#28221f,#090909 72%)}
+.caseHero:after{content:"";position:absolute;z-index:1;inset:35% 0 0;pointer-events:none;background:linear-gradient(0deg,rgba(9,9,9,.96),rgba(9,9,9,.55) 38%,transparent)}
+.caseHeroImage{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;padding:clamp(18px,4vw,65px);z-index:0;filter:saturate(.94);animation:caseImageIn 1s cubic-bezier(.16,.75,.2,1) both}
+.caseHeroImage[data-error="true"]{opacity:0}
+.caseHeroCopy{position:relative;z-index:2;width:min(1450px,100%);margin:0 auto;padding:0 7vw clamp(46px,8vh,100px);pointer-events:none}
+.caseHeroCopy>span{color:#ed2929;font:700 8px var(--font-family-display);letter-spacing:2px;text-transform:uppercase}
+.caseHeroCopy>span i{font-style:normal;color:#f3f0eb;padding:0 7px}
+.caseHeroCopy h1{max-width:1100px;margin:20px 0 16px;color:#f3f0eb;font:800 clamp(58px,10vw,150px)/.83 var(--font-family-display);letter-spacing:-.09em;text-transform:uppercase;overflow-wrap:anywhere;animation:caseTitleIn .9s .12s both}
+.caseHeroCopy p{max-width:590px;margin:0;color:#c0b8b0;font-size:12px;line-height:1.85;animation:caseTitleIn .9s .22s both}
+.caseHeroCopy>b{display:inline-block;margin-top:30px;color:#f3f0eb;font:700 7px var(--font-family-display);letter-spacing:1.7px}
+.caseHeroCopy>b i{font-style:normal;color:#ed2929;font-size:13px;margin-left:8px}
+.caseHeroIndex{position:absolute;z-index:2;left:7vw;right:7vw;bottom:35px;display:flex;justify-content:space-between;align-items:center;color:#f3f0eb;font:700 7px var(--font-family-display);letter-spacing:1.7px}
+.caseHeroIndex span{color:#ed2929}
+.caseHeroIndex b{font-weight:700}
+.caseHeroFallback{position:relative;z-index:2;display:flex;align-items:center;gap:20px;padding:7vw;color:#f3f0eb;font:800 clamp(42px,8vw,100px)/.9 var(--font-family-display);letter-spacing:-.07em}
+.caseHeroFallback span{color:#ed2929}
+.caseInfo{max-width:1450px;margin:0 auto;padding:clamp(55px,8vw,110px) 7vw;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr);gap:clamp(35px,8vw,120px);border-bottom:1px solid #39322d}
+.caseInfoBlock>span{color:#ed2929;font:700 8px var(--font-family-display);letter-spacing:1.8px}
+.caseInfoBlock p{max-width:700px;margin:15px 0 0;color:#b0a8a0;font-size:clamp(12px,1.15vw,15px);line-height:1.9}
+.caseInfoBlock .caseArabic{font-family:Cairo,sans-serif;font-size:14px}
+.caseSequence{padding:clamp(50px,7vw,95px) 0 0}
+.caseSequenceHeading{max-width:1450px;margin:0 auto 20px;padding:0 7vw;display:flex;justify-content:space-between;color:#ed2929;font:700 8px var(--font-family-display);letter-spacing:1.8px}
+.caseSequenceFrame{position:relative;min-height:82svh;margin:0;padding:clamp(30px,6vw,85px) 7vw 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 45%,#211d1a,#090909 72%);border-bottom:1px solid #302a26;animation:caseFrameIn .8s calc(min(var(--case-index,0),5)*70ms) both}
+.caseImage{display:block;width:100%;max-height:78svh;object-fit:contain;filter:saturate(.95);opacity:0;transition:opacity .5s}
+.caseImage[data-loaded="true"]{opacity:1}
+.caseImage[data-error="true"]{opacity:0}
+.caseSequenceFrame .caseImage{max-width:1400px}
+.caseSequenceFrame figcaption,.caseGalleryFrame figcaption,.caseBrandFrame figcaption{width:100%;max-width:1400px;display:flex;justify-content:space-between;gap:15px;color:#817970;font:700 7px var(--font-family-display);letter-spacing:1.5px}
+.caseSequenceFrame figcaption span:first-child,.caseGalleryFrame figcaption span:first-child{color:#ed2929}
+.caseGallery{max-width:1700px;margin:0 auto;padding:clamp(25px,5vw,65px) 7vw 30px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(80px,7vw);gap:18px}
+.caseGalleryFrame{grid-column:span 6;grid-row:span 6;min-width:0;min-height:340px;margin:0;padding:clamp(15px,2.5vw,35px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at center,#211d1a,#111 75%);border:1px solid rgba(243,240,235,.09);animation:caseFrameIn .8s calc(min(var(--case-index,0),5)*65ms) both}
+.caseGalleryFrame:nth-child(3n+1){grid-column:span 12;grid-row:span 8}
+.caseGalleryFrame:nth-child(3n+2){grid-column:span 7}
+.caseGalleryFrame:nth-child(3n){grid-column:span 5}
+.caseGalleryFrame .caseImage{max-height:75svh}
+.caseBrandGrid{max-width:1700px;margin:0 auto;padding:clamp(30px,5vw,70px) 7vw;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(45px,5vw);grid-auto-flow:dense;gap:16px}
+.caseBrandFrame{grid-column:span 6;grid-row:span 6;min-width:0;min-height:280px;margin:0;padding:clamp(14px,2vw,28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:radial-gradient(ellipse at center,#211d1a,#111 75%);border:1px solid rgba(243,240,235,.1);animation:caseFrameIn .8s calc(min(var(--case-index,0),5)*65ms) both}
+.caseBrandFrame:nth-child(3n+1){grid-column:span 7;grid-row:span 7}
+.caseBrandFrame:nth-child(3n+2){grid-column:span 5;grid-row:span 5}
+.caseBrandFrame:nth-child(3n){grid-column:span 6;grid-row:span 6}
+.caseBrandFrame .caseImage{max-height:65svh}
+.caseEnd{max-width:1450px;margin:clamp(45px,7vw,90px) auto 0;padding:24px 7vw 35px;border-top:1px solid #39322d;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#817970;font:700 8px var(--font-family-display);letter-spacing:1.6px}
+.caseEnd button{border:0;background:none;color:#f3f0eb;font:700 8px var(--font-family-display);letter-spacing:1.5px;cursor:pointer;transition:color .3s}
+.caseEnd button b{margin-left:9px;color:#ed2929;font-size:15px}
+.caseEnd button:hover{color:#ed2929}
+@keyframes caseImageIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes caseTitleIn{from{opacity:0;transform:translateY(28px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes caseFrameIn{from{opacity:.3;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+ .caseHero{height:min(82svh,820px);min-height:540px}
+ .caseHeroCopy{padding-left:5vw;padding-right:5vw}
+ .caseInfo{padding-left:5vw;padding-right:5vw;gap:35px}
+ .caseSequenceHeading{padding-left:5vw;padding-right:5vw}
+ .caseSequenceFrame{padding-left:5vw;padding-right:5vw;min-height:72svh}
+ .caseGallery,.caseBrandGrid{padding-left:5vw;padding-right:5vw}
+}
+@media(max-width:650px){
+ .caseHero{height:calc(88svh - 60px);min-height:500px;align-items:flex-end}
+ .caseHeroImage{padding:10px 5vw 130px}
+ .caseHeroCopy{padding:0 6vw 35px}
+ .caseHeroCopy h1{font-size:clamp(48px,13vw,76px);margin:14px 0}
+ .caseHeroCopy p{font-size:10px;line-height:1.7}
+ .caseHeroCopy>b{margin-top:18px}
+ .caseHeroIndex{left:6vw;right:6vw;bottom:22px;font-size:6px}
+ .caseInfo{grid-template-columns:1fr;gap:25px;padding:48px 6vw}
+ .caseInfoBlock p{font-size:11px}
+ .caseSequenceHeading{padding:0 6vw;font-size:6px}
+ .caseSequenceFrame{min-height:64svh;padding:35px 6vw 55px}
+ .caseSequenceFrame .caseImage{max-height:58svh}
+ .caseGallery,.caseBrandGrid{padding:25px 6vw;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(35px,8vw);gap:10px}
+ .caseGalleryFrame,.caseGalleryFrame:nth-child(n),.caseBrandFrame,.caseBrandFrame:nth-child(n){grid-column:span 6;grid-row:span 6;min-height:260px;padding:14px}
+ .caseGalleryFrame .caseImage,.caseBrandFrame .caseImage{max-height:60svh}
+ .caseEnd{margin-top:35px;padding:20px 6vw 30px;align-items:flex-start;flex-direction:column;gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .caseHeroImage,.caseHeroCopy h1,.caseHeroCopy p,.caseSequenceFrame,.caseGalleryFrame,.caseBrandFrame{animation:none}
+ .caseImage{transition:none;opacity:1}
+}
