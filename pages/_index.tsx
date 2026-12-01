@@ -157,6 +157,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
       if (frame) window.cancelAnimationFrame(frame);
       node.removeEventListener("wheel", onWheel);
     };
+  }, [sequence.length]);
 
   return <article
     ref={trackRef}
