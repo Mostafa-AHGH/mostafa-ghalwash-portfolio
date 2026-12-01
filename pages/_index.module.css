@@ -1048,3 +1048,14 @@
   :global(.keyVisualDetails) b{margin-top:14px;padding:12px 16px;font-size:9px}
 }
 
+
+
+/* Clear breathing room between separate Key Visual campaign projects. */
+:global(.keyVisualTrack){
+  margin-bottom:clamp(76px,10vh,132px);
+}
+@media(max-width:650px){
+  :global(.keyVisualTrack){
+    margin-bottom:58px;
+  }
+}
