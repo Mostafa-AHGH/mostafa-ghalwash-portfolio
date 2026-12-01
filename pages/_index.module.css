@@ -1157,3 +1157,90 @@
   .heroDescription{min-height:5.1em;margin-top:24px}
   .heroActions{min-height:48px;margin-top:24px;flex-wrap:wrap;gap:18px}
 }
+
+
+/* Section numbering: oversized, low-contrast index marks from hero through contact. */
+.heroPortraitIndex{
+  color:rgba(243,240,235,.16);
+  font-size:clamp(92px,12vw,176px);
+  line-height:.76;
+  letter-spacing:-.13em;
+  text-shadow:none;
+}
+.sectionNumber{
+  position:absolute;
+  z-index:0;
+  top:clamp(28px,4.5vw,68px);
+  right:7vw;
+  color:rgba(243,240,235,.105);
+  font:800 clamp(108px,16vw,224px)/.72 var(--font-family-display);
+  letter-spacing:-.13em;
+  pointer-events:none;
+  user-select:none;
+}
+.work,.services,.process,.about,.footer,:global(.keyVisualSection),:global(.brandingSection){
+  position:relative;
+  isolation:isolate;
+}
+.sectionIntro,.workSectionHeading,.aboutLabel,.aboutMain,.services .serviceList,.processHead,.processSteps,.footerTop,.footer h2,.footer .contactLink,.footerBottom{
+  position:relative;
+  z-index:1;
+}
+.about .sectionNumber{
+  color:rgba(9,9,9,.10);
+}
+.footer .sectionNumber{
+  color:rgba(9,9,9,.13);
+}
+.headerCvButton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:38px;
+  padding:0 15px;
+  border:1px solid rgba(237,41,41,.8);
+  color:#f3f0eb!important;
+  background:rgba(237,41,41,.12);
+  font:800 8px var(--font-family-display);
+  letter-spacing:1.25px;
+  white-space:nowrap;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.headerCvButton svg{width:12px;height:12px}
+.headerCvButton:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.headerCvButton[aria-disabled="true"]{opacity:.48;cursor:not-allowed}
+.headerCvButton[aria-disabled="true"]:hover{background:rgba(237,41,41,.12);transform:none}
+.firstProjectButton{
+  position:fixed;
+  z-index:35;
+  right:clamp(14px,2.2vw,30px);
+  top:50%;
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border:1px solid rgba(243,240,235,.28);
+  border-radius:50%;
+  color:#f3f0eb!important;
+  background:rgba(9,9,9,.58);
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 30px rgba(0,0,0,.18);
+  transform:translateY(-50%);
+  transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease;
+}
+.firstProjectButton svg{width:17px;height:17px}
+.firstProjectButton:hover{
+  color:#090909!important;
+  border-color:var(--red);
+  background:var(--red);
+  transform:translateY(calc(-50% + 3px));
+}
+@media(max-width:650px){
+  .headerCvButton{min-height:32px;padding:0 9px;gap:7px;font-size:7px;letter-spacing:.7px}
+  .headerCvButton svg{width:10px;height:10px}
+  .headerTools{gap:6px}
+  .sectionNumber{top:24px;right:6vw;font-size:clamp(92px,24vw,140px)}
+  .heroPortraitIndex{font-size:clamp(88px,20vw,128px)}
+  .firstProjectButton{right:10px;width:40px;height:40px}
+}
