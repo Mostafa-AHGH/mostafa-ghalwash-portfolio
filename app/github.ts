@@ -143,6 +143,35 @@ export async function uploadProjectImage(
   return `projects/${slug}/${unique}`;
 }
 
+export type SiteContent = Record<string, string>;
+
+export async function readSiteContent(token: string): Promise<{ content: SiteContent; sha: string }> {
+  const path = `/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/data/site-content.json?ref=${REPOSITORY.branch}`;
+  const file = await request<GitHubContent>(token, path);
+  if (!file.content) throw new Error("The site content file is empty or unavailable.");
+  const content = JSON.parse(decodeBase64Utf8(file.content)) as SiteContent;
+  if (!content || typeof content !== "object" || Array.isArray(content)) {
+    throw new Error("The site content file has an invalid format.");
+  }
+  return { content, sha: file.sha };
+}
+
+export async function writeSiteContent(token: string, sha: string, content: SiteContent) {
+  const path = `/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/data/site-content.json`;
+  const result = await request<{ content?: { sha?: string } }>(token, path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: "Update website text content from dashboard",
+      content: encodeBase64Utf8(JSON.stringify(content, null, 2) + "\\n"),
+      sha,
+      branch: REPOSITORY.branch,
+    }),
+  });
+  if (!result.content?.sha) throw new Error("GitHub saved the content but did not return the updated file SHA.");
+  return result.content.sha;
+}
+
 export async function checkRepositoryAccess(token: string) {
   await request(token, `/repos/${REPOSITORY.owner}/${REPOSITORY.name}`);
   return readPortfolio(token);
