@@ -231,9 +231,9 @@ function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
 }
 
 const HERO_LINES = (siteContent.heroPhrases || "").split("\n").map(line => {
-  const [first, second, accent] = line.split("|").map(part => part.trim());
-  return { first, second, accent };
-}).filter(line => line.first && line.second && line.accent);
+  const parts = line.split("|").map(part => part.trim());
+  return { first: parts[0] || "", second: parts[1] || "", accent: parts[2] || "" };
+}).filter(line => line.first.length > 0 && line.second.length > 0 && line.accent.length > 0);
 
 function HeroTypewriter() {
   const [phraseIndex, setPhraseIndex] = useState(0);
