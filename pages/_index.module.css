@@ -1073,3 +1073,6 @@
 /* Shared-element project opening: the preview image becomes the case-study hero. */
 ::view-transition-group(*){animation-duration:.9s}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.65s}
+
+/* During the modal transition, only the case-study hero owns the shared artwork name. */
+:global(body[data-project-modal="true"]) :global(.indexPreviewFrame) img{view-transition-name:none!important}
