@@ -305,7 +305,7 @@ function CursorColorPortrait({ src }: { src: string }) {
 
     const draw = () => {
       if (disposed || !photo.complete || !photo.naturalWidth || !width || !height) return;
-      const scale = Math.min(width / photo.naturalWidth, height / photo.naturalHeight) * 0.88;
+      const scale = Math.min(width / photo.naturalWidth, height / photo.naturalHeight) * 0.82;
       const dw = photo.naturalWidth * scale;
       const dh = photo.naturalHeight * scale;
       const dx = (width - dw) / 2;
