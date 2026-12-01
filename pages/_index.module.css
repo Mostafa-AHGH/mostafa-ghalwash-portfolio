@@ -1060,3 +1060,36 @@
     margin-bottom:58px;
   }
 }
+
+
+/* Key Visual image frames: size the visible frame to the artwork's own aspect ratio. */
+:global(.keyVisualArtwork) img{
+  display:block;
+  width:auto!important;
+  height:auto!important;
+  max-width:calc(100% - clamp(36px, 7vw, 100px))!important;
+  max-height:calc(100% - clamp(38px, 7vh, 76px))!important;
+  object-fit:contain!important;
+  object-position:center;
+  box-sizing:border-box;
+  border:1px solid transparent;
+  border-radius:9px;
+  box-shadow:0 14px 48px rgba(0,0,0,.28);
+  transition:border-color .35s ease,box-shadow .35s ease,border-radius .35s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  :global(.keyVisualPin:hover) :global(.keyVisualArtwork) img{
+    border-color:#ed2929;
+    box-shadow:0 0 0 1px rgba(237,41,41,.22),0 18px 56px rgba(0,0,0,.48);
+  }
+}
+@media(max-width:650px){
+  :global(.keyVisualArtwork) img{
+    max-width:calc(100% - 28px)!important;
+    max-height:calc(100% - 88px)!important;
+    border-radius:7px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :global(.keyVisualArtwork) img{transition:none!important}
+}
