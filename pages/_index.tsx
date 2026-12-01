@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import type { ProjectRecord } from "../app/types";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
 import siteContent from "../data/site-content.json";
+import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
 
 function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" }) {
@@ -192,41 +193,17 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   </article>;
 }
 
-function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
-  const [phase,setPhase] = useState(0);
-  const location = useLocation();
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timer: number | undefined;
-    const start = () => {
-      if (timer === undefined) timer = window.setInterval(() => setPhase(value => (value + 1) % 3), 5200);
-    };
-    const stop = () => {
-      if (timer !== undefined) {
-        window.clearInterval(timer);
-        timer = undefined;
-      }
-    };
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) start();
-      else stop();
-    }, { threshold: 0.1 });
-    observer.observe(root);
-    return () => {
-      stop();
-      observer.disconnect();
-    };
-  }, []);
-  return <div ref={rootRef} className={`brandingGrid brandingGridPhase${phase}`}>
-    {projects.map((project,index) => {
-      const image = project.previewImage && (project.gallery ?? []).includes(project.previewImage) ? project.previewImage : project.gallery?.[0];
-      return <Link key={project.id} to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="brandingTile" data-reveal style={{ "--brand-index": index } as React.CSSProperties}>
-        <div className="brandingTileImage">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " brand identity"} loading="lazy" decoding="async"/> : <span>VISUAL</span>}</div>
-        <div className="brandingTileCaption"><span>{String(index+1).padStart(2,"0")} / {project.year}</span><h3>{project.titleEn}</h3><b><ArrowIcon/></b></div>
-      </Link>;
-    })}
+function BrandingLogosCarousel({ logos }: { logos: string[] }) {
+  const items = logos.filter(Boolean);
+  if (!items.length) return <div className="emptyWork" data-reveal>BRAND LOGOS COMING SOON.</div>;
+  return <div className="brandingLogoCarousel" aria-label="Brand identity logos">
+    <div className="brandingLogoTrack">
+      {[0, 1].map(copy => <div className="brandingLogoGroup" key={copy} aria-hidden={copy === 1}>
+        {items.map((logo, index) => <div className="brandingLogoItem" key={copy + "-" + index}>
+          <img src={getAssetUrl(logo)} alt="" loading={copy === 0 ? "lazy" : "eager"} decoding="async"/>
+        </div>)}
+      </div>)}
+    </div>
   </div>;
 }
 
@@ -379,7 +356,7 @@ export default function HomePage() {
   const projects = getPublishedProjects();
   const socialProjects = projects.filter(p => p.category.toUpperCase().includes("SOCIAL"));
   const keyVisualProjects = projects.filter(p => /KEY VISUAL|CAMPAIGN/i.test(p.category));
-  const brandingProjects = projects.filter(p => /BRAND IDENTITY|BRANDING/i.test(p.category));
+  const brandingLogos = brandingLogoData.logos;
   const copy = siteContent;
 
   useEffect(() => {
@@ -455,7 +432,7 @@ export default function HomePage() {
 
     <section className="brandingSection" id="branding">
       <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>{copy.brandingEyebrow}</span><h2>{copy.brandingTitle}<br/><em>{copy.brandingAccent}</em></h2><p>{copy.brandingDescription}</p></div>
-      {brandingProjects.length ? <BrandingGrid projects={brandingProjects}/> : <div className="emptyWork" data-reveal>{copy.brandingEmpty}</div>}
+      {brandingLogos.length ? <BrandingLogosCarousel logos={brandingLogos}/> : <div className="emptyWork" data-reveal>{copy.brandingEmpty}</div>}
     </section>
 
     <section className={styles.about} id="about">
