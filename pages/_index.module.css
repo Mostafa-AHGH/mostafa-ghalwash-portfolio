@@ -963,3 +963,7 @@
 @media(max-width:650px){
   .nav a{font-size:7px;letter-spacing:.65px}
 }
+
+
+/* The key-visual reel is one viewport-sized stage; image changes are driven by wheel input, not page height. */
+:global(.keyVisualPin){top:82px;height:calc(100svh - 82px)}
