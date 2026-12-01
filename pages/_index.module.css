@@ -967,3 +967,9 @@
 
 /* The key-visual reel is one viewport-sized stage; image changes are driven by wheel input, not page height. */
 :global(.keyVisualPin){top:82px;height:calc(100svh - 82px)}
+
+
+/* Sharp key-visual cuts: no dark wash or easing between campaign frames. */
+:global(.keyVisualShade){display:none!important}
+:global(.keyVisualArtwork){transition:none!important}
+:global(.keyVisualDetails){transition:none!important;text-shadow:0 2px 24px rgba(0,0,0,.45)}
