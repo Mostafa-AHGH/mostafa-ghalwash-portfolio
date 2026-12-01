@@ -10,7 +10,7 @@ const groups: { title: string; description: string; fields: { key: string; label
     {key:"work",label:"Work navigation"},{key:"about",label:"About navigation"},{key:"contact",label:"Contact navigation"},{key:"availability",label:"Availability status"}
   ]},
   { title: "Hero section", description: "The introduction and first impression.", fields: [
-    {key:"eyebrow",label:"Hero eyebrow"},{key:"heroTop",label:"Hero heading — first line"},{key:"heroAccent",label:"Hero heading — accent line"},{key:"heroBottom",label:"Hero heading — final line"},{key:"intro",label:"Intro paragraph",multiline:true},{key:"explore",label:"Explore button"},{key:"scroll",label:"Scroll hint"}
+    {key:"heroRole",label:"Hero role line"},{key:"heroPhrases",label:"Animated headline phrases (one per line: first | second | accent)",multiline:true},{key:"intro",label:"Hero introduction paragraph",multiline:true},{key:"explore",label:"Explore button"},{key:"scroll",label:"Scroll hint"}
   ]},
   { title: "Work sections", description: "Text around your selected projects.", fields: [
     {key:"reel",label:"Work section eyebrow"},{key:"selected",label:"Selected work title"},{key:"selectedSub",label:"Selected work description",multiline:true},{key:"all",label:"All filter"},{key:"view",label:"View project button"}
