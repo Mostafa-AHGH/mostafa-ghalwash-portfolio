@@ -5,7 +5,7 @@ import { Input } from "../components/Input";
 import { Textarea } from "../components/Textarea";
 import styles from "./site-content-editor.module.css";
 
-const linkKeys = new Set(["homeUrl","navWorkUrl","navAboutUrl","navContactUrl","heroExploreUrl","heroTalkUrl","heroScrollUrl","contactButtonUrl","contactEmailUrl","contactWhatsappUrl","socialBehanceUrl","socialLinkedInUrl","socialFacebookUrl","socialInstagramUrl","cvUrl"]);
+const linkKeys = new Set(["homeUrl","navWorkUrl","navAboutUrl","navContactUrl","heroExploreUrl","heroTalkUrl","heroScrollUrl","contactButtonUrl","contactEmailUrl","contactWhatsappUrl","socialBehanceUrl","socialLinkedInUrl","socialFacebookUrl","socialInstagramUrl"]);
 const groups: { title: string; description: string; fields: { key: string; label: string; multiline?: boolean; rtl?: boolean; url?: boolean }[] }[] = [
   { title: "Navigation & availability", description: "Header links and availability label.", fields: [
     {key:"work",label:"Work navigation"},{key:"about",label:"About navigation"},{key:"contact",label:"Contact navigation"},{key:"availability",label:"Availability status"}
@@ -25,8 +25,7 @@ const groups: { title: string; description: string; fields: { key: string; label
     {key:"socialBehanceUrl",label:"Behance profile",url:true},
     {key:"socialLinkedInUrl",label:"LinkedIn profile",url:true},
     {key:"socialFacebookUrl",label:"Facebook profile",url:true},
-    {key:"socialInstagramUrl",label:"Instagram profile",url:true},
-    {key:"cvUrl",label:"CV file path — set automatically after upload",url:true}
+    {key:"socialInstagramUrl",label:"Instagram profile — @username or profile URL",url:true}
   ]},
   { title: "Hero section", description: "The introduction and first impression.", fields: [
     {key:"metaYear",label:"Portfolio meta label"},{key:"metaRole",label:"Hero meta role"},{key:"heroRole",label:"Hero role line"},{key:"heroPhrases",label:"Animated headline phrases (one per line: first | second | accent)",multiline:true},{key:"intro",label:"Hero introduction paragraph",multiline:true},{key:"heroSpecialties",label:"Hero specialties line"},{key:"explore",label:"Hero primary button"},{key:"heroTalk",label:"Hero secondary button"},{key:"heroScroll",label:"Hero scroll hint"}
@@ -63,7 +62,21 @@ function normalizeLinkDestination(key:string,raw:string):string {
     throw new Error("The link for "+key+" contains spaces. Paste a complete URL such as https://example.com.");
   }
   if(key==="contactEmailUrl"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))return "mailto:"+value;
-  if(key==="cvUrl"&&/^assets\/[a-z0-9._/-]+$/i.test(value))return value;
+  if(key==="socialInstagramUrl"){
+    const handle=value.replace(/^@/,"");
+    if(/^[a-z0-9._]{1,30}$/i.test(handle))return "https://www.instagram.com/"+handle+"/";
+    const candidate=/^https?:\/\//i.test(value)?value:"https://"+value.replace(/^\/+/, "");
+    try{
+      const parsed=new URL(candidate);
+      const host=parsed.hostname.toLowerCase();
+      if(!["instagram.com","www.instagram.com","m.instagram.com"].includes(host))throw new Error();
+      const username=parsed.pathname.split("/").filter(Boolean)[0];
+      if(!username||!/^[a-z0-9._]{1,30}$/i.test(username))throw new Error();
+      return "https://www.instagram.com/"+username+"/";
+    }catch{
+      throw new Error("For Instagram, enter @username or an Instagram profile URL, such as https://www.instagram.com/username/.");
+    }
+  }
   if(value.startsWith("#")||value.startsWith("/"))return value;
   if(value.startsWith("//"))return "https:"+value;
   if(value.startsWith("https://")||value.startsWith("http://")){
@@ -103,13 +116,29 @@ export default function SiteContentEditor({ token, onBack }: { token: string; on
 
   const update=(key:string,value:string)=>setContent(prev=>({...prev,[key]:value}));
   const uploadCv=async(file?:File)=>{
-    if(!file||cvUploading)return;
+    if(!file||cvUploading||saving)return;
     setCvUploading(true);setCvProgress(0);setError("");setNotice("");
     try{
       const assetPath=await uploadSiteAsset(token,file,setCvProgress);
-      update("cvUrl",assetPath);
-      setNotice("CV uploaded to website files. Save Link Destinations to publish the new download path.");
-    }catch(e){setError(e instanceof Error?e.message:"Could not upload the CV.");}
+      const latest=await readSiteContent(token);
+      const changedKeys=Array.from(new Set([...Object.keys(original),...Object.keys(content)]))
+        .filter(key=>(content[key]??"")!==(original[key]??""));
+      const nextContent:SiteContent={...latest.content};
+      for(const key of changedKeys){
+        let value=content[key]??"";
+        if(linkKeys.has(key))value=normalizeLinkDestination(key,value);
+        nextContent[key]=value;
+      }
+      nextContent.cvUrl=assetPath;
+      await writeSiteContent(token,latest.sha,nextContent);
+      const verified=await readSiteContent(token);
+      const failed=[...changedKeys,"cvUrl"].filter(key=>(verified.content[key]??"")!==(nextContent[key]??""));
+      if(failed.length)throw new Error("The CV file uploaded, but these saved values could not be verified: "+failed.join(", ")+". Reload the editor and try again.");
+      setContent(verified.content);
+      setOriginal(verified.content);
+      setSha(verified.sha);
+      setNotice("CV uploaded and saved inside the website. The download button will use this file after the Pages build finishes.");
+    }catch(e){setError(e instanceof Error?e.message:"Could not upload and save the CV.");}
     finally{setCvUploading(false);}
   };
   const save=async()=>{
@@ -162,7 +191,7 @@ export default function SiteContentEditor({ token, onBack }: { token: string; on
       <div className={styles.groupHead}><h3>{group.title}</h3><p>{group.description}</p></div>
       <div className={styles.fields}>{group.fields.map(field=><label className={styles.field} key={field.key}>
         <span>{field.label}</span>
-        {field.multiline?<Textarea rows={3} value={content[field.key]??""} onChange={e=>update(field.key,e.target.value)} />:<Input value={content[field.key]??""} placeholder={field.url?"https://example.com · #section · mailto:email@example.com":undefined} onChange={e=>update(field.key,e.target.value)} />}
+        {field.multiline?<Textarea rows={3} value={content[field.key]??""} onChange={e=>update(field.key,e.target.value)} />:<Input value={content[field.key]??""} placeholder={field.key==="socialInstagramUrl"?"@username or instagram.com/username":field.url?"https://example.com · #section · mailto:email@example.com":undefined} onChange={e=>update(field.key,e.target.value)} />}
         {field.url&&<small className={styles.urlHelp}>{content[field.key]?.trim()?<>CURRENT DESTINATION: <code>{content[field.key]}</code></>:"No destination set yet."}</small>}
       </label>)}</div>
       {group.title==="Link destinations"&&<div className={styles.cvUploadRow}>
@@ -170,13 +199,13 @@ export default function SiteContentEditor({ token, onBack }: { token: string; on
           <span>UPLOAD CV PDF TO WEBSITE FILES</span>
           <input type="file" accept="application/pdf,.pdf" disabled={cvUploading||saving} onChange={e=>{void uploadCv(e.currentTarget.files?.[0]);e.currentTarget.value="";}} />
         </label>
-        <div className={styles.cvUploadStatus}>{cvUploading?<>UPLOADING CV — {cvProgress}%</>:content.cvUrl?<>CURRENT FILE: <code>{content.cvUrl}</code></>:"No CV file uploaded yet."}</div>
+        <div className={styles.cvUploadStatus}>{cvUploading?<>UPLOADING CV — {cvProgress}%</>:content.cvUrl?<>CURRENT CV SAVED: <code>{content.cvUrl}</code></>:"No CV file uploaded yet. Uploading a PDF saves it automatically."}</div>
       </div>}
       {group.title==="Link destinations"&&<div className={styles.linkSaveRow}>
         <span>{dirty?"LINK CHANGES NOT SAVED YET":"LINK DESTINATIONS SYNCED"}</span>
-        <Button onClick={()=>void save()} disabled={!dirty||saving}>{saving?"SAVING & VERIFYING…":"SAVE LINK DESTINATIONS ↗"}</Button>
+        <Button onClick={()=>void save()} disabled={!dirty||saving||cvUploading}>{saving?"SAVING & VERIFYING…":"SAVE LINK DESTINATIONS ↗"}</Button>
       </div>}
     </section>)}
-    <div className={styles.saveBar}><span>{dirty?"UNSAVED CHANGES":"ALL CHANGES SAVED"}</span><Button onClick={()=>void save()} disabled={!dirty||saving}>{saving?"SAVING…":"SAVE SITE CONTENT ↗"}</Button></div>
+    <div className={styles.saveBar}><span>{dirty?"UNSAVED CHANGES":"ALL CHANGES SAVED"}</span><Button onClick={()=>void save()} disabled={!dirty||saving||cvUploading}>{saving?"SAVING…":"SAVE SITE CONTENT ↗"}</Button></div>
   </div>;
 }

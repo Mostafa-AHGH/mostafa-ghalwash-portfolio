@@ -28,3 +28,10 @@
   .linkSaveRow{align-items:flex-start;flex-direction:column}
   .linkSaveRow button{width:100%}
 }
+
+
+/* Clear and responsive CV upload status with a visible progress state. */
+.cvUploadRow{align-items:flex-start}
+.cvUploadStatus{line-height:1.7}
+.cvUploadLabel input:disabled{opacity:.55;cursor:wait}
+.cvUploadStatus code{display:inline-block;max-width:100%;overflow-wrap:anywhere}
