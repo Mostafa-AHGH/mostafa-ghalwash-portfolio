@@ -83,8 +83,8 @@ function normalizeLinkDestination(key:string,raw:string):string {
       throw new Error("For Instagram, enter @username or an Instagram profile URL, such as https://www.instagram.com/username/.");
     }
   }
-  if(value.startsWith("#")||value.startsWith("/"))return value;
   if(value.startsWith("//"))return "https:"+value;
+  if(value.startsWith("#")||value.startsWith("/"))return value;
   if(value.startsWith("https://")||value.startsWith("http://")){
     try {
       const parsed=new URL(value);

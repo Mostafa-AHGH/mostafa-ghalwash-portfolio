@@ -184,8 +184,9 @@ export async function uploadSiteAsset(
   onProgress?: (percent: number) => void,
 ): Promise<string> {
   if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) throw new Error("Choose a PDF file for the CV.");
-  if (file.size > 10 * 1024 * 1024) throw new Error("The CV must be 10 MB or smaller.");
-  const safeName = file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").slice(-70) || "CV.pdf";
+  await validatePdfFile(file);
+  const originalName = file.name.replace(/\.pdf$/i, "");
+  const safeName = (originalName.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(-64) || "Mostafa-CV") + ".pdf";
   const unique = `Mostafa-CV-${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${safeName}`;
   const path = `public/assets/${unique}`;
   const url = `${API}/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${urlFor(path)}`;
