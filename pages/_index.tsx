@@ -121,7 +121,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
       const layers = node.querySelectorAll<HTMLElement>("[data-visual-layer]");
       layers.forEach((layer, layerIndex) => {
         const local = phase - layerIndex;
-        const fadeIn = clamp((local + .08) / .25);
+        const fadeIn = layerIndex === 0 ? 1 : clamp((local + .08) / .25);
         const fadeOut = layerIndex === sequence.length - 1 ? 1 : clamp((1.16 - local) / .4);
         const opacity = fadeIn * fadeOut;
         const scale = .82 + .18 * clamp(local / .82);
