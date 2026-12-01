@@ -110,50 +110,51 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   if (project.previewImage && !images.includes(project.previewImage)) images.unshift(project.previewImage);
   const sequence = images.length ? images : [""];
   useEffect(() => {
-    const update = () => {
-      const node = trackRef.current;
-      if (!node) return;
-      const rect = node.getBoundingClientRect();
-      const range = Math.max(1, rect.height - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / range));
-      const phase = progress * (sequence.length + .8);
-      const clamp = (value: number) => Math.max(0, Math.min(1, value));
+    const node = trackRef.current;
+    if (!node) return;
+    let phase = 0;
+    let frame = 0;
+    const clamp = (value: number) => Math.max(0, Math.min(1, value));
+    const render = () => {
+      frame = 0;
       const layers = node.querySelectorAll<HTMLElement>("[data-visual-layer]");
       layers.forEach((layer, layerIndex) => {
         const local = phase - layerIndex;
         const fadeIn = layerIndex === 0 ? 1 : clamp((local + .08) / .25);
         const fadeOut = layerIndex === sequence.length - 1 ? 1 : clamp((1.16 - local) / .4);
-        const opacity = fadeIn * fadeOut;
-        const scale = .82 + .18 * clamp(local / .82);
-        layer.style.opacity = String(opacity);
-        layer.style.transform = `scale(${scale})`;
+        layer.style.opacity = String(fadeIn * fadeOut);
+        layer.style.transform = `scale(${.82 + .18 * clamp(local / .82)})`;
       });
       const lastProgress = phase - (sequence.length - 1);
-      node.style.setProperty("--detail-opacity", String(clamp((lastProgress - .54) / .24)));
-      node.style.setProperty("--detail-y", String((1 - clamp((lastProgress - .54) / .24)) * 30) + "px");
+      const details = clamp((lastProgress - .54) / .24);
+      node.style.setProperty("--detail-opacity", String(details));
+      node.style.setProperty("--detail-y", String((1 - details) * 30) + "px");
     };
-    let frame = 0;
-    const scheduleUpdate = () => {
+    const scheduleRender = () => {
       if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        update();
-      });
+      frame = window.requestAnimationFrame(render);
     };
-    scheduleUpdate();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    const onWheel = (event: WheelEvent) => {
+      if (window.matchMedia("(max-width:650px)").matches) return;
+      const maxPhase = sequence.length;
+      const next = Math.max(0, Math.min(maxPhase, phase + event.deltaY / 680));
+      if (next === phase) return;
+      event.preventDefault();
+      phase = next;
+      scheduleRender();
+    };
+    render();
+    node.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      node.removeEventListener("wheel", onWheel);
     };
   }, [sequence.length]);
   return <article
     ref={trackRef}
     className="keyVisualTrack"
     data-keyvisual
-    style={{ height: `${(sequence.length + .8) * 100}svh`, "--key-index": index } as React.CSSProperties}
+    style={{ height: "calc(100svh - 82px)", "--key-index": index } as React.CSSProperties}
   >
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
       {sequence.map((image, imageIndex) => (
