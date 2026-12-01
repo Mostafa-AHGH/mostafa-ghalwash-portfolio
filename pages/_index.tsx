@@ -6,12 +6,13 @@ import siteContent from "../data/site-content.json";
 import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
 
-function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" }) {
+function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" | "up" }) {
   const paths = {
     diagonal: "M7 17 17 7M7 7h10v10",
     left: "M19 12H5m0 0 7-7m-7 7 7 7",
     right: "M5 12h14m0 0-7-7m7 7-7 7",
-    down: "M12 5v14m0 0 7-7m-7 7-7-7"
+    down: "M12 5v14m0 0 7-7m-7 7-7-7",
+    up: "M12 19V5m0 0 7 7m-7-7-7 7"
   };
   return <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[direction]} /></svg>;
 }
@@ -23,6 +24,10 @@ function SparkIcon() {
   </svg>;
 }
 
+function preloadProjectPage() {
+  void import("../pages/project.$slug").catch(() => undefined);
+}
+
 function ShowreelCard({ project, index }: { project: ProjectRecord; index: number }) {
   const title = project.titleEn;
   const preview = project.previewImage && (project.gallery ?? []).includes(project.previewImage)
@@ -30,7 +35,7 @@ function ShowreelCard({ project, index }: { project: ProjectRecord; index: numbe
   const location = useLocation();
 
   return <article className={`showCard showCard-${index % 4}`} style={{ "--card-index": index } as React.CSSProperties}>
-    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="showCardLink" aria-label={"Open " + title}>
+    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="showCardLink" aria-label={"Open " + title} onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
       <div className="showCardMedia">
         <div className="showCardAura" />
         {preview ? <img src={getAssetUrl(preview)} alt={title + " project artwork"} loading="lazy" decoding="async" fetchPriority="low" onLoad={e => { e.currentTarget.dataset.loaded = "true"; }} onError={e => { e.currentTarget.dataset.error = "true"; }} /> : null}
@@ -175,7 +180,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     data-keyvisual
     style={{ height: "calc(100svh - 82px)", "--key-index": index } as React.CSSProperties}
   >
-    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
+    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin" onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
       {sequence.map((image, imageIndex) => (
         <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
           {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
@@ -483,7 +488,7 @@ export default function HomePage() {
     <section className={styles.about} id="about">
       <span className={styles.sectionNumber} aria-hidden="true">05</span>
       <div className={styles.aboutLabel} data-reveal><span>05 / {copy.about}</span><b>✳</b></div>
-      <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{copy.years}</small></div><div><strong>{projects.length.toString().padStart(2, "0")}<span>+</span></strong><small>{copy.projects}</small></div><div><strong>∞</strong><small>{copy.focus}</small></div></div></div></div>
+      <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{copy.years}</small></div><div><strong>{projects.length.toString().padStart(2, "0")}<span>+</span></strong><small>{copy.projects}</small></div></div></div></div>
     </section>
 
     <section className={styles.services}>
@@ -506,11 +511,11 @@ export default function HomePage() {
       <span className={styles.sectionNumber} aria-hidden="true">08</span>
       <div className={styles.footerTop}><span className={styles.eyebrow}>08 / {copy.contactEyebrow}</span><span>{copy.footerTopLine}</span></div>
       <h2>{copy.contactTitle}</h2>
-      <a className={styles.contactLink} href={copy.contactButtonUrl}>{copy.contactButton}<b><ArrowIcon /></b></a>
+      <a className={styles.contactLink} href={copy.contactButtonUrl} target="_blank" rel="noopener noreferrer">{copy.contactButton}<b><ArrowIcon /></b></a>
       <div className={styles.footerBottom}><a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>{copy.copyright}</span><span>{copy.footer}</span></div>
     </footer>
     <a className={styles.firstProjectButton} href="#social-media" aria-label="Go to the first project" title="Go to the first project">
-      <ArrowIcon direction="down" />
+      <ArrowIcon direction="up" />
     </a>
   </main>;
 }
