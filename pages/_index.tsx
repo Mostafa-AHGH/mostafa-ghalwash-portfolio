@@ -195,12 +195,50 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
 
 function BrandingLogosCarousel({ logos }: { logos: string[] }) {
   const items = logos.filter(Boolean);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ pointerId: number; startX: number; currentX: number; groupWidth: number } | null>(null);
   if (!items.length) return <div className="emptyWork" data-reveal>BRAND LOGOS COMING SOON.</div>;
+  const startDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const track = trackRef.current;
+    const group = track?.querySelector<HTMLElement>(".brandingLogoGroup");
+    if (!track || !group) return;
+    const transform = window.getComputedStyle(track).transform;
+    const matrix = transform && transform !== "none" ? new DOMMatrixReadOnly(transform) : null;
+    const currentX = matrix?.m41 ?? 0;
+    dragRef.current = { pointerId: event.pointerId, startX: event.clientX, currentX, groupWidth: group.getBoundingClientRect().width };
+    track.style.animationPlayState = "paused";
+    track.style.animation = "none";
+    track.style.transform = `translate3d(${currentX}px,0,0)`;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  };
+  const moveDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const track = trackRef.current;
+    if (!drag || !track || drag.pointerId !== event.pointerId) return;
+    const x = drag.currentX + event.clientX - drag.startX;
+    track.style.transform = `translate3d(${x}px,0,0)`;
+  };
+  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const track = trackRef.current;
+    if (!drag || !track || drag.pointerId !== event.pointerId) return;
+    const matrix = new DOMMatrixReadOnly(window.getComputedStyle(track).transform);
+    const x = matrix.m41;
+    const width = drag.groupWidth || 1;
+    const progress = ((-x % width) + width) % width / width;
+    track.style.transform = "";
+    track.style.animation = "";
+    track.style.animationDelay = `-${progress * 38}s`;
+    track.style.animationPlayState = "running";
+    dragRef.current = null;
+  };
   return <div className="brandingLogoCarousel" aria-label="Brand identity logos">
-    <div className="brandingLogoTrack">
+    <div ref={trackRef} className="brandingLogoTrack" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
       {[0, 1].map(copy => <div className="brandingLogoGroup" key={copy} aria-hidden={copy === 1}>
         {items.map((logo, index) => <div className="brandingLogoItem" key={copy + "-" + index}>
-          <img src={getAssetUrl(logo)} alt="" loading={copy === 0 ? "lazy" : "eager"} decoding="async"/>
+          <img src={getAssetUrl(logo)} alt="" draggable={false} loading={copy === 0 ? "lazy" : "eager"} decoding="async"/>
         </div>)}
       </div>)}
     </div>
