@@ -59,7 +59,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   const closeProject = useCallback(() => {
     const go = () => {
       delete document.body.dataset.projectModal;
-      if (isModal) navigate(-1, { flushSync: true });
+      if (isModal) navigate(-1);
       else navigate("/", { flushSync: true });
     };
     const viewDocument = document as Document & { startViewTransition?: (callback: () => void) => unknown };
