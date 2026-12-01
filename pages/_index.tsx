@@ -176,7 +176,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
       {sequence.map((image, imageIndex) => (
         <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
-          {image ? <img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/> : <span>VISUAL</span>}
+          {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
         </div>
       ))}
       <div className="keyVisualShade"/>
