@@ -323,7 +323,7 @@ function EditorialProjectIndex({ projects }: { projects: ProjectRecord[] }) {
                 alt={activeProject.titleEn + " project preview"}
                 loading="lazy"
                 decoding="async"
-                style={{ viewTransitionName: "project-art-" + activeProject.slug } as React.CSSProperties}
+                style={{ viewTransitionName: "project-art-" + activeProject.slug } as unknown as React.CSSProperties}
                 onLoad={event => { event.currentTarget.dataset.loaded = "true"; }}
                 onError={event => { event.currentTarget.dataset.error = "true"; }}
               />
