@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
 import styles from "./project.$slug.module.css";
@@ -22,6 +22,39 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     : gallery;
   const isKeyVisual = Boolean(project && /KEY VISUAL|CAMPAIGN/i.test(project.category));
   const isBranding = Boolean(project && /BRAND IDENTITY|BRANDING/i.test(project.category));
+  const sequenceRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const root = sequenceRef.current;
+    if (!isKeyVisual || !root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const scrollTarget: HTMLElement | Window = isModal
+      ? (root.closest(".modalScroll") as HTMLElement || window)
+      : window;
+    let raf = 0;
+    const render = () => {
+      raf = 0;
+      const viewport = window.innerHeight;
+      root.querySelectorAll<HTMLElement>("[data-visual-sequence-frame]").forEach(frame => {
+        const rect = frame.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
+        const fade = Math.max(0, Math.min(progress / .18, (1 - progress) / .18));
+        frame.style.setProperty("--sequence-opacity", String(fade));
+        frame.style.setProperty("--sequence-scale", String(.82 + .24 * progress));
+      });
+    };
+    const schedule = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(render);
+    };
+    render();
+    scrollTarget.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      scrollTarget.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [isKeyVisual, isModal, storyImages.length]);
 
   const closeProject = useCallback(() => {
     if (isModal) navigate(-1);
@@ -117,9 +150,9 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     </section>
 
     {isKeyVisual ? <>
-      {storyImages.length > 0 && <div className={styles.caseSequence}>
+      {storyImages.length > 0 && <div className={styles.caseSequence} ref={sequenceRef}>
         <div className={styles.caseSequenceHeading}><span>THE VISUAL SEQUENCE</span><span>{String(storyImages.length + 1).padStart(2, "0")} FRAMES</span></div>
-        {storyImages.map((src, index) => <figure className={styles.caseSequenceFrame} key={src + "-" + index} style={{ "--case-index": index } as React.CSSProperties}>
+        {storyImages.map((src, index) => <figure className={styles.caseSequenceFrame} data-visual-sequence-frame key={src + "-" + index} style={{ "--case-index": index } as React.CSSProperties}>
           {caseImage(src, index, "campaign visual")}
           <figcaption><span>{String(index + 2).padStart(2, "0")}</span><span>{project.titleEn} / CAMPAIGN VISUAL</span></figcaption>
         </figure>)}
