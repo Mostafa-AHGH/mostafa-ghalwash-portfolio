@@ -143,6 +143,39 @@ export async function uploadProjectImage(
   return `projects/${slug}/${unique}`;
 }
 
+export async function uploadSiteAsset(
+  token: string,
+  file: File,
+  onProgress?: (percent: number) => void,
+): Promise<string> {
+  if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) throw new Error("Choose a PDF file for the CV.");
+  if (file.size > 10 * 1024 * 1024) throw new Error("The CV must be 10 MB or smaller.");
+  const safeName = file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").slice(-70) || "CV.pdf";
+  const unique = `Mostafa-CV-${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${safeName}`;
+  const path = `public/assets/${unique}`;
+  const url = `${API}/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${urlFor(path)}`;
+  const content = await fileToBase64(file);
+  await new Promise<void>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", url);
+    xhr.setRequestHeader("Accept", "application/vnd.github+json");
+    xhr.setRequestHeader("X-GitHub-Api-Version", "2022-11-28");
+    xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.upload.addEventListener("progress", event => { if (event.lengthComputable) onProgress?.(Math.min(99, Math.round(event.loaded / event.total * 100))); });
+    xhr.addEventListener("load", () => {
+      let body: { message?: string } = {};
+      try { body = JSON.parse(xhr.responseText); } catch { /* handled below */ }
+      if (xhr.status >= 200 && xhr.status < 300) { onProgress?.(100); resolve(); }
+      else reject(new Error(body.message || `GitHub returned ${xhr.status}`));
+    });
+    xhr.addEventListener("error", () => reject(new Error("Network error while uploading the CV to GitHub.")));
+    xhr.addEventListener("abort", () => reject(new Error("CV upload was cancelled.")));
+    xhr.send(JSON.stringify({ message: `Upload portfolio CV: ${safeName}`, content, branch: REPOSITORY.branch }));
+  });
+  return `assets/${unique}`;
+}
+
 export type SiteContent = Record<string, string>;
 
 export async function readSiteContent(token: string): Promise<{ content: SiteContent; sha: string }> {

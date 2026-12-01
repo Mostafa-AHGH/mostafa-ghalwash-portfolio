@@ -401,6 +401,38 @@ export default function HomePage() {
   const keyVisualProjects = projects.filter(p => /KEY VISUAL|CAMPAIGN/i.test(p.category));
   const brandingLogos = brandingLogoData.logos;
   const copy = siteContent;
+  const footerContacts = [
+    { label: "BEHANCE", detail: "VIEW PORTFOLIO", href: copy.socialBehanceUrl },
+    { label: "LINKEDIN", detail: "PROFESSIONAL PROFILE", href: copy.socialLinkedInUrl },
+    { label: "FACEBOOK", detail: "FOLLOW", href: copy.socialFacebookUrl },
+    { label: "INSTAGRAM", detail: "FOLLOW", href: copy.socialInstagramUrl },
+    { label: "EMAIL", detail: (copy.contactEmailUrl || "").replace(/^mailto:/i, ""), href: copy.contactEmailUrl },
+    { label: "WHATSAPP", detail: copy.whatsappNumber || "SEND A MESSAGE", href: copy.contactWhatsappUrl || copy.contactButtonUrl },
+  ].filter(item => item.href && item.href.trim());
+  const [showFirstProjectButton, setShowFirstProjectButton] = useState(false);
+
+  useEffect(() => {
+    const section = document.getElementById("social-media");
+    if (!section) return;
+    let frame = 0;
+    const updateVisibility = () => {
+      frame = 0;
+      const passed = section.getBoundingClientRect().bottom <= 0;
+      setShowFirstProjectButton(current => current === passed ? current : passed);
+    };
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateVisibility);
+    };
+    updateVisibility();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, []);
 
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
@@ -418,7 +450,7 @@ export default function HomePage() {
       <a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
       <nav className={styles.nav}><a href={copy.navWorkUrl}>{copy.work}</a><a href={copy.navAboutUrl}>{copy.about}</a><a href={copy.navContactUrl}>{copy.contact}</a></nav>
       <div className={styles.headerTools}>
-        <a className={styles.headerCvButton} href={copy.cvUrl || undefined} aria-disabled={!copy.cvUrl} title={!copy.cvUrl ? "Add the CV link in the dashboard" : "Download CV"}>
+        <a className={styles.headerCvButton} href={copy.cvUrl ? getAssetUrl(copy.cvUrl) : undefined} download="Mostafa-Ghalwash-CV.pdf" aria-disabled={!copy.cvUrl} title={!copy.cvUrl ? "Upload your CV PDF in the dashboard" : "Download CV"}>
           DOWNLOAD CV <ArrowIcon direction="diagonal" />
         </a>
       </div>
@@ -512,9 +544,17 @@ export default function HomePage() {
       <div className={styles.footerTop}><span className={styles.eyebrow}>08 / {copy.contactEyebrow}</span><span>{copy.footerTopLine}</span></div>
       <h2>{copy.contactTitle}</h2>
       <a className={styles.contactLink} href={copy.contactButtonUrl} target="_blank" rel="noopener noreferrer">{copy.contactButton}<b><ArrowIcon /></b></a>
+      {footerContacts.length > 0 && <div className={styles.footerContacts}>
+        <div className={styles.footerContactsLabel}>FIND ME / SAY HELLO</div>
+        <div className={styles.footerContactsList}>
+          {footerContacts.map(item => <a className={styles.footerContactLink} key={item.label} href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
+            <span>{item.label}</span><strong>{item.detail}</strong>
+          </a>)}
+        </div>
+      </div>}
       <div className={styles.footerBottom}><a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>{copy.copyright}</span><span>{copy.footer}</span></div>
     </footer>
-    <a className={styles.firstProjectButton} href="#social-media" aria-label="Go to the first project" title="Go to the first project">
+    <a className={`${styles.firstProjectButton} ${showFirstProjectButton ? styles.firstProjectButtonVisible : ""}`} href="#social-media" aria-label="Go to the first project" title="Go to the first project" aria-hidden={!showFirstProjectButton} tabIndex={showFirstProjectButton ? 0 : -1}>
       <ArrowIcon direction="up" />
     </a>
   </main>;

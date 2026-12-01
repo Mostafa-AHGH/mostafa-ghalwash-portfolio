@@ -1244,3 +1244,87 @@
   .heroPortraitIndex{font-size:clamp(88px,20vw,128px)}
   .firstProjectButton{right:10px;width:40px;height:40px}
 }
+
+
+/* Footer contact directory: social profiles and direct contact details. */
+.footerContacts{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(145px,.42fr) minmax(0,1.58fr);
+  gap:28px;
+  margin-top:64px;
+  padding:23px 0;
+  border-top:1px solid rgba(9,9,9,.32);
+  border-bottom:1px solid rgba(9,9,9,.32);
+}
+.footerContactsLabel{
+  color:rgba(9,9,9,.66);
+  font:800 8px var(--font-family-display);
+  letter-spacing:1.65px;
+}
+.footerContactsList{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:18px 24px;
+}
+.footerContactLink{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+  min-width:0;
+  color:#090909;
+  transition:color .25s ease,transform .25s ease;
+}
+.footerContactLink>span{
+  font:800 10px var(--font-family-display);
+  letter-spacing:1.25px;
+}
+.footerContactLink>strong{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  color:rgba(9,9,9,.68);
+  font:600 8px var(--font-family-display);
+  letter-spacing:.65px;
+}
+.footerContactLink:hover{color:#fff;transform:translateY(-2px)}
+.footerContactLink:hover>strong{color:rgba(255,255,255,.82)}
+.footerContacts+.footerBottom{margin-top:clamp(58px,8vw,105px)}
+
+/* The floating return arrow stays inert and invisible until Social Media has passed. */
+.firstProjectButton{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(calc(-50% + 13px));
+  transition:opacity .3s ease,visibility .3s ease,background .25s ease,border-color .25s ease,color .25s ease,transform .3s ease;
+}
+.firstProjectButtonVisible{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateY(-50%);
+}
+.firstProjectButton.firstProjectButtonVisible:hover{
+  transform:translateY(calc(-50% + 3px));
+}
+@media(max-width:650px){
+  .footerContacts{grid-template-columns:1fr;gap:20px;margin-top:48px;padding:20px 0}
+  .footerContactsList{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+  .footerContactLink>span{font-size:9px}
+  .footerContactLink>strong{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .firstProjectButton,.footerContactLink{transition:none!important}
+}
+
+
+/* CV file upload inside dashboard link destinations. */
+.cvUploadRow{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.cvUploadLabel{display:flex;flex-direction:column;gap:10px;color:#f3f0eb;font:700 9px var(--font-family-display);letter-spacing:1.1px}
+.cvUploadLabel input{max-width:100%;color:#bcb5ac;font:500 11px var(--font-family-display)}
+.cvUploadLabel input::file-selector-button{margin-right:12px;padding:9px 12px;border:1px solid rgba(237,41,41,.7);background:rgba(237,41,41,.12);color:#f3f0eb;font:700 8px var(--font-family-display);letter-spacing:1px;cursor:pointer}
+.cvUploadStatus{max-width:55%;color:#9d968e;font:600 8px var(--font-family-display);letter-spacing:.6px;overflow-wrap:anywhere}
+.cvUploadStatus code{color:#ed2929}
+@media(max-width:650px){.cvUploadRow{align-items:flex-start;flex-direction:column}.cvUploadStatus{max-width:100%}}
