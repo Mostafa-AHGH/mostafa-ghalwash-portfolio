@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { ProjectRecord } from "../app/types";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
+import siteContent from "../data/site-content.json";
 import styles from "./_index.module.css";
 
 function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" }) {
@@ -382,27 +383,7 @@ export default function HomePage() {
   const socialProjects = projects.filter(p => p.category.toUpperCase().includes("SOCIAL"));
   const keyVisualProjects = projects.filter(p => /KEY VISUAL|CAMPAIGN/i.test(p.category));
   const brandingProjects = projects.filter(p => /BRAND IDENTITY|BRANDING/i.test(p.category));
-  const copy = {
-work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJECTS",
-    eyebrow:"INDEPENDENT GRAPHIC DESIGNER · EGYPT", heroTop:"I TURN IDEAS INTO", heroAccent:"VISUAL STORIES", heroBottom:"THAT STAY.",
-    intro:"I’m Mostafa Ghalwash, a graphic designer with 3 years of experience across branding, visual identity, advertising, and digital content. I turn briefs into clear visual directions — balancing the idea, the audience, and the details that make a brand recognisable.",
-    explore:"EXPLORE THE WORK", reel:"A SELECTION OF MY WORK", selected:"Selected projects", selectedSub:"A mix of identities, campaigns, and digital work shaped around different brands, audiences, and ideas.",
-    all:"ALL", view:"VIEW PROJECT", aboutEyebrow:"A LITTLE ABOUT MY APPROACH", aboutTitle:"Good design starts before the first pixel.",
-    aboutText:"I’m a graphic designer with 3 years of experience working across different industries, from real estate and construction to food, technology, media, and cosmetics. I enjoy exploring different visual styles, but I don’t believe in forcing one look onto every brand. I start by understanding the brief, the audience, and what the business needs to communicate — then turn that into a clear visual direction. I care about the thinking behind the work as much as the craft, consistency, and details that bring it to life.",
-    years:"YEARS OF EXPERIENCE", projects:"SELECTED PROJECTS", focus:"INDUSTRIES WORKED ACROSS",
-    servicesEyebrow:"WHAT I BRING TO THE TABLE", servicesTitle:"One brief. The right visual language.",
-    service1:"Brand Identity & Visual Systems", service1d:"Creating distinctive identities and flexible visual systems that stay consistent across every touchpoint.",
-    service2:"Campaigns & Advertising", service2d:"Turning a message into a strong visual idea, then shaping it into clear, memorable campaign creative.",
-    service3:"Social Media & Digital Content", service3d:"Designing platform-aware content that connects with its audience while keeping the brand recognisable.",
-    service4:"Art Direction", service4d:"Setting the visual tone and bringing composition, imagery, typography, and details together as one story.",
-    processEyebrow:"HOW I WORK", processTitle:"Think it through. Make it matter.",
-    step1:"Understand", step1d:"Get to the heart of the brief, the audience, and the message that needs to land.",
-    step2:"Find the angle", step2d:"Explore the right concept, visual style, and creative direction for the brand.",
-    step3:"Build", step3d:"Translate the idea into considered layouts, imagery, typography, and a coherent visual system.",
-    step4:"Refine", step4d:"Fine-tune the details, strengthen consistency, and make sure every element earns its place.",
-    contactEyebrow:"HAVE A PROJECT IN MIND?", contactTitle:"LET’S GIVE IT A POINT OF VIEW.", contactButton:"TELL ME ABOUT IT",
-    footer:"THOUGHT THROUGH. BUILT WITH INTENT.", scroll:"SCROLL TO EXPLORE"
-  };
+  const copy = siteContent;
 
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
