@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T15:23:28.143Z",
+  "updatedAt": "2026-12-01T15:29:55.837Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -527,6 +527,27 @@
       "sortOrder": 17,
       "updatedAt": "2026-12-01T15:23:28.143Z",
       "createdAt": "2026-12-01T15:23:28.143Z"
+    },
+    {
+      "slug": "kuku-key",
+      "titleEn": "Kuku Nuts - قهوة شوكولاته ومكسرات",
+      "titleAr": "Kuku Nuts - قهوة شوكولاته ومكسرات",
+      "descriptionEn": "A collection of creative product visuals, each built around a distinct concept that reflects the product and connects it with a familiar mood or occasion. From a coffee visual inspired by Fairuz's timeless morning atmosphere, to a chocolate concept built around a romantic Valentine's Day date, and a rich composition showcasing a variety of nuts in one scene. The goal was to give each product its own visual personality through engaging and creative storytelling.",
+      "descriptionAr": "مجموعة من التصميمات الإعلانية لمنتجات متنوعة، اعتمدت فيها على تقديم كل منتج من خلال Concept بصري مختلف يعكس طبيعته ويربطه بأجواء مميزة. بداية من القهوة المستوحاة من أجواء فيروز الصباحية، مرورًا بالشوكولاتة في إطار رومانسي مناسب للفالنتاين، وصولًا إلى المكسرات من خلال تكوين غني يجمع تشكيلة متنوعة منها في مشهد واحد. الهدف كان تقديم المنتجات بشكل إبداعي يلفت الانتباه ويمنح كل تصميم شخصية خاصة.",
+      "category": "KEY VISUAL",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796138754557-86998b31-1.jpg",
+        "projects/new-project/1796138798740-d50b7b03-2.jpg",
+        "projects/new-project/1796138805771-e6b6e20a-3.jpg"
+      ],
+      "previewImage": "projects/new-project/1796138805771-e6b6e20a-3.jpg",
+      "status": "published",
+      "id": "dff51b58-aebd-4b99-9705-013a9ed40b13",
+      "sortOrder": 18,
+      "updatedAt": "2026-12-01T15:29:55.837Z",
+      "createdAt": "2026-12-01T15:29:55.837Z"
     }
   ]
 }
