@@ -71,12 +71,12 @@
   "copyright": "© 2026 MOSTAFA GHALWASH",
   "heroTalk": "LET'S TALK",
   "homeUrl": "#top",
-  "navWorkUrl": "#work",
+  "navWorkUrl": "#social-media",
   "navAboutUrl": "#about",
   "navContactUrl": "#contact",
   "heroExploreUrl": "#social-media",
   "heroTalkUrl": "#contact",
-  "heroScrollUrl": "#work",
+  "heroScrollUrl": "#social-media",
   "contactButtonUrl": "https://wa.me/message/6WESOSTP2ACSE1",
   "cvUrl": ""
 }
