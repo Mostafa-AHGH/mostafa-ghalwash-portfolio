@@ -28,7 +28,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     const root = sequenceRef.current;
     if (!isKeyVisual || !root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const scrollTarget: HTMLElement | Window = isModal
-      ? (root.closest(".modalScroll") as HTMLElement || window)
+      ? (root.closest("." + styles.modalScroll) as HTMLElement || window)
       : window;
     let raf = 0;
     const render = () => {
