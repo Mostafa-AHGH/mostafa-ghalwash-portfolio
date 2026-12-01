@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T14:55:20.174Z",
+  "updatedAt": "2026-12-01T14:56:10.143Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -449,27 +449,6 @@
       "createdAt": "2026-11-30T23:55:05.016Z"
     },
     {
-      "slug": "monaco-key",
-      "titleEn": "Monaco - Monaliza Tower",
-      "titleAr": "موناكو - برج موناليزا",
-      "descriptionEn": "A series of advertising Key Visuals for Al Hayah Tower 3 – Monaliza, developed by Monaco Real Estate Development. The campaign focuses on three key selling points: investment potential, the quality of the unit designs, and the lifestyle and value associated with owning a property in the project. Each concept was developed through a distinct visual approach while maintaining the brand's premium aesthetic and visual identity.",
-      "descriptionAr": "مجموعة من التصاميم الإعلانية لمشروع برج الحياة 3 موناليزا التابع لشركة Monaco للتطوير العقاري. ركزت في الكامبين على إبراز أهم ما يقدمه المشروع من خلال ثلاثة محاور رئيسية: القيمة الاستثمارية، وجودة تصميم الوحدات، ومستوى الحياة والمكانة التي يعكسها امتلاك وحدة بالمشروع. تم تقديم كل محور بفكرة بصرية مستقلة، مع الحفاظ على التوجه الفني الراقي والهوية البصرية للبراند.",
-      "category": "KEY VISUAL",
-      "year": 2026,
-      "services": "",
-      "gallery": [
-        "projects/new-project/1796084404800-de6a32af-1.webp",
-        "projects/new-project/1796084408915-4fba9639-2.webp",
-        "projects/new-project/1796084412724-5704015f-3.webp"
-      ],
-      "previewImage": "projects/new-project/1796084404800-de6a32af-1.webp",
-      "status": "published",
-      "id": "26dce6a7-62b3-446a-9993-3f79a1138a03",
-      "sortOrder": 14,
-      "updatedAt": "2026-12-01T14:35:40.027Z",
-      "createdAt": "2026-12-01T00:24:54.189Z"
-    },
-    {
       "slug": "nissan-patrol",
       "titleEn": "Nissan Patrol - Unofficial",
       "titleAr": "نيسان باترول - غير رسمي",
@@ -486,9 +465,30 @@
       "previewImage": "projects/new-project/1796136587311-d016aa74-patrol-key2.jpg",
       "status": "published",
       "id": "84bb6edf-69aa-483f-9746-bf074df76635",
-      "sortOrder": 15,
+      "sortOrder": 14,
       "updatedAt": "2026-12-01T14:55:20.174Z",
       "createdAt": "2026-12-01T14:55:20.174Z"
+    },
+    {
+      "slug": "monaco-key",
+      "titleEn": "Monaco - Monaliza Tower",
+      "titleAr": "موناكو - برج موناليزا",
+      "descriptionEn": "A series of advertising Key Visuals for Al Hayah Tower 3 – Monaliza, developed by Monaco Real Estate Development. The campaign focuses on three key selling points: investment potential, the quality of the unit designs, and the lifestyle and value associated with owning a property in the project. Each concept was developed through a distinct visual approach while maintaining the brand's premium aesthetic and visual identity.",
+      "descriptionAr": "مجموعة من التصاميم الإعلانية لمشروع برج الحياة 3 موناليزا التابع لشركة Monaco للتطوير العقاري. ركزت في الكامبين على إبراز أهم ما يقدمه المشروع من خلال ثلاثة محاور رئيسية: القيمة الاستثمارية، وجودة تصميم الوحدات، ومستوى الحياة والمكانة التي يعكسها امتلاك وحدة بالمشروع. تم تقديم كل محور بفكرة بصرية مستقلة، مع الحفاظ على التوجه الفني الراقي والهوية البصرية للبراند.",
+      "category": "KEY VISUAL",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796084404800-de6a32af-1.webp",
+        "projects/new-project/1796084408915-4fba9639-2.webp",
+        "projects/new-project/1796084412724-5704015f-3.webp"
+      ],
+      "previewImage": "projects/new-project/1796084404800-de6a32af-1.webp",
+      "status": "published",
+      "id": "26dce6a7-62b3-446a-9993-3f79a1138a03",
+      "sortOrder": 15,
+      "updatedAt": "2026-12-01T14:35:40.027Z",
+      "createdAt": "2026-12-01T00:24:54.189Z"
     }
   ]
 }
