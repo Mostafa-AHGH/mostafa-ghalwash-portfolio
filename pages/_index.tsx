@@ -249,7 +249,10 @@ function EditorialProjectIndex({ projects }: { projects: ProjectRecord[] }) {
       return;
     }
     event.preventDefault();
-    const go = () => navigate("/project/" + project.slug, { state: { backgroundLocation: location } });
+    const go = () => {
+      document.body.dataset.projectModal = "true";
+      navigate("/project/" + project.slug, { state: { backgroundLocation: location } });
+    };
     const viewDocument = document as Document & { startViewTransition?: (callback: () => void) => unknown };
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && viewDocument.startViewTransition) {
       viewDocument.startViewTransition(go);
