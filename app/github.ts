@@ -163,7 +163,7 @@ export async function writeSiteContent(token: string, sha: string, content: Site
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       message: "Update website text content from dashboard",
-      content: encodeBase64Utf8(JSON.stringify(content, null, 2) + "\\n"),
+      content: encodeBase64Utf8(JSON.stringify(content, null, 2) + "\n"),
       sha,
       branch: REPOSITORY.branch,
     }),
