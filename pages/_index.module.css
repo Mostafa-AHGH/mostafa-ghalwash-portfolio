@@ -1062,34 +1062,59 @@
 }
 
 
-/* Key Visual image frames: size the visible frame to the artwork's own aspect ratio. */
-:global(.keyVisualArtwork) img{
+/* Key Visuals: the slide remains the full-height push stage, while this frame hugs the artwork itself. */
+:global(.keyVisualArtwork){
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+}
+:global(.keyVisualFrame){
+  position:relative;
+  display:inline-block;
+  width:fit-content;
+  height:fit-content;
+  max-width:calc(100vw - clamp(52px, 10vw, 140px));
+  max-height:calc(100svh - 140px);
+  box-sizing:border-box;
+  overflow:hidden;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  box-shadow:0 14px 48px rgba(0,0,0,.28);
+  transition:border-color .35s ease,box-shadow .35s ease;
+}
+:global(.keyVisualFrame) img{
   display:block;
   width:auto!important;
   height:auto!important;
-  max-width:calc(100% - clamp(36px, 7vw, 100px))!important;
-  max-height:calc(100% - clamp(38px, 7vh, 76px))!important;
+  max-width:calc(100vw - clamp(52px, 10vw, 140px))!important;
+  max-height:calc(100svh - 142px)!important;
   object-fit:contain!important;
   object-position:center;
-  box-sizing:border-box;
-  border:1px solid transparent;
-  border-radius:9px;
-  box-shadow:0 14px 48px rgba(0,0,0,.28);
-  transition:border-color .35s ease,box-shadow .35s ease,border-radius .35s ease;
+}
+:global(.keyVisualFrameFallback){
+  padding:36px 48px;
+  color:#f3f0eb;
+  font:800 clamp(42px,8vw,100px)/.9 var(--font-family-display);
 }
 @media (hover:hover) and (pointer:fine){
-  :global(.keyVisualPin:hover) :global(.keyVisualArtwork) img{
+  :global(.keyVisualPin:hover) :global(.keyVisualFrame){
     border-color:#ed2929;
     box-shadow:0 0 0 1px rgba(237,41,41,.22),0 18px 56px rgba(0,0,0,.48);
   }
 }
 @media(max-width:650px){
-  :global(.keyVisualArtwork) img{
-    max-width:calc(100% - 28px)!important;
-    max-height:calc(100% - 88px)!important;
+  :global(.keyVisualFrame){
+    max-width:calc(100vw - 32px);
+    max-height:calc(100svh - 180px);
     border-radius:7px;
+  }
+  :global(.keyVisualFrame) img{
+    max-width:calc(100vw - 34px)!important;
+    max-height:calc(100svh - 182px)!important;
   }
 }
 @media(prefers-reduced-motion:reduce){
-  :global(.keyVisualArtwork) img{transition:none!important}
+  :global(.keyVisualFrame){transition:none!important}
 }
