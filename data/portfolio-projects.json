@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T15:19:29.677Z",
+  "updatedAt": "2026-12-01T15:23:28.143Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -508,6 +508,25 @@
       "sortOrder": 16,
       "updatedAt": "2026-12-01T15:19:29.677Z",
       "createdAt": "2026-12-01T15:19:29.677Z"
+    },
+    {
+      "slug": "gasser-key",
+      "titleEn": "Denty clinic- Vists",
+      "titleAr": "Denty clinic- زيارات",
+      "descriptionEn": "An advertising Key Visual for Denty Clinic, led by Dr. Ahmed Jasser, announcing the clinic's visit to three schools as part of Shebin International. The visual concept focuses on presenting the initiative in a clear and engaging way, while maintaining the clinic's medical identity and highlighting the community-focused aspect of the visit.",
+      "descriptionAr": "تصميم إعلاني لعيادة Denty Clinic للدكتور أحمد جاسر، للإعلان عن زيارة العيادة لثلاث مدارس ضمن فعاليات Shebin International. ركزت في الفكرة البصرية على تقديم المبادرة بشكل واضح وجذاب، مع الحفاظ على الطابع الطبي والهوية البصرية للعيادة، وإبراز الجانب المجتمعي والتوعوي للزيارة.",
+      "category": "KEY VISUAL",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796138423444-8a5f8a05-keyvis1.png"
+      ],
+      "previewImage": "projects/new-project/1796138423444-8a5f8a05-keyvis1.png",
+      "status": "published",
+      "id": "ac68146a-9bda-469a-963e-c8a2102af9f9",
+      "sortOrder": 17,
+      "updatedAt": "2026-12-01T15:23:28.143Z",
+      "createdAt": "2026-12-01T15:23:28.143Z"
     }
   ]
 }
