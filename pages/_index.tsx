@@ -200,7 +200,7 @@ function BrandingLogosCarousel({ logos }: { logos: string[] }) {
     <div className="brandingLogoTrack">
       {[0, 1].map(copy => <div className="brandingLogoGroup" key={copy} aria-hidden={copy === 1}>
         {items.map((logo, index) => <div className="brandingLogoItem" key={copy + "-" + index}>
-          <img src={`${import.meta.env.BASE_URL}${logo}`} alt="" loading={copy === 0 ? "lazy" : "eager"} decoding="async"/>
+          <img src={getAssetUrl(logo)} alt="" loading={copy === 0 ? "lazy" : "eager"} decoding="async"/>
         </div>)}
       </div>)}
     </div>
