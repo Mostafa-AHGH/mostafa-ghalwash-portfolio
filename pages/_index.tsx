@@ -121,7 +121,9 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
       layers.forEach((layer, layerIndex) => {
         const offset = phase - (layerIndex + 1);
         let y = 100;
-        if (offset >= 0 && offset <= 1) {
+        if (layerIndex === sequence.length - 1 && phase >= sequence.length) {
+          y = 0;
+        } else if (offset >= 0 && offset <= 1) {
           y = -offset * 100;
         } else if (offset < 0 && offset >= -1) {
           y = -offset * 100;
