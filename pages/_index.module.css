@@ -1109,3 +1109,18 @@
 @media(prefers-reduced-motion:reduce){
   :global(.keyVisualFrame){transition:none!important}
 }
+
+
+/* Keep both typewriter lines reserved from the first frame so the intro and CTAs never jump or get pushed out of view. */
+.heroTitle{
+  min-height:1.66em;
+}
+.heroTitle>span{
+  display:block;
+  min-height:.82em;
+}
+.typingCursor{display:none!important}
+@media(max-width:650px){
+  .heroTitle{min-height:1.74em}
+  .heroTitle>span{min-height:.86em}
+}
