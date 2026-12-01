@@ -116,7 +116,6 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     <div className={styles.caseInfoBlock}>
       <span>THE PROJECT</span>
       <p>{project.descriptionEn || "A visual project shaped around a clear idea and a distinctive visual direction."}</p>
-      {project.descriptionAr && <p className={styles.caseArabic} dir="rtl" lang="ar">{project.descriptionAr}</p>}
     </div>
     <div className={styles.caseInfoBlock}>
       <span>MY CONTRIBUTION</span>
