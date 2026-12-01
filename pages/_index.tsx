@@ -114,6 +114,8 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     if (!node) return;
     let phase = 1;
     let frame = 0;
+    let wheelLocked = false;
+    let wheelUnlockTimer: number | undefined;
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
     const render = () => {
       frame = 0;
@@ -142,18 +144,25 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
       frame = window.requestAnimationFrame(render);
     };
     const onWheel = (event: WheelEvent) => {
-      if (window.matchMedia("(max-width:650px)").matches) return;
+      if (window.matchMedia("(max-width:650px)").matches || event.deltaY === 0) return;
+      const direction = event.deltaY > 0 ? 1 : -1;
       const maxPhase = sequence.length + 1;
-      const next = Math.max(1, Math.min(maxPhase, phase + event.deltaY / 620));
-      if (next === phase) return;
+      const next = Math.max(1, Math.min(maxPhase, phase + direction));
+      if (next === phase || wheelLocked) return;
       event.preventDefault();
       phase = next;
+      wheelLocked = true;
       scheduleRender();
+      wheelUnlockTimer = window.setTimeout(() => {
+        wheelLocked = false;
+        wheelUnlockTimer = undefined;
+      }, 520);
     };
     render();
     node.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
+      if (wheelUnlockTimer !== undefined) window.clearTimeout(wheelUnlockTimer);
       node.removeEventListener("wheel", onWheel);
     };
   }, [sequence.length]);
