@@ -10,6 +10,24 @@ async function main() {
   const projectOutputRoot = path.join(outputRoot, "projects");
   const references = new Set();
 
+  // Brand identity logos are managed separately from portfolio projects.
+  // Include them in the same production asset pipeline so they are copied
+  // into dist and raster files receive the optimized .webp output.
+  const brandingLogosPath = path.join(root, "data", "branding-logos.json");
+  if (fs.existsSync(brandingLogosPath)) {
+    const brandingLogos = JSON.parse(fs.readFileSync(brandingLogosPath, "utf8"));
+    for (const value of brandingLogos.logos ?? []) {
+      if (typeof value !== "string" || !value.trim()) continue;
+      if (/^https:\/\//i.test(value)) continue;
+      const relative = value.replace(/^\/+/, "").replace(/\\/g, "/");
+      const parts = relative.split("/");
+      if (!relative.startsWith("projects/") || parts.some((part) => part === "." || part === "..")) {
+        throw new Error(`Unsafe or unsupported brand logo path: ${value}`);
+      }
+      references.add(relative);
+    }
+  }
+
   for (const project of data.projects ?? []) {
     if (project.status !== "published") continue;
     for (const value of [...(project.gallery ?? []), project.previewImage]) {
