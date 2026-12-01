@@ -230,13 +230,10 @@ function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
   </div>;
 }
 
-const HERO_LINES = [
-  { first: "Ideas", second: "into", accent: "impact." },
-  { first: "Building", second: "brands with", accent: "purpose." },
-  { first: "Turning briefs", second: "into visual", accent: "stories." },
-  { first: "Designing", second: "to make brands", accent: "matter." },
-  { first: "Concept first.", second: "Design that", accent: "connects." }
-];
+const HERO_LINES = (siteContent.heroPhrases || "").split("\n").map(line => {
+  const [first, second, accent] = line.split("|").map(part => part.trim());
+  return { first, second, accent };
+}).filter(line => line.first && line.second && line.accent);
 
 function HeroTypewriter() {
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -423,10 +420,10 @@ export default function HomePage() {
         </div>
 
         <div className={styles.heroCopy}>
-          <p className={styles.heroEyebrow}><i /> GRAPHIC DESIGNER / VISUAL PROBLEM SOLVER</p>
+          <p className={styles.heroEyebrow}><i /> {copy.heroRole}</p>
           <HeroTypewriter />
           <p className={styles.heroDescription}>
-            I’m Mostafa Ghalwash — a graphic designer with 3 years of experience turning briefs into distinctive brand identities, campaign visuals, and digital content.
+            {copy.intro}
           </p>
           <div className={styles.heroActions}>
             <a href="#social-media" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
