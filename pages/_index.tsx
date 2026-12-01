@@ -120,18 +120,15 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
       const layers = node.querySelectorAll<HTMLElement>("[data-visual-layer]");
       layers.forEach((layer, layerIndex) => {
         const offset = phase - (layerIndex + 1);
-        let opacity = 0;
         let y = 100;
         if (offset >= 0 && offset <= 1) {
-          opacity = 1 - offset;
           y = -offset * 100;
         } else if (offset < 0 && offset >= -1) {
-          opacity = 1 + offset;
           y = -offset * 100;
         } else if (offset > 1) {
           y = -100;
         }
-        layer.style.opacity = String(clamp(opacity));
+        layer.style.opacity = "1";
         layer.style.transform = `translate3d(0, ${y}%, 0)`;
       });
       const details = clamp(phase - sequence.length);
