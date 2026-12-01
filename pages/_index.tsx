@@ -117,18 +117,17 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
     const render = () => {
       frame = 0;
+      const activeIndex = Math.min(sequence.length - 1, Math.floor(phase));
+      const visualProgress = clamp(phase - activeIndex);
       const layers = node.querySelectorAll<HTMLElement>("[data-visual-layer]");
       layers.forEach((layer, layerIndex) => {
-        const local = phase - layerIndex;
-        const fadeIn = layerIndex === 0 ? 1 : clamp((local + .08) / .25);
-        const fadeOut = layerIndex === sequence.length - 1 ? 1 : clamp((1.16 - local) / .4);
-        layer.style.opacity = String(fadeIn * fadeOut);
-        layer.style.transform = `scale(${.82 + .18 * clamp(local / .82)})`;
+        const active = layerIndex === activeIndex;
+        layer.style.opacity = active ? "1" : "0";
+        layer.style.transform = `scale(${.82 + .18 * (active ? visualProgress : 0)})`;
       });
-      const lastProgress = phase - (sequence.length - 1);
-      const details = clamp((lastProgress - .54) / .24);
+      const details = clamp(phase - sequence.length);
       node.style.setProperty("--detail-opacity", String(details));
-      node.style.setProperty("--detail-y", String((1 - details) * 30) + "px");
+      node.style.setProperty("--detail-y", String((1 - details) * 22) + "px");
     };
     const scheduleRender = () => {
       if (frame) return;
@@ -136,8 +135,8 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     };
     const onWheel = (event: WheelEvent) => {
       if (window.matchMedia("(max-width:650px)").matches) return;
-      const maxPhase = sequence.length;
-      const next = Math.max(0, Math.min(maxPhase, phase + event.deltaY / 680));
+      const maxPhase = sequence.length + 1;
+      const next = Math.max(0, Math.min(maxPhase, phase + event.deltaY / 620));
       if (next === phase) return;
       event.preventDefault();
       phase = next;
