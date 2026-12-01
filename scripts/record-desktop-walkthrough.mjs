@@ -52,7 +52,7 @@ for (const index of [0, Math.min(3, rowCount - 1), Math.min(7, rowCount - 1)]) {
 // 03 — Open a project to show the shared cinematic image transition and immersive case study.
 if (rowCount > 0) {
   await rows.nth(0).click();
-  await page.locator(".caseHero").waitFor({ state: "visible" });
+  await page.locator("[data-case-type]").waitFor({ state: "visible" });
   await page.waitForTimeout(1800);
   const modal = page.locator('[class*="modalScroll"]').first();
   if (await modal.count()) {
