@@ -4,9 +4,10 @@ on:
   push:
     branches:
       - art-direction-2.0
-  pull_request:
-    branches:
-      - main
+
+concurrency:
+  group: portfolio-validation-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
