@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T18:38:04.607Z",
+  "updatedAt": "2026-12-01T19:13:26.153Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -598,6 +598,25 @@
       "sortOrder": 20,
       "updatedAt": "2026-12-01T18:35:15.353Z",
       "createdAt": "2026-12-01T18:35:15.353Z"
+    },
+    {
+      "slug": "logo-design",
+      "titleEn": "logo sara",
+      "titleAr": "لوجو سارة",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "category": "BRAND IDENTITY",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796152364149-3c87ee56-main.png"
+      ],
+      "previewImage": "projects/new-project/1796152364149-3c87ee56-main.png",
+      "status": "published",
+      "id": "99b2d50e-333c-4331-b86b-c23bf8c0bacd",
+      "sortOrder": 21,
+      "updatedAt": "2026-12-01T19:13:26.152Z",
+      "createdAt": "2026-12-01T19:13:26.152Z"
     }
   ]
 }
