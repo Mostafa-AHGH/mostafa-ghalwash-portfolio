@@ -426,8 +426,8 @@ export default function HomePage() {
             {copy.intro}
           </p>
           <div className={styles.heroActions}>
-            <a href="#social-media" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
-            <a href="#contact" className={styles.heroSecondary}>LET'S TALK <ArrowIcon /></a>
+            <a href="#social-media" className={styles.heroPrimary}>{copy.explore} <b><ArrowIcon direction="right" /></b></a>
+            <a href="#contact" className={styles.heroSecondary}>{copy.heroTalk} <ArrowIcon /></a>
           </div>
         </div>
 
