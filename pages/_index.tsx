@@ -291,12 +291,22 @@ function EditorialProjectIndex({ projects }: { projects: ProjectRecord[] }) {
             to={"/project/" + project.slug}
             state={{ backgroundLocation: location }}
             className={"indexRow" + (active ? " is-active" : "")}
+            role="listitem"
+            aria-current={active ? "true" : undefined}
             data-index-row
             data-project-id={project.id}
             style={{ "--index-row": index } as React.CSSProperties}
             aria-label={"Open " + project.titleEn}
             onPointerEnter={event => { if (event.pointerType !== "touch") setActiveId(project.id); }}
             onFocus={() => { if (!window.matchMedia("(hover: none)").matches) setActiveId(project.id); }}
+            onKeyDown={event => {
+              if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+              event.preventDefault();
+              const rows = Array.from(rootRef.current?.querySelectorAll<HTMLAnchorElement>("[data-index-row]") ?? []);
+              const current = rows.indexOf(event.currentTarget);
+              const next = Math.max(0, Math.min(rows.length - 1, current + (event.key === "ArrowDown" ? 1 : -1)));
+              rows[next]?.focus();
+            }}
             onClick={event => openProject(event, project)}
           >
             <span className="indexRowNumber">{String(index + 1).padStart(2, "0")}</span>
