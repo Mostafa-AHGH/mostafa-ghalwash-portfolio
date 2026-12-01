@@ -104,30 +104,11 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
 }
 
 function KeyVisualCard({ project, index }: { project: ProjectRecord; index: number }) {
+  const location = useLocation();
+  const trackRef = useRef<HTMLElement | null>(null);
   const images = [...(project.gallery ?? [])];
   if (project.previewImage && !images.includes(project.previewImage)) images.unshift(project.previewImage);
   const sequence = images.length ? images : [""];
-  return <>{sequence.map((image, imageIndex) => (
-    <KeyVisualFrame
-      key={project.id + "-" + imageIndex}
-      project={project}
-      index={index}
-      image={image}
-      imageIndex={imageIndex}
-      total={sequence.length}
-    />
-  ))}</>;
-}
-
-function KeyVisualFrame({ project, index, image, imageIndex, total }: {
-  project: ProjectRecord;
-  index: number;
-  image: string;
-  imageIndex: number;
-  total: number;
-}) {
-  const location = useLocation();
-  const trackRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const update = () => {
       const node = trackRef.current;
@@ -135,9 +116,21 @@ function KeyVisualFrame({ project, index, image, imageIndex, total }: {
       const rect = node.getBoundingClientRect();
       const range = Math.max(1, rect.height - window.innerHeight);
       const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / range));
-      node.style.setProperty("--scale", String(.82 + progress * .18));
-      node.style.setProperty("--detail-opacity", String(imageIndex === total - 1 ? Math.max(0, Math.min(1, (progress - .48) / .42)) : 0));
-      node.style.setProperty("--detail-y", String((1 - progress) * 34) + "px");
+      const phase = progress * (sequence.length + .8);
+      const clamp = (value: number) => Math.max(0, Math.min(1, value));
+      const layers = node.querySelectorAll<HTMLElement>("[data-visual-layer]");
+      layers.forEach((layer, layerIndex) => {
+        const local = phase - layerIndex;
+        const fadeIn = clamp((local + .08) / .25);
+        const fadeOut = layerIndex === sequence.length - 1 ? 1 : clamp((1.16 - local) / .4);
+        const opacity = fadeIn * fadeOut;
+        const scale = .82 + .18 * clamp(local / .82);
+        layer.style.opacity = String(opacity);
+        layer.style.transform = `scale(${scale})`;
+      });
+      const lastProgress = phase - (sequence.length - 1);
+      node.style.setProperty("--detail-opacity", String(clamp((lastProgress - .54) / .24)));
+      node.style.setProperty("--detail-y", String((1 - clamp((lastProgress - .54) / .24)) * 30) + "px");
     };
     let frame = 0;
     const scheduleUpdate = () => {
@@ -155,13 +148,27 @@ function KeyVisualFrame({ project, index, image, imageIndex, total }: {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
-  }, [imageIndex, total]);
-  return <article ref={trackRef} className="keyVisualTrack" data-keyvisual style={{ "--key-index": index, "--visual-index": imageIndex } as React.CSSProperties}>
+  }, [sequence.length]);
+  return <article
+    ref={trackRef}
+    className="keyVisualTrack"
+    data-keyvisual
+    style={{ height: `${(sequence.length + .8) * 100}svh`, "--key-index": index } as React.CSSProperties}
+  >
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
-      <div className="keyVisualArtwork">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/> : <span>VISUAL</span>}</div>
+      {sequence.map((image, imageIndex) => (
+        <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "scale(.82)" }}>
+          {image ? <img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/> : <span>VISUAL</span>}
+        </div>
+      ))}
       <div className="keyVisualShade"/>
-      {imageIndex === total - 1 && <div className="keyVisualDetails"><span>CAMPAIGN / {project.year}</span><h3>{project.titleEn}</h3><p>{project.descriptionEn}</p><b>EXPLORE CAMPAIGN <ArrowIcon/></b></div>}
-      <span className="keyVisualCount">{String(index + 1).padStart(2,"0")} · {String(imageIndex + 1).padStart(2,"0")} / KEY VISUAL</span>
+      <div className="keyVisualDetails">
+        <span>CAMPAIGN / {project.year}</span>
+        <h3>{project.titleEn}</h3>
+        <p>{project.descriptionEn}</p>
+        <b>EXPLORE CAMPAIGN <ArrowIcon/></b>
+      </div>
+      <span className="keyVisualCount">{String(index + 1).padStart(2,"0")} / KEY VISUAL</span>
     </Link>
   </article>;
 }
