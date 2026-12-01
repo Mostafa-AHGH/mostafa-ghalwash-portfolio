@@ -927,3 +927,21 @@
 
 /* Slightly enlarge the footer logo while preserving its dark treatment. */
 .footerBottom .logo{width:clamp(60px,5.8vw,78px);height:56px}
+
+/* Keep the hero stage fixed on desktop/tablet so typewriter text never stretches the portrait. */
+@media (min-width:651px){
+  .hero{
+    height:min(920px,calc(100vh - 78px));
+    height:min(920px,calc(100svh - 78px));
+  }
+  .heroStage{
+    height:100%;
+    min-height:100%;
+  }
+}
+@media (max-width:900px) and (min-width:651px){
+  .hero{height:820px;}
+}
+@media (max-width:650px){
+  .hero{height:auto;}
+}
