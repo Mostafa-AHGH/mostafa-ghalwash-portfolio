@@ -53,23 +53,23 @@ function normalizeLinkDestination(key:string,raw:string):string {
   const value=raw.trim();
   if(!value)return "";
   if(value.includes(" ")||value.includes("\n")||value.includes("\t")) {
-    throw new Error(\`The link for \${key} contains spaces. Paste a complete URL such as https://example.com.\`);
+    throw new Error("The link for "+key+" contains spaces. Paste a complete URL such as https://example.com.");
   }
   if(value.startsWith("#")||value.startsWith("/"))return value;
-  if(value.startsWith("//"))return \`https:\${value}\`;
+  if(value.startsWith("//"))return "https:"+value;
   if(value.startsWith("https://")||value.startsWith("http://")){
     try {
       const parsed=new URL(value);
       if(parsed.protocol!=="http:"&&parsed.protocol!=="https:")throw new Error();
       return parsed.toString();
     } catch {
-      throw new Error(\`The URL for \${key} is invalid. Check the address and try again.\`);
+      throw new Error("The URL for "+key+" is invalid. Check the address and try again.");
     }
   }
   if(value.toLowerCase().startsWith("mailto:")||value.toLowerCase().startsWith("tel:"))return value;
   const domainPattern=/^(www\.)?([a-z0-9-]+\.)+[a-z]{2,}([/:?#].*)?$/i;
-  if(domainPattern.test(value))return \`https://\${value}\`;
-  throw new Error(\`The link for \${key} must be a full https:// URL, a #section link, or a mailto: address.\`);
+  if(domainPattern.test(value))return "https://"+value;
+  throw new Error("The link for "+key+" must be a full https:// URL, a #section link, or a mailto: address.");
 }
 
 export default function SiteContentEditor({ token, onBack }: { token: string; onBack: () => void }) {
