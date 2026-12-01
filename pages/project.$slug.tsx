@@ -30,6 +30,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
 
   useEffect(() => {
     if (!isModal) return;
+    const scrollTop = window.scrollY;
     const body = document.body;
     const previousOverflow = body.style.overflow;
     const previousPaddingRight = body.style.paddingRight;
@@ -44,6 +45,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
       window.removeEventListener("keydown", onKeyDown);
       body.style.overflow = previousOverflow;
       body.style.paddingRight = previousPaddingRight;
+      window.scrollTo({ top: scrollTop, behavior: "instant" });
     };
   }, [isModal, closeProject]);
 
