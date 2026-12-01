@@ -1,9 +1,5 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, EffectCoverflow, Keyboard, Mousewheel } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/effect-coverflow";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
 import styles from "./project.$slug.module.css";
 
@@ -13,9 +9,19 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   const location = useLocation();
   const hasBackground = Boolean((location.state as { backgroundLocation?: unknown } | null)?.backgroundLocation);
   const isModal = modal && hasBackground;
-  const project = getPublishedProjects().find(p => p.slug === slug);
+  const project = getPublishedProjects().find(item => item.slug === slug);
   const gallery = project?.gallery ?? [];
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const preview = project
+    ? (project.previewImage && gallery.includes(project.previewImage)
+      ? project.previewImage
+      : gallery[0] || project.previewImage || "")
+    : "";
+  const previewIndex = preview ? gallery.indexOf(preview) : -1;
+  const storyImages = previewIndex >= 0
+    ? gallery.filter((_, index) => index !== previewIndex)
+    : gallery;
+  const isKeyVisual = Boolean(project && /KEY VISUAL|CAMPAIGN/i.test(project.category));
+  const isBranding = Boolean(project && /BRAND IDENTITY|BRANDING/i.test(project.category));
 
   const closeProject = useCallback(() => {
     if (isModal) navigate(-1);
@@ -24,14 +30,12 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
 
   useEffect(() => {
     if (!isModal) return;
-    const scrollTop = window.scrollY;
     const body = document.body;
     const previousOverflow = body.style.overflow;
     const previousPaddingRight = body.style.paddingRight;
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
     body.style.overflow = "hidden";
     if (scrollbarWidth > 0) body.style.paddingRight = scrollbarWidth + "px";
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeProject();
     };
@@ -40,14 +44,12 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
       window.removeEventListener("keydown", onKeyDown);
       body.style.overflow = previousOverflow;
       body.style.paddingRight = previousPaddingRight;
-      window.scrollTo({ top: scrollTop, behavior: "instant" });
     };
   }, [isModal, closeProject]);
 
   const handleImageLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
     event.currentTarget.dataset.loaded = "true";
   };
-
   const handleImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
     event.currentTarget.dataset.error = "true";
   };
@@ -64,57 +66,84 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     </div>
   </header>;
 
-  const content = project ? <article className={isModal ? styles.modalContent : styles.content}>
-    <span className={styles.eyebrow}>{project.category} / {project.year}</span>
-    <h1>{project.titleEn}</h1>
-    {project.titleAr && <h2 dir="rtl" className={styles.titleAr}>{project.titleAr}</h2>}
-    {project.descriptionAr && <p className={styles.description} dir="rtl" lang="ar">{project.descriptionAr}</p>}
-    <div className={styles.meta}><div><small>THE PROJECT</small><p>{project.descriptionEn}</p></div><div><small>MY CONTRIBUTION</small><p>{project.services || "—"}</p></div></div>
-    <div className={styles.galleryHeading}><span>SELECTED VISUALS</span><span>{String(gallery.length).padStart(2,"0")} FRAMES</span></div>
-    {gallery.length > 0
-      ? <div className={styles.galleryCarousel}>
-        <Swiper
-          className={styles.gallerySwiper}
-          modules={[EffectCoverflow, Keyboard, Mousewheel, A11y]}
-          effect="coverflow"
-          centeredSlides
-          slidesPerView="auto"
-          spaceBetween={-28}
-          loop={false}
-          rewind={false}
-          mousewheel={{ enabled: true, sensitivity: 1.4, thresholdDelta: 20, thresholdTime: 80, releaseOnEdges: true }}
-          grabCursor
-          slideToClickedSlide
-          watchSlidesProgress
-          keyboard={{ enabled: true, onlyInViewport: true }}
-          speed={520}
-          coverflowEffect={{ rotate: 30, stretch: -58, depth: 270, modifier: 1.15, scale: 0.92, slideShadows: false }}
-          onSwiper={(swiper) => setCurrentSlide(swiper.realIndex)}
-          onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
-        >
-          {gallery.map((src, index) => (
-            <SwiperSlide key={index + "-" + src} className={styles.gallerySlide}>
-                <img
-                  className={styles.galleryImage}
-                  src={getAssetUrl(src)}
-                  alt={(project?.titleEn ?? "Project") + " — visual " + (index + 1)}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "low"}
-                  decoding="async"
-                  onLoad={handleImageLoad}
-                  onError={handleImageError}
-                />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-        <div className={styles.carouselControls}>
-          <span className={styles.carouselHint}>SCROLL OR DRAG TO EXPLORE</span>
-          <div className={styles.carouselProgress} aria-hidden="true"><span style={{ transform: `scaleX(${(currentSlide + 1) / gallery.length})` }} /></div>
-          <span className={styles.carouselCount}>{String(currentSlide + 1).padStart(2, "0")} <i>/</i> {String(gallery.length).padStart(2, "0")}</span>
-        </div>
-      </div>
-      : <div className={styles.noGallery}>PROJECT VISUALS WILL BE ADDED SOON</div>}
-    <div className={styles.next}><span>MORE IDEAS. MORE STORIES.</span><button type="button" onClick={closeProject}>BACK TO WORK <b>×</b></button></div>
+  const caseImage = (src: string, index: number, label: string) => <img
+    className={styles.caseImage}
+    src={getAssetUrl(src)}
+    alt={(project?.titleEn ?? "Project") + " — " + label + " " + (index + 1)}
+    loading={index === 0 ? "eager" : "lazy"}
+    fetchPriority={index === 0 ? "high" : "low"}
+    decoding="async"
+    onLoad={handleImageLoad}
+    onError={handleImageError}
+  />;
+
+  const projectInfo = project ? <section className={styles.caseInfo}>
+    <div className={styles.caseInfoBlock}>
+      <span>THE PROJECT</span>
+      <p>{project.descriptionEn || "A visual project shaped around a clear idea and a distinctive visual direction."}</p>
+      {project.descriptionAr && <p className={styles.caseArabic} dir="rtl" lang="ar">{project.descriptionAr}</p>}
+    </div>
+    <div className={styles.caseInfoBlock}>
+      <span>MY CONTRIBUTION</span>
+      <p>{project.services || "Visual direction, design and execution."}</p>
+    </div>
+  </section> : null;
+
+  const content = project ? <article className={(isModal ? styles.modalContent : styles.content) + " " + styles.caseContent} data-case-type={isKeyVisual ? "keyvisual" : isBranding ? "branding" : "general"}>
+    <section className={styles.caseHero}>
+      {preview
+        ? <img
+            className={styles.caseHeroImage}
+            src={getAssetUrl(preview)}
+            alt={project.titleEn + " main visual"}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            style={{ viewTransitionName: "project-art-" + project.slug } as unknown as React.CSSProperties}
+            onLoad={handleImageLoad}
+            onError={handleImageError}
+          />
+        : <div className={styles.caseHeroFallback}><span>✳</span>{project.titleEn}</div>}
+      {isKeyVisual
+        ? <div className={styles.caseHeroIndex}><span>CAMPAIGN VISUALS / {project.year}</span><b>SCROLL TO EXPLORE ↓</b></div>
+        : <div className={styles.caseHeroCopy}>
+            <span>{project.category} <i>/</i> {project.year}</span>
+            <h1>{project.titleEn}</h1>
+            <p>{project.descriptionEn}</p>
+            <b>SCROLL TO EXPLORE <i>↓</i></b>
+          </div>}
+    </section>
+
+    {isKeyVisual ? <>
+      {storyImages.length > 0 && <div className={styles.caseSequence}>
+        <div className={styles.caseSequenceHeading}><span>THE VISUAL SEQUENCE</span><span>{String(storyImages.length + 1).padStart(2, "0")} FRAMES</span></div>
+        {storyImages.map((src, index) => <figure className={styles.caseSequenceFrame} key={src + "-" + index} style={{ "--case-index": index } as React.CSSProperties}>
+          {caseImage(src, index, "campaign visual")}
+          <figcaption><span>{String(index + 2).padStart(2, "0")}</span><span>{project.titleEn} / CAMPAIGN VISUAL</span></figcaption>
+        </figure>)}
+      </div>}
+      {projectInfo}
+    </> : <>
+      {projectInfo}
+      {storyImages.length > 0 && (isBranding
+        ? <div className={styles.caseBrandGrid}>
+            {storyImages.map((src, index) => <figure className={styles.caseBrandFrame} key={src + "-" + index} style={{ "--case-index": index } as React.CSSProperties}>
+              {caseImage(src, index, "brand identity visual")}
+              <figcaption>{String(index + 2).padStart(2, "0")} / {project.titleEn}</figcaption>
+            </figure>)}
+          </div>
+        : <div className={styles.caseGallery}>
+            {storyImages.map((src, index) => <figure className={styles.caseGalleryFrame} key={src + "-" + index} style={{ "--case-index": index } as React.CSSProperties}>
+              {caseImage(src, index, "project visual")}
+              <figcaption><span>{String(index + 2).padStart(2, "0")}</span><span>{project.category} / {project.year}</span></figcaption>
+            </figure>)}
+          </div>)}
+    </>}
+
+    <div className={styles.caseEnd}>
+      <span>MORE IDEAS. MORE STORIES.</span>
+      <button type="button" onClick={closeProject}>BACK TO INDEX <b>↗</b></button>
+    </div>
   </article> : <div className={styles.message}>PROJECT NOT FOUND</div>;
 
   if (isModal) {
