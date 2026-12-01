@@ -78,6 +78,8 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
           modules={[EffectCoverflow, Keyboard, Mousewheel, A11y]}
           effect="coverflow"
           centeredSlides
+          observer
+          observeParents
           slidesPerView="auto"
           spaceBetween={-28}
           loop={false}
@@ -89,7 +91,14 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
           keyboard={{ enabled: true, onlyInViewport: true }}
           speed={520}
           coverflowEffect={{ rotate: 30, stretch: -58, depth: 270, modifier: 1.15, scale: 0.92, slideShadows: false }}
-          onSwiper={(swiper) => setCurrentSlide(swiper.realIndex)}
+          onSwiper={(swiper) => {
+            window.requestAnimationFrame(() => {
+              if (!swiper.destroyed) {
+                swiper.update();
+                setCurrentSlide(swiper.realIndex);
+              }
+            });
+          }}
           onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
         >
           {gallery.map((src, index) => (
