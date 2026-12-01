@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T15:07:14.381Z",
+  "updatedAt": "2026-12-01T15:19:29.677Z",
   "projects": [
     {
       "slug": "ultra-lux",
@@ -489,6 +489,25 @@
       "sortOrder": 15,
       "updatedAt": "2026-12-01T14:35:40.027Z",
       "createdAt": "2026-12-01T00:24:54.189Z"
+    },
+    {
+      "slug": "ing-key",
+      "titleEn": "ING - الإبداع المصري",
+      "titleAr": "ING - الإبداع المصري",
+      "descriptionEn": "An advertising Key Visual for ING Marketing, created to communicate the company's move into the Saudi market and its expansion into a new business landscape. The visual concept focuses on highlighting this step forward and the company's ambition to establish its presence in a new market through a design that reflects confidence, ambition, and the brand's marketing identity.",
+      "descriptionAr": "تصميم إعلاني (Key Visual) لشركة ING للتسويق، يهدف إلى الإعلان عن توجه الشركة لدخول السوق السعودي والتوسع في تقديم خدماتها التسويقية داخله. ركزت في الفكرة البصرية على إبراز خطوة التوسع وطموح الشركة في الوصول إلى سوق جديد، من خلال تصميم يعكس الثقة والحضور والطابع التسويقي للبراند.",
+      "category": "KEY VISUAL",
+      "year": 2025,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796138029947-6d5868cf-bill1-copy.jpg"
+      ],
+      "previewImage": "projects/new-project/1796138029947-6d5868cf-bill1-copy.jpg",
+      "status": "published",
+      "id": "1debcd48-0171-461d-87a3-e2d6c7c341d3",
+      "sortOrder": 16,
+      "updatedAt": "2026-12-01T15:19:29.677Z",
+      "createdAt": "2026-12-01T15:19:29.677Z"
     }
   ]
 }
