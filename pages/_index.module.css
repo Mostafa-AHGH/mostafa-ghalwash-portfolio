@@ -975,11 +975,16 @@
 :global(.keyVisualDetails){transition:none!important;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 
 
-/* Key Visuals: fixed-size artwork slides vertically from the bottom on each scroll step. */
+/* Key Visuals: true PowerPoint-style push. Incoming artwork pushes the previous frame up; the final artwork stays visible beneath the project details. */
+:global(.keyVisualPin){
+  transform:none!important;
+  box-shadow:none;
+}
 :global(.keyVisualArtwork){
   transform:translate3d(0,100%,0);
-  transition:transform .38s cubic-bezier(.22,.72,.18,1),opacity .38s cubic-bezier(.22,.72,.18,1);
-  will-change:transform,opacity;
+  transition:transform .42s cubic-bezier(.22,.72,.18,1)!important;
+  will-change:transform;
+  z-index:1;
 }
 :global(.keyVisualArtwork) img{
   width:100%;
@@ -988,8 +993,15 @@
   object-position:center;
 }
 :global(.keyVisualDetails){
-  transition:opacity .32s ease,transform .32s ease;
+  z-index:3;
+  transition:opacity .38s ease,transform .38s ease!important;
+  text-shadow:0 2px 24px rgba(0,0,0,.7);
+  background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.16) 68%,transparent);
+  padding:clamp(18px,3vw,38px);
+  margin-left:clamp(-38px,-3vw,-18px);
+  margin-bottom:clamp(-38px,-3vw,-18px);
 }
+:global(.keyVisualCount){z-index:4;}
 @media(prefers-reduced-motion:reduce){
   :global(.keyVisualArtwork),:global(.keyVisualDetails){transition:none!important}
 }
