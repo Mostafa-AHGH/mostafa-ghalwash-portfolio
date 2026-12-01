@@ -18,7 +18,7 @@ const groups: { title: string; description: string; fields: { key: string; label
     {key:"heroTalkUrl",label:"Hero — Let's talk destination"},
     {key:"heroScrollUrl",label:"Hero — Scroll hint destination"},
     {key:"contactButtonUrl",label:"Footer contact button destination"},
-    {key:"adminUrl",label:"Admin link destination"}
+    {key:"cvUrl",label:"Download CV — PDF or hosted file link"}
   ]},
   { title: "Hero section", description: "The introduction and first impression.", fields: [
     {key:"metaYear",label:"Portfolio meta label"},{key:"metaRole",label:"Hero meta role"},{key:"heroRole",label:"Hero role line"},{key:"heroPhrases",label:"Animated headline phrases (one per line: first | second | accent)",multiline:true},{key:"intro",label:"Hero introduction paragraph",multiline:true},{key:"heroSpecialties",label:"Hero specialties line"},{key:"explore",label:"Hero primary button"},{key:"heroTalk",label:"Hero secondary button"},{key:"heroScroll",label:"Hero scroll hint"}
@@ -44,7 +44,7 @@ const groups: { title: string; description: string; fields: { key: string; label
     {key:"step4",label:"Step 04 title"},{key:"step4d",label:"Step 04 description",multiline:true}
   ]},
   { title: "Contact & footer", description: "Closing message and contact call to action.", fields: [
-    {key:"contactEyebrow",label:"Contact eyebrow"},{key:"footerTopLine",label:"Footer supporting line"},{key:"contactTitle",label:"Contact headline"},{key:"contactButton",label:"Contact button"},{key:"footer",label:"Footer tagline"},{key:"copyright",label:"Copyright line"},{key:"adminLink",label:"Admin link label"}
+    {key:"contactEyebrow",label:"Contact eyebrow"},{key:"footerTopLine",label:"Footer supporting line"},{key:"contactTitle",label:"Contact headline"},{key:"contactButton",label:"Contact button"},{key:"footer",label:"Footer tagline"},{key:"copyright",label:"Copyright line"}
   ]}
 ];
 
