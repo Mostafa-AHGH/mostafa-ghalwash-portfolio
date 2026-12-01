@@ -140,7 +140,7 @@ export async function uploadProjectImage(
   onProgress?: (percent: number) => void,
 ): Promise<string> {
   const imageType = await validateImageFile(file);
-  const originalName = file.name.replace(/\\.[^.]*$/, "");
+  const originalName = file.name.replace(/\.[^.]*$/, "");
   const safeName = (originalName.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(-80) || "image") + `.${IMAGE_TYPES[imageType].extension}`;
   const unique = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${safeName}`;
   const safeSlug = slug.normalize("NFKD").toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 64) || "new-project";
