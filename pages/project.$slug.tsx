@@ -57,8 +57,17 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
   }, [isKeyVisual, isModal, storyImages.length]);
 
   const closeProject = useCallback(() => {
-    if (isModal) navigate(-1);
-    else navigate("/");
+    const go = () => {
+      delete document.body.dataset.projectModal;
+      if (isModal) navigate(-1);
+      else navigate("/");
+    };
+    const viewDocument = document as Document & { startViewTransition?: (callback: () => void) => unknown };
+    if (isModal && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && viewDocument.startViewTransition) {
+      viewDocument.startViewTransition(go);
+    } else {
+      go();
+    }
   }, [isModal, navigate]);
 
   useEffect(() => {
@@ -78,6 +87,7 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
       window.removeEventListener("keydown", onKeyDown);
       body.style.overflow = previousOverflow;
       body.style.paddingRight = previousPaddingRight;
+      delete body.dataset.projectModal;
       window.scrollTo({ top: scrollTop, behavior: "instant" });
     };
   }, [isModal, closeProject]);
