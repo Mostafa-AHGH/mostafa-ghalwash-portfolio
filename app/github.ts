@@ -26,6 +26,9 @@ function urlFor(path: string) {
 async function request<T>(token: string, path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${API}${path}`, {
     ...init,
+    credentials: "omit",
+    cache: "no-store",
+    redirect: "error",
     headers: {
       ...API_HEADERS,
       Authorization: `Bearer ${token}`,
@@ -70,6 +73,36 @@ async function fileToBase64(file: File) {
   return btoa(binary);
 }
 
+const IMAGE_TYPES = {
+  "image/jpeg": { extension: "jpg", matches: (bytes: Uint8Array) => bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff },
+  "image/png": { extension: "png", matches: (bytes: Uint8Array) => bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 && bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a },
+  "image/webp": { extension: "webp", matches: (bytes: Uint8Array) => String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP" },
+  "image/gif": { extension: "gif", matches: (bytes: Uint8Array) => ["GIF87a", "GIF89a"].includes(String.fromCharCode(...bytes.slice(0, 6))) },
+} as const;
+
+async function validateImageFile(file: File): Promise<keyof typeof IMAGE_TYPES> {
+  if (!file.size || file.size > 8 * 1024 * 1024) {
+    throw new Error("Choose a non-empty image file that is 8 MB or smaller.");
+  }
+  const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const detected = (Object.keys(IMAGE_TYPES) as (keyof typeof IMAGE_TYPES)[])
+    .find(type => IMAGE_TYPES[type].matches(header));
+  if (!detected || (file.type && file.type !== detected)) {
+    throw new Error("The selected file is not a valid JPG, PNG, WEBP or GIF image. Please choose the original image file.");
+  }
+  return detected;
+}
+
+async function validatePdfFile(file: File) {
+  if (!file.size || file.size > 10 * 1024 * 1024) {
+    throw new Error("The CV must be a non-empty PDF file that is 10 MB or smaller.");
+  }
+  const header = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer());
+  if (header !== "%PDF-") {
+    throw new Error("The selected file does not contain a valid PDF signature.");
+  }
+}
+
 export async function readPortfolio(token: string): Promise<{ projects: ProjectRecord[]; sha: string }> {
   const path = `/repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${urlFor(REPOSITORY.dataPath)}?ref=${REPOSITORY.branch}`;
   const file = await request<GitHubContent>(token, path);
@@ -106,7 +139,9 @@ export async function uploadProjectImage(
   file: File,
   onProgress?: (percent: number) => void,
 ): Promise<string> {
-  const safeName = file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").slice(-90) || "image";
+  const imageType = await validateImageFile(file);
+  const originalName = file.name.replace(/\\.[^.]*$/, "");
+  const safeName = (originalName.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(-80) || "image") + `.${IMAGE_TYPES[imageType].extension}`;
   const unique = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${safeName}`;
   const safeSlug = slug.normalize("NFKD").toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 64) || "new-project";
   const path = `public/projects/${safeSlug}/${unique}`;
@@ -140,7 +175,7 @@ export async function uploadProjectImage(
       branch: REPOSITORY.branch,
     }));
   });
-  return `projects/${slug}/${unique}`;
+  return `projects/${safeSlug}/${unique}`;
 }
 
 export async function uploadSiteAsset(
