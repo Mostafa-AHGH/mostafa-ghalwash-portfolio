@@ -395,8 +395,8 @@ export default function HomePage() {
   return <main className={styles.page} dir="ltr">
     <div className={styles.grain} aria-hidden="true" />
     <header className={styles.header}>
-      <a className={styles.logo} href="#top" aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
-      <nav className={styles.nav}><a href="#work">{copy.work}</a><a href="#about">{copy.about}</a><a href="#contact">{copy.contact}</a></nav>
+      <a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
+      <nav className={styles.nav}><a href={copy.navWorkUrl}>{copy.work}</a><a href={copy.navAboutUrl}>{copy.about}</a><a href={copy.navContactUrl}>{copy.contact}</a></nav>
       <div className={styles.headerTools}><span className={styles.availability}><i />{copy.availability}</span></div>
     </header>
 
@@ -426,14 +426,14 @@ export default function HomePage() {
             {copy.intro}
           </p>
           <div className={styles.heroActions}>
-            <a href="#social-media" className={styles.heroPrimary}>{copy.explore} <b><ArrowIcon direction="right" /></b></a>
-            <a href="#contact" className={styles.heroSecondary}>{copy.heroTalk} <ArrowIcon /></a>
+            <a href={copy.heroExploreUrl} className={styles.heroPrimary}>{copy.explore} <b><ArrowIcon direction="right" /></b></a>
+            <a href={copy.heroTalkUrl} className={styles.heroSecondary}>{copy.heroTalk} <ArrowIcon /></a>
           </div>
         </div>
 
         <div className={styles.heroBottomLine}>
           <span>{copy.heroSpecialties}</span>
-          <a href="#work">{copy.heroScroll} <ArrowIcon direction="down" /></a>
+          <a href={copy.heroScrollUrl}>{copy.heroScroll} <ArrowIcon direction="down" /></a>
         </div>
       </div>
     </section>
@@ -480,8 +480,8 @@ export default function HomePage() {
     <footer className={styles.footer} id="contact">
       <div className={styles.footerTop}><span className={styles.eyebrow}>07 / {copy.contactEyebrow}</span><span>{copy.footerTopLine}</span></div>
       <h2>{copy.contactTitle}</h2>
-      <a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.contactButton}<b><ArrowIcon /></b></a>
-      <div className={styles.footerBottom}><a className={styles.logo} href="#top" aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>{copy.copyright}</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>{copy.adminLink} <ArrowIcon /></Link></div>
+      <a className={styles.contactLink} href={copy.contactButtonUrl}>{copy.contactButton}<b><ArrowIcon /></b></a>
+      <div className={styles.footerBottom}><a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>{copy.copyright}</span><span>{copy.footer}</span><a href={copy.adminUrl} className={styles.adminLink}>{copy.adminLink} <ArrowIcon /></a></div>
     </footer>
   </main>;
 }
