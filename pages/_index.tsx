@@ -309,7 +309,7 @@ function CursorColorPortrait({ src }: { src: string }) {
       const dw = photo.naturalWidth * scale;
       const dh = photo.naturalHeight * scale;
       const dx = (width - dw) / 2;
-      const dy = height - dh;
+      const dy = (height - dh) / 2;
       ctx.clearRect(0, 0, width, height);
       ctx.filter = "grayscale(1) blur(5px) contrast(1.08) brightness(.94)";
       ctx.drawImage(photo, dx, dy, dw, dh);
@@ -435,7 +435,7 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
           </div>
           <div className={styles.heroPortraitGlow} />
           <span className={styles.heroPortraitIndex} aria-hidden="true">01</span>
-          <CursorColorPortrait src={getAssetUrl("hero/mostafa-hero.webp")} />
+          <CursorColorPortrait src={getAssetUrl("hero/hero-pic.jpg")} />
           
           <span className={styles.heroPortraitHint}>HOVER TO REVEAL COLOR <i /></span>
           <span className={styles.heroPortraitSide}>THE THINKING BEHIND THE VISUALS</span>
