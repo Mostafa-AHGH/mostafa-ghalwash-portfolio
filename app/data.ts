@@ -35,15 +35,14 @@ export function getAssetUrl(path?: string | null): string {
 export function getResponsiveAssetSrcSet(path?: string | null, widths: number[] = [480, 960, 1600]): string {
   if (!path) return "";
   const value = path.trim();
-  if (!value || !/^projects\\//.test(value) || !/\\.(png|jpe?g)$/i.test(value)) return "";
-  if (/^https:\\/\\//i.test(value)) return "";
-  const relative = value.replace(/\\\\/g, "/").replace(/^\\/+/, "");
+  if (!value || !/^projects\//.test(value) || !/\.(png|jpe?g)$/i.test(value)) return "";
+  if (/^https:\/\//i.test(value)) return "";
+  const relative = value.replace(/\\/g, "/").replace(/^\/+/, "");
   const segments = relative.split("/");
   if (segments.some((segment) => segment === "." || segment === "..")) return "";
-  const extension = /\\.(png|jpe?g)$/i;
-  const stem = relative.replace(extension, "");
+  const stem = relative.replace(/\.(png|jpe?g)$/i, "");
   return widths
     .filter((width) => Number.isInteger(width) && width > 0)
-    .map((width) => `${import.meta.env.BASE_URL}${stem}-${width}.webp ${width}w`)
+    .map((width) => \`\${import.meta.env.BASE_URL}\${stem}-\${width}.webp \${width}w\`)
     .join(", ");
 }
