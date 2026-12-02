@@ -150,13 +150,32 @@ async function main() {
 
     if (isRaster && brandingLogoReferences.has(relative)) {
       await normalizeBrandLogo(source, destination);
+      outputBytes += fs.statSync(destination).size;
       converted += 1;
+      continue;
     } else if (isRaster) {
-      await sharp(source, { failOn: "none" })
-        .rotate()
+      const image = sharp(source, { failOn: "none" }).rotate();
+      await image
+        .clone()
         .resize({ width: 2560, height: 2560, fit: "inside", withoutEnlargement: true })
         .webp({ quality: 88, effort: 4, smartSubsample: true })
         .toFile(destination);
+
+      // Generate exact-width responsive variants for cards and project galleries.
+      // The full-size 2560px asset above remains available for backward compatibility.
+      const stem = path.basename(relative, path.extname(relative));
+      const directory = path.dirname(outputRelative);
+      for (const width of [480, 960, 1600]) {
+        const variantRelative = path.join(directory, `${stem}-${width}.webp`);
+        const variantDestination = path.join(outputRoot, variantRelative);
+        fs.mkdirSync(path.dirname(variantDestination), { recursive: true });
+        await image
+          .clone()
+          .resize({ width, withoutEnlargement: false })
+          .webp({ quality: width === 480 ? 78 : 82, effort: 4, smartSubsample: true })
+          .toFile(variantDestination);
+        outputBytes += fs.statSync(variantDestination).size;
+      }
       converted += 1;
     } else {
       fs.copyFileSync(source, destination);
