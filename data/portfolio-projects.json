@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-01T23:36:29.761Z",
+  "updatedAt": "2026-12-02T15:53:23.027Z",
   "projects": [
     {
       "slug": "kuku-nuts",
@@ -522,10 +522,10 @@
         "projects/new-project/1796138423444-8a5f8a05-keyvis1.png"
       ],
       "previewImage": "projects/new-project/1796138423444-8a5f8a05-keyvis1.png",
-      "status": "published",
+      "status": "draft",
       "id": "ac68146a-9bda-469a-963e-c8a2102af9f9",
       "sortOrder": 17,
-      "updatedAt": "2026-12-01T15:23:28.143Z",
+      "updatedAt": "2026-12-02T15:53:23.027Z",
       "createdAt": "2026-12-01T15:23:28.143Z"
     },
     {
