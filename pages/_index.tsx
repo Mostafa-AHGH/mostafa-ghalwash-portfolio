@@ -235,6 +235,12 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
         {sequence.map((image, imageIndex) => (
           <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
             {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
+            {imageIndex === sequence.length - 1 && <div className="keyVisualDetailsOverlay">
+              <span>CAMPAIGN / {project.year}</span>
+              <h3>{project.titleEn}</h3>
+              <p>{project.descriptionEn}</p>
+              <b>EXPLORE CAMPAIGN <ArrowIcon/></b>
+            </div>}
           </div>
         ))}
       </div>
