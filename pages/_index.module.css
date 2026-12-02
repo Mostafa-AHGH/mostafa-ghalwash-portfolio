@@ -1728,3 +1728,10 @@
 @media(prefers-reduced-motion:reduce){
   :global(.keyVisualDetailsSlide){scroll-behavior:auto}
 }
+
+
+/* Desktop-only isolation: mobile swipe UI must never leak into the pinned desktop stage. */
+@media(min-width:901px){
+  :global(.keyVisualSwipeHint),
+  :global(.keyVisualDetailsSlide){display:none!important}
+}
