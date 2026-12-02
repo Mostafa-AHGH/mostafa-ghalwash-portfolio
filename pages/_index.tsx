@@ -123,12 +123,12 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
       </div>)}
     </div>
     <div className="socialMobile">
+      <div className="socialMobileHint"><span>SWIPE LEFT / RIGHT TO EXPLORE</span><span className="socialSwipeArrows"><b>‹</b><b>›</b></span></div>
       <div className="socialMobileRail">
         {projects.map((project, index) => <div className="socialMobileItem" key={project.id}>
           <ShowreelCard project={project} index={index} />
         </div>)}
       </div>
-      <div className="socialMobileHint"><span>SWIPE TO EXPLORE</span><span className="socialSwipeArrows">← DRAG →</span></div>
     </div>
     <div className="socialScrollHint" aria-hidden="true"><span>SCROLL TO EXPLORE</span><i>↓</i></div>
   </div>;
@@ -239,6 +239,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     style={{ height: `calc((100svh - 82px) * ${sequence.length + 1})`, "--key-index": index, "--key-scroll-length": sequence.length + 1 } as React.CSSProperties}
   >
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin" onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
+      <div className="keyVisualSwipeHint" aria-hidden="true"><span>SWIPE LEFT / RIGHT TO VIEW ALL VISUALS</span><i><b>‹</b><b>›</b></i></div>
       <div className="keyVisualSlides">
         {sequence.map((image, imageIndex) => (
           <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
@@ -246,7 +247,6 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
           </div>
         ))}
       </div>
-      <div className="keyVisualSwipeHint" aria-hidden="true"><span>SWIPE TO EXPLORE</span><i>← DRAG →</i></div>
       <div className="keyVisualShade"/>
       <div className="keyVisualDetails">
         <span>CAMPAIGN / {project.year}</span>

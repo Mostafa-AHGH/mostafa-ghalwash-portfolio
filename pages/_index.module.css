@@ -1595,3 +1595,72 @@
   :global(.keyVisualSwipeHint) i{animation:none!important}
   :global(.keyVisualDetails){transition:none!important;opacity:1!important;transform:none!important}
 }
+
+
+/* Highly visible touch navigation cues: placed before each horizontal rail. */
+@media(max-width:650px){
+  :global(.socialMobileHint),
+  :global(.keyVisualSwipeHint){
+    display:flex!important;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    min-height:54px;
+    margin:0 0 12px!important;
+    padding:10px 12px!important;
+    border:1px solid rgba(237,41,41,.48);
+    border-radius:6px;
+    background:linear-gradient(100deg,rgba(237,41,41,.16),rgba(237,41,41,.035));
+    color:#f3f0eb!important;
+    font:800 9px/1.35 var(--font-family-display)!important;
+    letter-spacing:1.05px!important;
+    text-align:left;
+  }
+  :global(.socialMobileHint) .socialSwipeArrows,
+  :global(.keyVisualSwipeHint) i{
+    display:flex!important;
+    align-items:center;
+    gap:7px;
+    flex:0 0 auto;
+    color:#fff!important;
+    font-style:normal;
+    animation:mobileSwipeCue 1.2s ease-in-out infinite;
+  }
+  :global(.socialMobileHint) .socialSwipeArrows b,
+  :global(.keyVisualSwipeHint) i b{
+    display:grid;
+    place-items:center;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    border:1px solid #ed2929;
+    background:#ed2929;
+    color:#fff;
+    font:700 25px/1 Arial,sans-serif;
+  }
+  :global(.keyVisualSwipeHint){margin:0 0 14px!important}
+  :global(.socialScrollHint){
+    display:flex!important;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    margin:18px auto 28px!important;
+    padding:10px 16px;
+    width:max-content;
+    max-width:100%;
+    border:1px solid rgba(237,41,41,.42);
+    border-radius:30px;
+    background:rgba(237,41,41,.09);
+    color:#f3f0eb!important;
+    font:800 9px var(--font-family-display)!important;
+    letter-spacing:1.5px!important;
+  }
+  :global(.socialScrollHint) i{
+    width:30px!important;
+    height:30px!important;
+    border:1px solid #ed2929!important;
+    background:#ed2929;
+    color:#fff!important;
+    font-size:20px!important;
+  }
+}
