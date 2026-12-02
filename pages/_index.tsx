@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { ProjectRecord } from "../app/types";
-import { getPublishedProjects, getAssetUrl } from "../app/data";
+import { getPublishedProjects, getAssetUrl, getResponsiveAssetSrcSet } from "../app/data";
 import siteContent from "../data/site-content.json";
 import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
@@ -61,7 +61,7 @@ function ShowreelCard({ project, index }: { project: ProjectRecord; index: numbe
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="showCardLink" aria-label={"Open " + title} onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
       <div className="showCardMedia">
         <div className="showCardAura" />
-        {preview ? <img src={getAssetUrl(preview)} alt={title + " project artwork"} loading="lazy" decoding="async" fetchPriority="low" onLoad={e => { e.currentTarget.dataset.loaded = "true"; }} onError={e => { e.currentTarget.dataset.error = "true"; }} /> : null}
+        {preview ? <img src={getAssetUrl(preview)} srcSet={getResponsiveAssetSrcSet(preview, [480, 960]) || undefined} sizes="(max-width: 650px) 86vw, (max-width: 1100px) 45vw, 30vw" alt={title + " project artwork"} loading="lazy" decoding="async" fetchPriority="low" onLoad={e => { e.currentTarget.dataset.loaded = "true"; }} onError={e => { e.currentTarget.dataset.error = "true"; }} /> : null}
         <span className="showCardNumber">{String(index + 1).padStart(2, "0")}</span>
         <span className="showCardOpen"><ArrowIcon /></span>
         <span className="showCardHover">EXPLORE PROJECT</span>
@@ -234,7 +234,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
       <div className="keyVisualSlides">
         {sequence.map((image, imageIndex) => (
           <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
-            {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
+            {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} srcSet={getResponsiveAssetSrcSet(image, [960, 1600]) || undefined} sizes="(max-width: 900px) 92vw, 82vw" alt={project.titleEn + " key visual " + (imageIndex + 1)} loading="lazy" fetchPriority="low" decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
           </div>
         ))}
         <div className="keyVisualDetailsSlide" aria-label="Campaign details">
