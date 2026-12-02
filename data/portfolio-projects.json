@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-02T15:53:23.027Z",
+  "updatedAt": "2026-12-02T15:56:48.820Z",
   "projects": [
     {
       "slug": "kuku-nuts",
@@ -617,6 +617,25 @@
       "sortOrder": 21,
       "updatedAt": "2026-12-01T19:13:26.152Z",
       "createdAt": "2026-12-01T19:13:26.152Z"
+    },
+    {
+      "slug": "sara-key",
+      "titleEn": "Sara Fragrances",
+      "titleAr": "سارة للعطور",
+      "descriptionEn": "A creative key visual for SARA Perfumes, built around the concept \"A Treasure Worth the Adventure.\" The design transforms the fragrance into a hidden treasure waiting to be discovered, set against the dramatic landscapes of the Egyptian desert. A parachutist descending into the scene adds a sense of adventure and exploration, while the perfume bottle emerges from the sand as the ultimate reward. The visual combines cinematic storytelling with product-focused composition to create an exciting and memorable brand experience, while highlighting the available installment payment options.",
+      "descriptionAr": "تصميم Key Visual إبداعي لبراند SARA للعطور، قائم على فكرة \"كنز يستحق المغامرة\". جسّد التصميم العطر باعتباره كنزًا يستحق البحث والاكتشاف، وسط أجواء صحراوية تجمع بين الغموض والإثارة. ومن خلال مشهد المظلي الهابط وسط الجبال والرمال، تظهر زجاجة العطر وكأنها الكنز المنشود في نهاية المغامرة. اعتمدت الفكرة على الدمج بين السرد البصري السينمائي وإبراز المنتج، مع توضيح إمكانية التقسيط لتقديم تجربة تجمع بين الفخامة وسهولة الشراء.",
+      "category": "KEY VISUAL",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796226848070-3196dfec-IG-Grid-copy.png"
+      ],
+      "previewImage": "projects/new-project/1796226848070-3196dfec-IG-Grid-copy.png",
+      "status": "published",
+      "id": "427df855-f742-494b-b270-9f188f03cbf2",
+      "sortOrder": 22,
+      "updatedAt": "2026-12-02T15:56:48.820Z",
+      "createdAt": "2026-12-02T15:56:48.820Z"
     }
   ]
 }
