@@ -143,22 +143,13 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   useEffect(() => {
     const node = trackRef.current;
     if (!node) return;
-    // On compact screens the artwork sequence is a native horizontal swipe carousel.
+    // Compact screens use a native horizontal rail; campaign details are its final slide.
     if (window.matchMedia("(max-width: 900px)").matches) {
       node.querySelectorAll<HTMLElement>("[data-visual-layer]").forEach(layer => {
         layer.style.opacity = "1";
         layer.style.transform = "none";
       });
-      const details = node.querySelector<HTMLElement>(".keyVisualDetails");
-      if (!details) return;
-      const detailsObserver = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          details.classList.add("is-visible");
-          detailsObserver.disconnect();
-        }
-      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-      detailsObserver.observe(details);
-      return () => detailsObserver.disconnect();
+      return;
     }
     let phase = 1;
     let frame = 0;
@@ -239,13 +230,21 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     style={{ height: `calc((100svh - 82px) * ${sequence.length + 1})`, "--key-index": index, "--key-scroll-length": sequence.length + 1 } as React.CSSProperties}
   >
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin" onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
-      <div className="keyVisualSwipeHint" aria-hidden="true"><span>SWIPE LEFT / RIGHT TO VIEW ALL VISUALS</span><i><b>‹</b><b>›</b></i></div>
+      <div className="keyVisualSwipeHint" aria-hidden="true"><span>SWIPE LEFT / RIGHT — DETAILS ON LAST SLIDE</span><i><b>‹</b><b>›</b></i></div>
       <div className="keyVisualSlides">
         {sequence.map((image, imageIndex) => (
           <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
             {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
           </div>
         ))}
+        <div className="keyVisualDetailsSlide" aria-label="Campaign details">
+          <div className="keyVisualDetailsContent">
+            <span>CAMPAIGN / {project.year}</span>
+            <h3>{project.titleEn}</h3>
+            <p>{project.descriptionEn}</p>
+            <b>EXPLORE CAMPAIGN <ArrowIcon/></b>
+          </div>
+        </div>
       </div>
       <div className="keyVisualShade"/>
       <div className="keyVisualDetails">
