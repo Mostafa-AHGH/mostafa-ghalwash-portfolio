@@ -1356,3 +1356,93 @@
 /* Touch screens have no hover state: show the portrait in full color and remove the hover-only hint. */
 @media(max-width:900px),(pointer:coarse){.heroPortraitHint{display:none!important}}
 @media(max-width:650px){.heroTitle{font-size:clamp(50px,13.8vw,90px)!important}}
+
+
+/* Compact Key Visual layout: natural-size artwork in normal page flow.
+   Mobile scroll belongs to the document only; no sticky/pinned nested scroll stage. */
+@media(max-width:900px){
+  :global(.keyVisualTrack){
+    height:auto!important;
+    min-height:0;
+    padding:0 16px;
+    margin-bottom:clamp(44px,8vw,68px);
+  }
+  :global(.keyVisualPin){
+    position:relative!important;
+    top:auto!important;
+    display:flex;
+    flex-direction:column;
+    gap:clamp(18px,4vw,26px);
+    height:auto!important;
+    min-height:0;
+    overflow:visible!important;
+    background:transparent;
+  }
+  :global(.keyVisualArtwork){
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex:0 0 auto;
+    width:100%;
+    height:auto!important;
+    min-height:0;
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+    will-change:auto;
+    background:transparent!important;
+  }
+  :global(.keyVisualFrame){
+    display:block;
+    width:fit-content;
+    height:auto;
+    max-width:100%;
+    max-height:none;
+    margin-inline:auto;
+    overflow:hidden;
+  }
+  :global(.keyVisualFrame) img{
+    display:block;
+    width:auto!important;
+    height:auto!important;
+    max-width:100%!important;
+    max-height:none!important;
+    object-fit:contain!important;
+  }
+  :global(.keyVisualShade){display:none!important}
+  :global(.keyVisualDetails){
+    position:relative;
+    inset:auto;
+    max-width:100%;
+    margin:0;
+    padding:18px 0 0;
+    opacity:1!important;
+    transform:none!important;
+    background:none;
+    text-shadow:none;
+    transition:none!important;
+  }
+  :global(.keyVisualDetails) h3{
+    font-size:clamp(30px,8vw,44px);
+    line-height:1;
+    margin:10px 0;
+  }
+  :global(.keyVisualDetails) p{
+    max-width:100%;
+    font-size:12px;
+    line-height:1.7;
+  }
+  :global(.keyVisualDetails) b{
+    margin-top:14px;
+  }
+  :global(.keyVisualCount){
+    position:relative;
+    top:auto;
+    left:auto;
+    display:block;
+    margin-top:12px;
+    color:#f3f0eb;
+  }
+}
