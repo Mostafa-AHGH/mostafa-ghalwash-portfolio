@@ -128,8 +128,9 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
           <ShowreelCard project={project} index={index} />
         </div>)}
       </div>
-      <div className="socialMobileHint"><span>SWIPE TO EXPLORE</span><span>← DRAG →</span></div>
+      <div className="socialMobileHint"><span>SWIPE TO EXPLORE</span><span className="socialSwipeArrows">← DRAG →</span></div>
     </div>
+    <div className="socialScrollHint" aria-hidden="true"><span>SCROLL TO EXPLORE</span><i>↓</i></div>
   </div>;
 }
 
@@ -148,9 +149,16 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
         layer.style.opacity = "1";
         layer.style.transform = "none";
       });
-      node.style.setProperty("--detail-opacity", "1");
-      node.style.setProperty("--detail-y", "0px");
-      return;
+      const details = node.querySelector<HTMLElement>(".keyVisualDetails");
+      if (!details) return;
+      const detailsObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          details.classList.add("is-visible");
+          detailsObserver.disconnect();
+        }
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      detailsObserver.observe(details);
+      return () => detailsObserver.disconnect();
     }
     let phase = 1;
     let frame = 0;
@@ -235,15 +243,10 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
         {sequence.map((image, imageIndex) => (
           <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
             {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
-            {imageIndex === sequence.length - 1 && <div className="keyVisualDetailsOverlay">
-              <span>CAMPAIGN / {project.year}</span>
-              <h3>{project.titleEn}</h3>
-              <p>{project.descriptionEn}</p>
-              <b>EXPLORE CAMPAIGN <ArrowIcon/></b>
-            </div>}
           </div>
         ))}
       </div>
+      <div className="keyVisualSwipeHint" aria-hidden="true"><span>SWIPE TO EXPLORE</span><i>← DRAG →</i></div>
       <div className="keyVisualShade"/>
       <div className="keyVisualDetails">
         <span>CAMPAIGN / {project.year}</span>

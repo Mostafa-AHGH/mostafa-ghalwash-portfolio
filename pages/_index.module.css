@@ -1492,62 +1492,106 @@
 }
 
 
-/* Mobile-only: campaign details are revealed as an overlay on the final horizontal artwork slide. */
+
+
+/* Compact-screen interaction cues and sequential key-visual details. */
+:global(.socialScrollHint){display:none}
 @media(max-width:900px){
-  :global(.keyVisualPin) > :global(.keyVisualDetails){display:none!important}
-  :global(.keyVisualArtwork:last-child){position:relative!important}
-  :global(.keyVisualDetailsOverlay){
-    display:block;
-    position:absolute;
-    z-index:3;
-    left:10px;
-    right:10px;
-    bottom:10px;
-    max-width:none;
-    margin:0;
-    padding:clamp(14px,4vw,22px);
-    color:#f3f0eb;
-    background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.62) 72%,rgba(0,0,0,.28));
-    text-shadow:0 2px 18px rgba(0,0,0,.75);
-    pointer-events:none;
+  :global(.socialMobileHint) .socialSwipeArrows{
+    display:inline-block;
+    animation:mobileSwipeCue 1.35s ease-in-out infinite;
+    transform-origin:center;
   }
-  :global(.keyVisualDetailsOverlay) > span{
-    display:block;
-    font-size:7px;
-    letter-spacing:1.3px;
-    color:rgba(243,240,235,.76);
+  :global(.socialScrollHint){
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin:0 auto 22px;
+    color:#8d837b;
+    font:700 7px var(--font-family-display);
+    letter-spacing:1.7px;
   }
-  :global(.keyVisualDetailsOverlay) h3{
-    font-size:clamp(28px,7.5vw,42px);
-    line-height:.94;
-    letter-spacing:-.04em;
-    margin:8px 0;
+  :global(.socialScrollHint) i{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;
+    height:22px;
+    border:1px solid rgba(237,41,41,.55);
+    border-radius:50%;
+    color:#ed2929;
+    font-size:13px;
+    font-style:normal;
+    animation:mobileScrollCue 1.25s ease-in-out infinite;
   }
-  :global(.keyVisualDetailsOverlay) p{
+  :global(.keyVisualSwipeHint){
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:9px 4px 0;
+    padding:0 0 12px;
+    color:#817970;
+    font:700 7px var(--font-family-display);
+    letter-spacing:1.5px;
+  }
+  :global(.keyVisualSwipeHint) i{
+    color:#ed2929;
+    font-style:normal;
+    animation:mobileSwipeCue 1.35s ease-in-out infinite;
+  }
+  :global(.keyVisualDetails){
+    position:relative!important;
+    inset:auto!important;
+    display:block!important;
+    max-width:none!important;
+    margin:clamp(30px,7vw,48px) 4px 24px!important;
+    padding:22px 0 0!important;
+    border-top:1px solid rgba(243,240,235,.16);
+    opacity:0!important;
+    transform:translateY(22px)!important;
+    transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)!important;
+    pointer-events:auto!important;
+  }
+  :global(.keyVisualDetails.is-visible){
+    opacity:1!important;
+    transform:translateY(0)!important;
+  }
+  :global(.keyVisualDetails) h3{
+    font-size:clamp(32px,8vw,48px);
+    line-height:.95;
+    margin:10px 0;
+  }
+  :global(.keyVisualDetails) p{
     max-width:100%;
-    margin:0;
-    font-size:10px;
-    line-height:1.5;
+    font-size:11px;
+    line-height:1.65;
     display:-webkit-box;
     -webkit-line-clamp:3;
     -webkit-box-orient:vertical;
     overflow:hidden;
   }
-  :global(.keyVisualDetailsOverlay) b{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    margin-top:10px;
-    padding:10px 13px;
-    background:#ed2929;
-    color:#fff;
-    font-size:8px;
-    letter-spacing:1px;
-  }
-  :global(.keyVisualDetailsOverlay) b svg{width:12px;height:12px}
+  :global(.keyVisualDetails) b{margin-top:10px}
+}
+@media(min-width:651px) and (max-width:900px){
+  :global(.socialScrollHint){margin-top:12px}
 }
 @media(max-width:650px){
-  :global(.keyVisualDetailsOverlay){left:7px;right:7px;bottom:7px;padding:12px}
-  :global(.keyVisualDetailsOverlay) h3{font-size:clamp(26px,7vw,36px)}
-  :global(.keyVisualDetailsOverlay) p{font-size:9px;-webkit-line-clamp:2}
+  :global(.socialScrollHint){display:none}
+  :global(.keyVisualSwipeHint){margin-left:4px;margin-right:4px}
+  :global(.keyVisualDetails){margin-top:30px!important}
+}
+@keyframes mobileSwipeCue{
+  0%,100%{transform:translateX(0);opacity:.65}
+  50%{transform:translateX(7px);opacity:1}
+}
+@keyframes mobileScrollCue{
+  0%,100%{transform:translateY(-2px);opacity:.65}
+  50%{transform:translateY(4px);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  :global(.socialMobileHint) .socialSwipeArrows,
+  :global(.socialScrollHint) i,
+  :global(.keyVisualSwipeHint) i{animation:none!important}
+  :global(.keyVisualDetails){transition:none!important;opacity:1!important;transform:none!important}
 }
