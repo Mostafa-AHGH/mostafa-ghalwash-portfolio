@@ -1,6 +1,6 @@
 {
   "exportedFrom": "GitHub Portfolio Dashboard",
-  "updatedAt": "2026-12-02T15:56:48.820Z",
+  "updatedAt": "2026-12-02T15:56:55.308Z",
   "projects": [
     {
       "slug": "kuku-nuts",
@@ -449,6 +449,25 @@
       "createdAt": "2026-11-30T23:50:44.769Z"
     },
     {
+      "slug": "sara-key",
+      "titleEn": "Sara Fragrances",
+      "titleAr": "سارة للعطور",
+      "descriptionEn": "A creative key visual for SARA Perfumes, built around the concept \"A Treasure Worth the Adventure.\" The design transforms the fragrance into a hidden treasure waiting to be discovered, set against the dramatic landscapes of the Egyptian desert. A parachutist descending into the scene adds a sense of adventure and exploration, while the perfume bottle emerges from the sand as the ultimate reward. The visual combines cinematic storytelling with product-focused composition to create an exciting and memorable brand experience, while highlighting the available installment payment options.",
+      "descriptionAr": "تصميم Key Visual إبداعي لبراند SARA للعطور، قائم على فكرة \"كنز يستحق المغامرة\". جسّد التصميم العطر باعتباره كنزًا يستحق البحث والاكتشاف، وسط أجواء صحراوية تجمع بين الغموض والإثارة. ومن خلال مشهد المظلي الهابط وسط الجبال والرمال، تظهر زجاجة العطر وكأنها الكنز المنشود في نهاية المغامرة. اعتمدت الفكرة على الدمج بين السرد البصري السينمائي وإبراز المنتج، مع توضيح إمكانية التقسيط لتقديم تجربة تجمع بين الفخامة وسهولة الشراء.",
+      "category": "KEY VISUAL",
+      "year": 2026,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796226848070-3196dfec-IG-Grid-copy.png"
+      ],
+      "previewImage": "projects/new-project/1796226848070-3196dfec-IG-Grid-copy.png",
+      "status": "published",
+      "id": "427df855-f742-494b-b270-9f188f03cbf2",
+      "sortOrder": 14,
+      "updatedAt": "2026-12-02T15:56:48.820Z",
+      "createdAt": "2026-12-02T15:56:48.820Z"
+    },
+    {
       "slug": "nissan-patrol",
       "titleEn": "Nissan Patrol - Unofficial",
       "titleAr": "نيسان باترول - غير رسمي",
@@ -465,7 +484,7 @@
       "previewImage": "projects/new-project/1796136587311-d016aa74-patrol-key2.jpg",
       "status": "published",
       "id": "84bb6edf-69aa-483f-9746-bf074df76635",
-      "sortOrder": 14,
+      "sortOrder": 15,
       "updatedAt": "2026-12-01T14:55:20.174Z",
       "createdAt": "2026-12-01T14:55:20.174Z"
     },
@@ -486,28 +505,9 @@
       "previewImage": "projects/new-project/1796084404800-de6a32af-1.webp",
       "status": "published",
       "id": "26dce6a7-62b3-446a-9993-3f79a1138a03",
-      "sortOrder": 15,
+      "sortOrder": 16,
       "updatedAt": "2026-12-01T14:35:40.027Z",
       "createdAt": "2026-12-01T00:24:54.189Z"
-    },
-    {
-      "slug": "ing-key",
-      "titleEn": "ING - الإبداع المصري",
-      "titleAr": "ING - الإبداع المصري",
-      "descriptionEn": "An advertising Key Visual for ING Marketing, created to communicate the company's move into the Saudi market and its expansion into a new business landscape. The visual concept focuses on highlighting this step forward and the company's ambition to establish its presence in a new market through a design that reflects confidence, ambition, and the brand's marketing identity.",
-      "descriptionAr": "تصميم إعلاني (Key Visual) لشركة ING للتسويق، يهدف إلى الإعلان عن توجه الشركة لدخول السوق السعودي والتوسع في تقديم خدماتها التسويقية داخله. ركزت في الفكرة البصرية على إبراز خطوة التوسع وطموح الشركة في الوصول إلى سوق جديد، من خلال تصميم يعكس الثقة والحضور والطابع التسويقي للبراند.",
-      "category": "KEY VISUAL",
-      "year": 2025,
-      "services": "",
-      "gallery": [
-        "projects/new-project/1796138029947-6d5868cf-bill1-copy.jpg"
-      ],
-      "previewImage": "projects/new-project/1796138029947-6d5868cf-bill1-copy.jpg",
-      "status": "published",
-      "id": "1debcd48-0171-461d-87a3-e2d6c7c341d3",
-      "sortOrder": 16,
-      "updatedAt": "2026-12-01T15:19:29.677Z",
-      "createdAt": "2026-12-01T15:19:29.677Z"
     },
     {
       "slug": "gasser-key",
@@ -529,6 +529,25 @@
       "createdAt": "2026-12-01T15:23:28.143Z"
     },
     {
+      "slug": "ing-key",
+      "titleEn": "ING - الإبداع المصري",
+      "titleAr": "ING - الإبداع المصري",
+      "descriptionEn": "An advertising Key Visual for ING Marketing, created to communicate the company's move into the Saudi market and its expansion into a new business landscape. The visual concept focuses on highlighting this step forward and the company's ambition to establish its presence in a new market through a design that reflects confidence, ambition, and the brand's marketing identity.",
+      "descriptionAr": "تصميم إعلاني (Key Visual) لشركة ING للتسويق، يهدف إلى الإعلان عن توجه الشركة لدخول السوق السعودي والتوسع في تقديم خدماتها التسويقية داخله. ركزت في الفكرة البصرية على إبراز خطوة التوسع وطموح الشركة في الوصول إلى سوق جديد، من خلال تصميم يعكس الثقة والحضور والطابع التسويقي للبراند.",
+      "category": "KEY VISUAL",
+      "year": 2025,
+      "services": "",
+      "gallery": [
+        "projects/new-project/1796138029947-6d5868cf-bill1-copy.jpg"
+      ],
+      "previewImage": "projects/new-project/1796138029947-6d5868cf-bill1-copy.jpg",
+      "status": "published",
+      "id": "1debcd48-0171-461d-87a3-e2d6c7c341d3",
+      "sortOrder": 18,
+      "updatedAt": "2026-12-01T15:19:29.677Z",
+      "createdAt": "2026-12-01T15:19:29.677Z"
+    },
+    {
       "slug": "kuku-key",
       "titleEn": "Kuku Nuts - قهوة شوكولاته ومكسرات",
       "titleAr": "Kuku Nuts - قهوة شوكولاته ومكسرات",
@@ -545,29 +564,9 @@
       "previewImage": "projects/new-project/1796138805771-e6b6e20a-3.jpg",
       "status": "published",
       "id": "dff51b58-aebd-4b99-9705-013a9ed40b13",
-      "sortOrder": 18,
+      "sortOrder": 19,
       "updatedAt": "2026-12-01T15:29:55.837Z",
       "createdAt": "2026-12-01T15:29:55.837Z"
-    },
-    {
-      "slug": "smas-key",
-      "titleEn": "Mr Smash - keys",
-      "titleAr": "",
-      "descriptionEn": "A creative key visual project for Smash, built around playful concepts and unexpected visual storytelling. The campaign uses humor, relatable everyday situations, and clever visual metaphors to turn burger cravings into engaging ideas. From comforting someone whose message went unanswered to using a burger as irresistible bait in a clever trap, each visual delivers a fun twist that captures attention and reinforces Smash's personality as a brand that's simply too hard to resist.",
-      "descriptionAr": "",
-      "category": "KEY VISUAL",
-      "year": 2026,
-      "services": "",
-      "gallery": [
-        "projects/new-project/1796149602685-b39f8832-1.jpg",
-        "projects/new-project/1796149610505-ed43fd76-2.jpg"
-      ],
-      "previewImage": "projects/new-project/1796149610505-ed43fd76-2.jpg",
-      "status": "published",
-      "id": "0a4ffdba-8240-4df4-800a-f6880921d26d",
-      "sortOrder": 19,
-      "updatedAt": "2026-12-01T18:38:04.607Z",
-      "createdAt": "2026-12-01T18:27:31.056Z"
     },
     {
       "slug": "slice-pizza",
@@ -619,23 +618,24 @@
       "createdAt": "2026-12-01T19:13:26.152Z"
     },
     {
-      "slug": "sara-key",
-      "titleEn": "Sara Fragrances",
-      "titleAr": "سارة للعطور",
-      "descriptionEn": "A creative key visual for SARA Perfumes, built around the concept \"A Treasure Worth the Adventure.\" The design transforms the fragrance into a hidden treasure waiting to be discovered, set against the dramatic landscapes of the Egyptian desert. A parachutist descending into the scene adds a sense of adventure and exploration, while the perfume bottle emerges from the sand as the ultimate reward. The visual combines cinematic storytelling with product-focused composition to create an exciting and memorable brand experience, while highlighting the available installment payment options.",
-      "descriptionAr": "تصميم Key Visual إبداعي لبراند SARA للعطور، قائم على فكرة \"كنز يستحق المغامرة\". جسّد التصميم العطر باعتباره كنزًا يستحق البحث والاكتشاف، وسط أجواء صحراوية تجمع بين الغموض والإثارة. ومن خلال مشهد المظلي الهابط وسط الجبال والرمال، تظهر زجاجة العطر وكأنها الكنز المنشود في نهاية المغامرة. اعتمدت الفكرة على الدمج بين السرد البصري السينمائي وإبراز المنتج، مع توضيح إمكانية التقسيط لتقديم تجربة تجمع بين الفخامة وسهولة الشراء.",
+      "slug": "smas-key",
+      "titleEn": "Mr Smash - keys",
+      "titleAr": "",
+      "descriptionEn": "A creative key visual project for Smash, built around playful concepts and unexpected visual storytelling. The campaign uses humor, relatable everyday situations, and clever visual metaphors to turn burger cravings into engaging ideas. From comforting someone whose message went unanswered to using a burger as irresistible bait in a clever trap, each visual delivers a fun twist that captures attention and reinforces Smash's personality as a brand that's simply too hard to resist.",
+      "descriptionAr": "",
       "category": "KEY VISUAL",
       "year": 2026,
       "services": "",
       "gallery": [
-        "projects/new-project/1796226848070-3196dfec-IG-Grid-copy.png"
+        "projects/new-project/1796149602685-b39f8832-1.jpg",
+        "projects/new-project/1796149610505-ed43fd76-2.jpg"
       ],
-      "previewImage": "projects/new-project/1796226848070-3196dfec-IG-Grid-copy.png",
+      "previewImage": "projects/new-project/1796149610505-ed43fd76-2.jpg",
       "status": "published",
-      "id": "427df855-f742-494b-b270-9f188f03cbf2",
+      "id": "0a4ffdba-8240-4df4-800a-f6880921d26d",
       "sortOrder": 22,
-      "updatedAt": "2026-12-02T15:56:48.820Z",
-      "createdAt": "2026-12-02T15:56:48.820Z"
+      "updatedAt": "2026-12-01T18:38:04.607Z",
+      "createdAt": "2026-12-01T18:27:31.056Z"
     }
   ]
 }
