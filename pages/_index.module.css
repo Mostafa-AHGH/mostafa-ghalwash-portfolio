@@ -773,7 +773,7 @@
 .heroPortraitOrbit b{
   position:absolute;right:8%;top:13%;display:grid;place-items:center;width:35px;height:35px;
   border:1px solid rgba(237,41,41,.65);border-radius:50%;background:#090909;
-  color:var(--red);font:400 18px serif;animation:heroSpark 3s ease-in-out infinite;
+  color:var(--red);animation:heroSpark 3s ease-in-out infinite;
 }
 .heroPortraitIndex{
   position:absolute;z-index:2;left:2%;top:9%;
@@ -1347,3 +1347,7 @@
 .cvUploadStatus{max-width:55%;color:#9d968e;font:600 8px var(--font-family-display);letter-spacing:.6px;overflow-wrap:anywhere}
 .cvUploadStatus code{color:#ed2929}
 @media(max-width:650px){.cvUploadRow{align-items:flex-start;flex-direction:column}.cvUploadStatus{max-width:100%}}
+
+.heroPortraitOrbit b svg{display:block;width:17px;height:17px}
+.aboutLabel b svg{display:block;width:1em;height:1em}
+@media(max-width:900px),(pointer:coarse){:global(.keyVisualTrack){height:calc(100svh * var(--key-scroll-length, 2))!important}}

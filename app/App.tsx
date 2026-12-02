@@ -57,7 +57,7 @@ function RouteLoading({ modal = false }: { modal?: boolean }) {
         letterSpacing: "2px",
       }}
     >
-      <span style={{ color: "#ed2929", fontSize: 24 }}>✳</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ed2929" strokeWidth="1.7" strokeLinecap="round"><path d="M12 1.5v6M12 16.5v6M1.5 12h6M16.5 12h6M4.6 4.6l4.2 4.2m6.4 6.4 4.2 4.2m0-14.8-4.2 4.2m-6.4 6.4-4.2 4.2"/></svg>
       <span>OPENING PROJECT</span>
     </div>
   );

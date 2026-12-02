@@ -188,12 +188,29 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
         wheelUnlockTimer = undefined;
       }, 520);
     };
+    const onScroll = () => {
+      if (!window.matchMedia("(max-width:900px), (pointer:coarse)").matches) return;
+      const rect = node.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+      const distance = Math.max(1, node.offsetHeight - window.innerHeight);
+      const progress = clamp(-rect.top / distance);
+      const nextPhase = 1 + progress * sequence.length;
+      if (Math.abs(nextPhase - phase) > .005) {
+        phase = nextPhase;
+        scheduleRender();
+      }
+    };
     render();
     node.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       if (wheelUnlockTimer !== undefined) window.clearTimeout(wheelUnlockTimer);
       node.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [sequence.length]);
 
@@ -201,7 +218,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     ref={trackRef}
     className="keyVisualTrack"
     data-keyvisual
-    style={{ height: "calc(100svh - 82px)", "--key-index": index } as React.CSSProperties}
+    style={{ height: "calc(100svh - 82px)", "--key-index": index, "--key-scroll-length": sequence.length + 1 } as React.CSSProperties}
   >
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin" onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
       {sequence.map((image, imageIndex) => (
@@ -514,7 +531,7 @@ export default function HomePage() {
 
         <div className={styles.heroPortrait}>
           <div className={styles.heroPortraitOrbit} aria-hidden="true">
-            <i /><i /><i /><b>✳</b>
+            <i /><i /><i /><b><SparkIcon /></b>
           </div>
           <div className={styles.heroPortraitGlow} />
           <span className={styles.heroPortraitIndex} aria-hidden="true">01</span>
@@ -568,7 +585,7 @@ export default function HomePage() {
 
     <section className={styles.about} id="about">
       <span className={styles.sectionNumber} aria-hidden="true">05</span>
-      <div className={styles.aboutLabel} data-reveal><span>05 / {copy.about}</span><b>✳</b></div>
+      <div className={styles.aboutLabel} data-reveal><span>05 / {copy.about}</span><b><SparkIcon /></b></div>
       <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>03<span>+</span></strong><small>{copy.years}</small></div><div><strong>35<span>+</span></strong><small>{copy.projects}</small></div></div></div></div>
     </section>
 

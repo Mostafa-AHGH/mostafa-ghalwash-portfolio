@@ -73,6 +73,8 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
     <div className={styles.galleryHeading}><span>SELECTED VISUALS</span><span>{String(gallery.length).padStart(2,"0")} FRAMES</span></div>
     {gallery.length > 0
       ? <div className={styles.galleryCarousel}>
+        <span className={`${styles.gallerySpark} ${styles.gallerySparkPrimary}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 1.5 14.5 9.5 22.5 12 14.5 14.5 12 22.5 9.5 14.5 1.5 12 9.5 9.5 12 1.5Z"/></svg></span>
+        <span className={`${styles.gallerySpark} ${styles.gallerySparkSecondary}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 14 9.5 22 12 14 14 12 22 10 14 2 12 10 9.5 12 2Z"/></svg></span>
         <Swiper
           className={styles.gallerySwiper}
           modules={[EffectCoverflow, Keyboard, Mousewheel, A11y]}
