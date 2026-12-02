@@ -1358,78 +1358,103 @@
 @media(max-width:650px){.heroTitle{font-size:clamp(50px,13.8vw,90px)!important}}
 
 
-/* Compact Key Visuals: one native page scroll drives the pinned visual sequence.
-   There is no nested scroll area and no wheel/touch preventDefault on compact screens. */
+/* Compact Key Visuals: artwork-sized slides in a native horizontal swipe rail. */
 @media(max-width:900px){
   :global(.keyVisualTrack){
-    height:calc((100svh - 82px) * var(--key-scroll-length, 2))!important;
-    min-height:0;
+    height:auto!important;
+    min-height:0!important;
     padding:0 16px;
-    margin-bottom:0;
+    margin:0 0 34px;
     position:relative;
   }
   :global(.keyVisualPin){
-    position:sticky!important;
-    top:74px!important;
-    display:block!important;
-    height:calc(100svh - 90px)!important;
-    min-height:0;
-    overflow:hidden!important;
-    background:#111!important;
+    position:relative!important;
+    top:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    padding:0;
+    background:transparent!important;
     transform:none!important;
-    box-shadow:0 18px 55px rgba(0,0,0,.32);
-    isolation:isolate;
+    box-shadow:none!important;
+    isolation:auto;
   }
-  :global(.keyVisualArtwork){
-    position:absolute!important;
-    inset:0!important;
-    display:grid!important;
-    place-items:center!important;
+  :global(.keyVisualSlides){
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center;
+    gap:12px;
     width:100%;
-    height:100%!important;
-    min-height:0;
-    opacity:1;
-    background:radial-gradient(ellipse at 50% 45%,#26211e,#090909 72%)!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    overscroll-behavior-x:contain;
+    overscroll-behavior-y:auto;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    touch-action:pan-x pan-y;
+    padding:0 0 8px;
+  }
+  :global(.keyVisualSlides)::-webkit-scrollbar{display:none}
+  :global(.keyVisualArtwork){
+    position:relative!important;
+    inset:auto!important;
+    flex:0 0 100%!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    opacity:1!important;
+    transform:none!important;
+    background:transparent!important;
     transition:none!important;
-    will-change:transform;
+    scroll-snap-align:center;
+    scroll-snap-stop:always;
   }
   :global(.keyVisualFrame){
-    display:grid!important;
-    place-items:center;
-    width:100%;
-    height:100%;
-    max-width:100%;
-    max-height:100%;
-    margin:0;
+    position:relative!important;
+    display:inline-block!important;
+    flex:0 1 auto;
+    width:fit-content!important;
+    height:fit-content!important;
+    max-width:100%!important;
+    max-height:none!important;
+    margin:0 auto;
     overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:7px;
+    background:transparent;
+    box-shadow:0 14px 38px rgba(0,0,0,.28);
   }
   :global(.keyVisualFrame) img{
-    display:block;
-    width:100%!important;
-    height:100%!important;
-    max-width:100%!important;
-    max-height:100%!important;
-    object-fit:contain!important;
-    padding:clamp(10px,3vw,22px);
-  }
-  :global(.keyVisualShade){
     display:block!important;
-    position:absolute;
-    inset:0;
-    background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 62%);
-    pointer-events:none;
+    width:auto!important;
+    height:auto!important;
+    max-width:calc(100vw - 64px)!important;
+    max-height:calc(100svh - 230px)!important;
+    object-fit:contain!important;
+    object-position:center;
+    padding:0!important;
   }
+  :global(.keyVisualShade){display:none!important}
   :global(.keyVisualDetails){
-    position:absolute!important;
-    left:20px!important;
-    right:20px;
-    bottom:28px!important;
+    position:relative!important;
+    inset:auto!important;
     max-width:none!important;
-    margin:0;
-    padding:0;
-    opacity:var(--detail-opacity,0)!important;
-    transform:translateY(var(--detail-y,22px))!important;
-    transition:opacity .2s linear,transform .2s linear!important;
+    margin:18px 4px 0!important;
+    padding:0!important;
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
     pointer-events:none;
   }
   :global(.keyVisualDetails) h3{
@@ -1448,9 +1473,20 @@
   }
   :global(.keyVisualDetails) b{margin-top:10px}
   :global(.keyVisualCount){
-    position:absolute;
-    top:18px;
-    left:18px;
+    position:relative!important;
+    top:auto!important;
+    left:auto!important;
+    display:block;
+    margin:0 4px 12px;
     font-size:7px;
+    order:-1;
+  }
+}
+@media(max-width:650px){
+  :global(.keyVisualTrack){padding:0 12px}
+  :global(.keyVisualSlides){gap:8px}
+  :global(.keyVisualFrame) img{
+    max-width:calc(100vw - 48px)!important;
+    max-height:calc(100svh - 210px)!important;
   }
 }

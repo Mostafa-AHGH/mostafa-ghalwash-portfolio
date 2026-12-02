@@ -142,6 +142,16 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   useEffect(() => {
     const node = trackRef.current;
     if (!node) return;
+    // On compact screens the artwork sequence is a native horizontal swipe carousel.
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      node.querySelectorAll<HTMLElement>("[data-visual-layer]").forEach(layer => {
+        layer.style.opacity = "1";
+        layer.style.transform = "none";
+      });
+      node.style.setProperty("--detail-opacity", "1");
+      node.style.setProperty("--detail-y", "0px");
+      return;
+    }
     let phase = 1;
     let frame = 0;
     let wheelLocked = false;
@@ -221,11 +231,13 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     style={{ height: `calc((100svh - 82px) * ${sequence.length + 1})`, "--key-index": index, "--key-scroll-length": sequence.length + 1 } as React.CSSProperties}
   >
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin" onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
-      {sequence.map((image, imageIndex) => (
-        <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
-          {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
-        </div>
-      ))}
+      <div className="keyVisualSlides">
+        {sequence.map((image, imageIndex) => (
+          <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
+            {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
+          </div>
+        ))}
+      </div>
       <div className="keyVisualShade"/>
       <div className="keyVisualDetails">
         <span>CAMPAIGN / {project.year}</span>
