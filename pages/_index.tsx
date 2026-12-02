@@ -607,7 +607,7 @@ export default function HomePage() {
       </div>}
       <div className={styles.footerBottom}><a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>{copy.copyright}</span><span>{copy.footer}</span></div>
     </footer>
-    <a className={`${styles.firstProjectButton} ${showFirstProjectButton ? styles.firstProjectButtonVisible : ""}`} href="#social-media" aria-label="Go to the first project" title="Go to the first project" aria-hidden={!showFirstProjectButton} tabIndex={showFirstProjectButton ? 0 : -1}>
+    <a className={`${styles.firstProjectButton} ${showFirstProjectButton ? styles.firstProjectButtonVisible : ""}`} href="#top" aria-label="Back to top" title="Back to top" aria-hidden={!showFirstProjectButton} tabIndex={showFirstProjectButton ? 0 : -1}>
       <ArrowIcon direction="up" />
     </a>
   </main>;
