@@ -227,7 +227,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     ref={trackRef}
     className="keyVisualTrack"
     data-keyvisual
-    style={{ height: "calc(100svh + 180px)", "--key-index": index, "--key-scroll-length": sequence.length + 1 } as React.CSSProperties}
+    style={{ height: "calc(100svh + 48px)", "--key-index": index, "--key-scroll-length": sequence.length + 1 } as React.CSSProperties}
   >
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin" onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
       <div className="keyVisualSwipeHint" aria-hidden="true"><span>SWIPE LEFT / RIGHT — DETAILS ON LAST SLIDE</span><i><b>‹</b><b>›</b></i></div>

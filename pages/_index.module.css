@@ -1739,8 +1739,8 @@
 
 /* Desktop-only spacing refinement. Compact layouts keep their existing spacing. */
 @media(min-width:901px){
-  :global(.keyVisualSection){padding-bottom:2vh}
-  :global(.keyVisualTrack){margin-bottom:clamp(26px,3.2vh,44px)!important}
+  :global(.keyVisualSection){padding-bottom:0}
+  :global(.keyVisualTrack){margin-bottom:clamp(10px,1.2vh,16px)!important}
   :global(.brandingSection){padding-bottom:42px}
   :global(.brandingLogoCarousel){padding-bottom:20px}
 }
