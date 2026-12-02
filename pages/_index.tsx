@@ -142,16 +142,6 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   useEffect(() => {
     const node = trackRef.current;
     if (!node) return;
-    // Compact layouts use natural document flow; no scroll-driven slide controller.
-    if (window.matchMedia("(max-width: 900px)").matches) {
-      node.querySelectorAll<HTMLElement>("[data-visual-layer]").forEach(layer => {
-        layer.style.opacity = "1";
-        layer.style.transform = "none";
-      });
-      node.style.setProperty("--detail-opacity", "1");
-      node.style.setProperty("--detail-y", "0px");
-      return;
-    }
     let phase = 1;
     let frame = 0;
     let wheelLocked = false;
@@ -228,7 +218,7 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
     ref={trackRef}
     className="keyVisualTrack"
     data-keyvisual
-    style={{ height: "calc(100svh - 82px)", "--key-index": index, "--key-scroll-length": sequence.length + 1 } as React.CSSProperties}
+    style={{ height: `calc((100svh - 82px) * ${sequence.length + 1})`, "--key-index": index, "--key-scroll-length": sequence.length + 1 } as React.CSSProperties}
   >
     <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin" onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
       {sequence.map((image, imageIndex) => (
