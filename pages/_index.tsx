@@ -369,7 +369,7 @@ function CursorColorPortrait({ src }: { src: string }) {
       const dx = (width - dw) / 2;
       const dy = (height - dh) / 2;
       ctx.clearRect(0, 0, width, height);
-      ctx.filter = "grayscale(1) blur(5px) contrast(1.08) brightness(.94)";
+      ctx.filter = window.matchMedia("(hover: none), (pointer: coarse)").matches ? "none" : "grayscale(1) blur(5px) contrast(1.08) brightness(.94)";
       ctx.drawImage(photo, dx, dy, dw, dh);
       ctx.filter = "none";
       if (active) {
