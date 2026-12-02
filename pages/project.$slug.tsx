@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, EffectCoverflow, Keyboard, Mousewheel } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
-import { getPublishedProjects, getAssetUrl } from "../app/data";
+import { getPublishedProjects, getAssetUrl, getResponsiveAssetSrcSet } from "../app/data";
 import styles from "./project.$slug.module.css";
 
 export default function ProjectPage({ modal = false }: { modal?: boolean }) {
@@ -108,6 +108,8 @@ export default function ProjectPage({ modal = false }: { modal?: boolean }) {
                 <img
                   className={styles.galleryImage}
                   src={getAssetUrl(src)}
+                  srcSet={getResponsiveAssetSrcSet(src, [960, 1600]) || undefined}
+                  sizes="(max-width: 900px) 94vw, 88vw"
                   alt={(project?.titleEn ?? "Project") + " — visual " + (index + 1)}
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "low"}
