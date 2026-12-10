@@ -5,6 +5,7 @@ import { getPublishedProjects, getAssetUrl, getResponsiveAssetSrcSet } from "../
 import siteContent from "../data/site-content.json";
 import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
+import IncomingCall from "./IncomingCall";
 
 function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" | "up" }) {
   const paths = {
@@ -647,5 +648,6 @@ export default function HomePage() {
     <a className={`${styles.firstProjectButton} ${showFirstProjectButton ? styles.firstProjectButtonVisible : ""}`} href="#top" aria-label="Back to top" title="Back to top" aria-hidden={!showFirstProjectButton} tabIndex={showFirstProjectButton ? 0 : -1}>
       <ArrowIcon direction="up" />
     </a>
+    <IncomingCall avatarSrc={getAssetUrl("hero/hero-pic.jpg")} />
   </main>;
 }
