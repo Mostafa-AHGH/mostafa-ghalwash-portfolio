@@ -5,7 +5,7 @@ import { getPublishedProjects, getAssetUrl } from "../app/data";
 import siteContent from "../data/site-content.json";
 import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
-import { attachHeroPointerMotion, attachHeroScrollMotion, attachMagneticInteractions } from "../app/motion";
+import { attachHeroPointerMotion, attachHeroScrollMotion, attachMagneticInteractions, attachShowcasePointerMotion } from "../app/motion";
 
 function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" | "up" }) {
   const paths = {
@@ -113,50 +113,6 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
-  }, [projects.length]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const supportsTilt = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    if (!root || !supportsTilt.matches) return;
-
-    const cards = Array.from(root.querySelectorAll<HTMLElement>(".socialDesktop .showCardLink"));
-    const cleanups: Array<() => void> = [];
-
-    cards.forEach(link => {
-      const media = link.querySelector<HTMLElement>(".showCardMedia");
-      if (!media) return;
-
-      const onPointerMove = (event: PointerEvent) => {
-        const rect = media.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-        media.style.setProperty("--social-tilt-x", `${((x - .5) * 5).toFixed(2)}deg`);
-        media.style.setProperty("--social-tilt-y", `${((.5 - y) * 5).toFixed(2)}deg`);
-        media.style.setProperty("--social-pointer-x", `${(x * 100).toFixed(1)}%`);
-        media.style.setProperty("--social-pointer-y", `${(y * 100).toFixed(1)}%`);
-      };
-
-      const reset = () => {
-        media.style.removeProperty("--social-tilt-x");
-        media.style.removeProperty("--social-tilt-y");
-        media.style.removeProperty("--social-pointer-x");
-        media.style.removeProperty("--social-pointer-y");
-      };
-
-      link.addEventListener("pointermove", onPointerMove, { passive: true });
-      link.addEventListener("pointerleave", reset);
-      link.addEventListener("blur", reset);
-      cleanups.push(() => {
-        link.removeEventListener("pointermove", onPointerMove);
-        link.removeEventListener("pointerleave", reset);
-        link.removeEventListener("blur", reset);
-        reset();
-      });
-    });
-
-    return () => cleanups.forEach(cleanup => cleanup());
   }, [projects.length]);
 
   return <div ref={rootRef} className="socialShowcase">
@@ -497,7 +453,7 @@ function CursorColorPortrait({ src }: { src: string }) {
     };
   }, [src]);
 
-  return <canvas ref={canvasRef} className={styles.heroPortraitImage} role="img" aria-label="Mostafa Ghalwash" />;
+  return <canvas ref={canvasRef} className={styles.heroPortraitImage} data-hero-parallax role="img" aria-label="Mostafa Ghalwash" />;
 }
 
 export default function HomePage() {
@@ -527,10 +483,12 @@ export default function HomePage() {
     const detachMagnetic = attachMagneticInteractions(root);
     const detachHeroPointer = attachHeroPointerMotion(root);
     const detachScrollMotion = attachHeroScrollMotion(root);
+    const detachShowcasePointer = attachShowcasePointerMotion(root);
     return () => {
       detachMagnetic();
       detachHeroPointer();
       detachScrollMotion();
+      detachShowcasePointer();
     };
   }, []);
 
@@ -602,6 +560,7 @@ export default function HomePage() {
 
     <section className={styles.hero} id="top">
       <div className={styles.heroStage}>
+        <div className={styles.heroDisc} data-hero-disc aria-hidden="true"><span /></div>
         <div className={styles.heroMeta}>
           <span>{copy.metaYear}</span>
           <span>{copy.metaRole}</span>
