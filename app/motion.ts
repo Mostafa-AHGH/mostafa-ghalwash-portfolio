@@ -70,8 +70,8 @@ export function attachHeroScrollMotion(root: HTMLElement): () => void {
         const pins = Array.from(root.querySelectorAll<HTMLElement>(".keyVisualTrack .keyVisualPin"));
         pins.forEach((pin) => {
           gsap.fromTo(pin,
-            { autoAlpha: 0.72, y: 42, scale: 0.975 },
-            { autoAlpha: 1, y: 0, scale: 1, ease: "none",
+            { autoAlpha: 0.72, clipPath: "inset(8% 7% round 14px)" },
+            { autoAlpha: 1, clipPath: "inset(0% 0% round 0px)", ease: "none",
               scrollTrigger: { trigger: pin.parentElement ?? pin, start: "top 88%", end: "top 32%", scrub: 0.8, invalidateOnRefresh: true } }
           );
         });
