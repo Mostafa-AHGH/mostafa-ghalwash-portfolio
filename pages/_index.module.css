@@ -1752,3 +1752,49 @@
     padding-bottom:30px;
   }
 }
+
+
+/* Isolated pointer-driven motion layer: affects only explicitly opted-in actions. */
+:global([data-magnetic]){
+  transition:translate .32s cubic-bezier(.2,.7,.2,1);
+  will-change:translate;
+}
+@media (hover:hover) and (pointer:fine){
+  :global([data-magnetic]:hover){
+    transition-duration:.08s;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :global([data-magnetic]){
+    translate:none!important;
+    transition:none!important;
+    will-change:auto;
+  }
+}
+
+
+/* Hero pointer parallax uses the independent CSS translate property, leaving layout and GSAP transforms intact. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .heroPortraitOrbit,.heroPortraitGlow{will-change:translate}
+}
+@media (prefers-reduced-motion:reduce){
+  .heroPortraitOrbit,.heroPortraitGlow{translate:none!important;will-change:auto}
+}
+
+
+/* Social showcase: restrained desktop-only pointer tilt, isolated from the mobile swipe rail. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :global(.socialDesktop) :global(.showCardMedia) {
+    transform: perspective(1100px) rotateX(var(--social-tilt-y, 0deg)) rotateY(var(--social-tilt-x, 0deg)) translateZ(0);
+    transform-style: preserve-3d;
+    transition: transform .22s cubic-bezier(.2,.7,.2,1);
+    will-change: transform;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(.socialDesktop) :global(.showCardMedia) {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
