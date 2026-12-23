@@ -5,6 +5,7 @@ import { getPublishedProjects, getAssetUrl } from "../app/data";
 import siteContent from "../data/site-content.json";
 import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
+import { attachMagneticInteractions } from "../app/motion";
 
 function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" | "up" }) {
   const paths = {
@@ -477,6 +478,12 @@ export default function HomePage() {
   const [showFirstProjectButton, setShowFirstProjectButton] = useState(false);
 
   useEffect(() => {
+    const root = document.querySelector<HTMLElement>("[data-portfolio-motion-root]");
+    if (!root) return;
+    return attachMagneticInteractions(root);
+  }, []);
+
+  useEffect(() => {
     const handleSectionNavigation = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const origin = event.target;
@@ -530,13 +537,13 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, [projects.length]);
 
-  return <main className={styles.page} dir="ltr">
+  return <main className={styles.page} dir="ltr" data-portfolio-motion-root>
     <div className={styles.grain} aria-hidden="true" />
     <header className={styles.header}>
       <a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
       <nav className={styles.nav}><a href={copy.navWorkUrl}>{copy.work}</a><a href={copy.navAboutUrl}>{copy.about}</a><a href={copy.navContactUrl}>{copy.contact}</a></nav>
       <div className={styles.headerTools}>
-        <a className={styles.headerCvButton} href={copy.cvUrl ? getAssetUrl(copy.cvUrl) : undefined} download="Mostafa-Ghalwash-CV.pdf" aria-disabled={!copy.cvUrl} title={!copy.cvUrl ? "Upload your CV PDF in the dashboard" : "Download CV"}>
+        <a className={styles.headerCvButton} data-magnetic href={copy.cvUrl ? getAssetUrl(copy.cvUrl) : undefined} download="Mostafa-Ghalwash-CV.pdf" aria-disabled={!copy.cvUrl} title={!copy.cvUrl ? "Upload your CV PDF in the dashboard" : "Download CV"}>
           DOWNLOAD CV <ArrowIcon direction="diagonal" />
         </a>
       </div>
@@ -568,8 +575,8 @@ export default function HomePage() {
             {copy.intro}
           </p>
           <div className={styles.heroActions}>
-            <a href={copy.heroExploreUrl} className={styles.heroPrimary}>{copy.explore} <b><ArrowIcon direction="right" /></b></a>
-            <a href={copy.heroTalkUrl} className={styles.heroSecondary}>{copy.heroTalk} <ArrowIcon /></a>
+            <a href={copy.heroExploreUrl} className={styles.heroPrimary} data-magnetic>{copy.explore} <b><ArrowIcon direction="right" /></b></a>
+            <a href={copy.heroTalkUrl} className={styles.heroSecondary} data-magnetic>{copy.heroTalk} <ArrowIcon /></a>
           </div>
         </div>
 
@@ -629,7 +636,7 @@ export default function HomePage() {
       <span className={styles.sectionNumber} aria-hidden="true">08</span>
       <div className={styles.footerTop}><span className={styles.eyebrow}>08 / {copy.contactEyebrow}</span><span>{copy.footerTopLine}</span></div>
       <h2>{copy.contactTitle}</h2>
-      <a className={styles.contactLink} href={copy.contactButtonUrl} target="_blank" rel="noopener noreferrer">{copy.contactButton}<b><ArrowIcon /></b></a>
+      <a className={styles.contactLink} data-magnetic href={copy.contactButtonUrl} target="_blank" rel="noopener noreferrer">{copy.contactButton}<b><ArrowIcon /></b></a>
       {footerContacts.length > 0 && <div className={styles.footerContacts}>
         <div className={styles.footerContactsLabel}>FIND ME / SAY HELLO</div>
         <div className={styles.footerContactsList}>
