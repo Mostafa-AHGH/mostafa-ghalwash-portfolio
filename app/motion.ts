@@ -69,7 +69,7 @@ export function attachHeroScrollMotion(root: HTMLElement): () => void {
       if (!hero || !orbit) return;
 
       const media = gsap.matchMedia();
-      media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+      media.add("(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
         gsap.to(orbit, {
           yPercent: -9,
           rotation: 3,
