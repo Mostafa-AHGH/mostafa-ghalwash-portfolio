@@ -1735,3 +1735,20 @@
   :global(.keyVisualSwipeHint),
   :global(.keyVisualDetailsSlide){display:none!important}
 }
+
+
+/* Spacing refinement: tighter Key Visual campaign rhythm and branding-to-about transition. */
+:global(.keyVisualTrack){
+  margin-bottom:clamp(38px,5vh,64px);
+}
+:global(.brandingSection){
+  padding-bottom:clamp(42px,5vw,68px);
+}
+@media(max-width:900px){
+  :global(.keyVisualTrack){
+    margin-bottom:24px;
+  }
+  :global(.brandingSection){
+    padding-bottom:30px;
+  }
+}
