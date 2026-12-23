@@ -72,7 +72,6 @@ export function attachHeroScrollMotion(root: HTMLElement): () => void {
       media.add("(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
         gsap.to(orbit, {
           yPercent: -9,
-          rotation: 3,
           ease: "none",
           scrollTrigger: {
             trigger: hero,
@@ -93,5 +92,61 @@ export function attachHeroScrollMotion(root: HTMLElement): () => void {
   return () => {
     disposed = true;
     revert();
+  };
+}
+
+
+export function attachHeroPointerMotion(root: HTMLElement): () => void {
+  const hero = root.querySelector<HTMLElement>("#top");
+  const orbit = hero?.querySelector<HTMLElement>("[class*='heroPortraitOrbit']");
+  const glow = hero?.querySelector<HTMLElement>("[class*='heroPortraitGlow']");
+  if (!hero || !orbit || !glow) return () => undefined;
+
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!finePointer.matches || reducedMotion.matches) return () => undefined;
+
+  let frame = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let targetX = 0;
+  let targetY = 0;
+
+  const render = () => {
+    currentX += (targetX - currentX) * 0.12;
+    currentY += (targetY - currentY) * 0.12;
+    orbit.style.translate = `${(currentX * 8).toFixed(2)}px ${(currentY * 8).toFixed(2)}px`;
+    glow.style.translate = `${(currentX * 16).toFixed(2)}px ${(currentY * 12).toFixed(2)}px`;
+
+    if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
+      frame = window.requestAnimationFrame(render);
+    } else {
+      frame = 0;
+    }
+  };
+
+  const onPointerMove = (event: PointerEvent) => {
+    if (event.pointerType === "touch") return;
+    const rect = hero.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    targetX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+    targetY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+    if (!frame) frame = window.requestAnimationFrame(render);
+  };
+
+  const onPointerLeave = () => {
+    targetX = 0;
+    targetY = 0;
+    if (!frame) frame = window.requestAnimationFrame(render);
+  };
+
+  hero.addEventListener("pointermove", onPointerMove, { passive: true });
+  hero.addEventListener("pointerleave", onPointerLeave);
+  return () => {
+    if (frame) window.cancelAnimationFrame(frame);
+    hero.removeEventListener("pointermove", onPointerMove);
+    hero.removeEventListener("pointerleave", onPointerLeave);
+    orbit.style.translate = "";
+    glow.style.translate = "";
   };
 }
