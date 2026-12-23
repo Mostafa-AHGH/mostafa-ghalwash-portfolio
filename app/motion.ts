@@ -50,3 +50,48 @@ export function attachMagneticInteractions(root: HTMLElement): () => void {
 
   return () => cleanups.forEach((cleanup) => cleanup());
 }
+
+
+export function attachHeroScrollMotion(root: HTMLElement): () => void {
+  let disposed = false;
+  let revert = () => undefined;
+
+  void Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+    .then(([gsapModule, scrollTriggerModule]) => {
+      if (disposed) return;
+
+      const gsap = gsapModule.gsap ?? gsapModule.default;
+      const ScrollTrigger = scrollTriggerModule.ScrollTrigger ?? scrollTriggerModule.default;
+      gsap.registerPlugin(ScrollTrigger);
+
+      const hero = root.querySelector<HTMLElement>("#top");
+      const orbit = root.querySelector<HTMLElement>("[class*='heroPortraitOrbit']");
+      if (!hero || !orbit) return;
+
+      const media = gsap.matchMedia();
+      media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.to(orbit, {
+          yPercent: -9,
+          rotation: 3,
+          ease: "none",
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+            invalidateOnRefresh: true
+          }
+        });
+      });
+
+      revert = () => media.revert();
+    })
+    .catch(() => {
+      // The page remains fully usable if the optional motion chunk cannot load.
+    });
+
+  return () => {
+    disposed = true;
+    revert();
+  };
+}
