@@ -1752,3 +1752,22 @@
     padding-bottom:30px;
   }
 }
+
+
+/* Isolated pointer-driven motion layer: affects only explicitly opted-in actions. */
+:global([data-magnetic]){
+  transition:translate .32s cubic-bezier(.2,.7,.2,1);
+  will-change:translate;
+}
+@media (hover:hover) and (pointer:fine){
+  :global([data-magnetic]:hover){
+    transition-duration:.08s;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :global([data-magnetic]){
+    translate:none!important;
+    transition:none!important;
+    will-change:auto;
+  }
+}
