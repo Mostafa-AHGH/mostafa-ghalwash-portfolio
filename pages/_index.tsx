@@ -2,14 +2,17 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { ProjectRecord } from "../app/types";
 import { getPublishedProjects, getAssetUrl } from "../app/data";
+import siteContent from "../data/site-content.json";
+import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
 
-function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" }) {
+function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" | "up" }) {
   const paths = {
     diagonal: "M7 17 17 7M7 7h10v10",
     left: "M19 12H5m0 0 7-7m-7 7 7 7",
     right: "M5 12h14m0 0-7-7m7 7-7 7",
-    down: "M12 5v14m0 0 7-7m-7 7-7-7"
+    down: "M12 5v14m0 0 7-7m-7 7-7-7",
+    up: "M12 19V5m0 0 7 7m-7-7-7 7"
   };
   return <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[direction]} /></svg>;
 }
@@ -21,6 +24,33 @@ function SparkIcon() {
   </svg>;
 }
 
+type FooterContactIconName = "behance" | "linkedin" | "facebook" | "instagram" | "email" | "whatsapp";
+
+function FooterContactIcon({ name }: { name: FooterContactIconName }) {
+  return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    {name === "behance" && <text x="2" y="17.5" fill="currentColor" stroke="none" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="800" letterSpacing="-1.1">Be</text>}
+    {name === "linkedin" && <text x="2.5" y="17.5" fill="currentColor" stroke="none" fontFamily="Arial, sans-serif" fontSize="16" fontWeight="800" letterSpacing="-1">in</text>}
+    {name === "facebook" && <path d="M13.5 21v-8h2.8l.4-3.1h-3.2V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z" fill="currentColor" stroke="none" />}
+    {name === "instagram" && <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.1" />
+      <circle cx="17.6" cy="6.7" r="1" fill="currentColor" stroke="none" />
+    </>}
+    {name === "email" && <>
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
+      <path d="m3.5 6 8.5 7 8.5-7" />
+    </>}
+    {name === "whatsapp" && <>
+      <path d="M20.2 3.8A10.6 10.6 0 0 0 3.5 17.1L2.3 21.7l4.8-1.2A10.6 10.6 0 1 0 20.2 3.8Z" />
+      <path d="M8.4 7.8c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.5 4 6.1 5.1 3 .9 3.6.7 4.2.6.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.2-1.1c-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.1-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.6L8.4 7.8Z" fill="currentColor" stroke="none" />
+    </>}
+  </svg>;
+}
+
+function preloadProjectPage() {
+  void import("../pages/project.$slug").catch(() => undefined);
+}
+
 function ShowreelCard({ project, index }: { project: ProjectRecord; index: number }) {
   const title = project.titleEn;
   const preview = project.previewImage && (project.gallery ?? []).includes(project.previewImage)
@@ -28,7 +58,7 @@ function ShowreelCard({ project, index }: { project: ProjectRecord; index: numbe
   const location = useLocation();
 
   return <article className={`showCard showCard-${index % 4}`} style={{ "--card-index": index } as React.CSSProperties}>
-    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="showCardLink" aria-label={"Open " + title}>
+    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="showCardLink" aria-label={"Open " + title} onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
       <div className="showCardMedia">
         <div className="showCardAura" />
         {preview ? <img src={getAssetUrl(preview)} alt={title + " project artwork"} loading="lazy" decoding="async" fetchPriority="low" onLoad={e => { e.currentTarget.dataset.loaded = "true"; }} onError={e => { e.currentTarget.dataset.error = "true"; }} /> : null}
@@ -93,13 +123,14 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
       </div>)}
     </div>
     <div className="socialMobile">
+      <div className="socialMobileHint"><span>SWIPE LEFT / RIGHT TO EXPLORE</span><span className="socialSwipeArrows"><b>‹</b><b>›</b></span></div>
       <div className="socialMobileRail">
         {projects.map((project, index) => <div className="socialMobileItem" key={project.id}>
           <ShowreelCard project={project} index={index} />
         </div>)}
       </div>
-      <div className="socialMobileHint"><span>SWIPE TO EXPLORE</span><span>← DRAG →</span></div>
     </div>
+    <div className="socialScrollHint" aria-hidden="true"><span>SCROLL TO EXPLORE</span><i>↓</i></div>
   </div>;
 }
 
@@ -112,18 +143,36 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   useEffect(() => {
     const node = trackRef.current;
     if (!node) return;
-    let phase = 0;
+    // Compact screens use a native horizontal rail; campaign details are its final slide.
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      node.querySelectorAll<HTMLElement>("[data-visual-layer]").forEach(layer => {
+        layer.style.opacity = "1";
+        layer.style.transform = "none";
+      });
+      return;
+    }
+    let phase = 1;
     let frame = 0;
+    let wheelLocked = false;
+    let wheelUnlockTimer: number | undefined;
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
     const render = () => {
       frame = 0;
-      const activeIndex = Math.min(sequence.length - 1, Math.floor(phase));
-      const visualProgress = clamp(phase - activeIndex);
       const layers = node.querySelectorAll<HTMLElement>("[data-visual-layer]");
       layers.forEach((layer, layerIndex) => {
-        const active = layerIndex === activeIndex;
-        layer.style.opacity = active ? "1" : "0";
-        layer.style.transform = `scale(${.82 + .18 * (active ? visualProgress : 0)})`;
+        const offset = phase - (layerIndex + 1);
+        let y = 100;
+        if (layerIndex === sequence.length - 1 && phase >= sequence.length) {
+          y = 0;
+        } else if (offset >= 0 && offset <= 1) {
+          y = -offset * 100;
+        } else if (offset < 0 && offset >= -1) {
+          y = -offset * 100;
+        } else if (offset > 1) {
+          y = -100;
+        }
+        layer.style.opacity = "1";
+        layer.style.transform = `translate3d(0, ${y}%, 0)`;
       });
       const details = clamp(phase - sequence.length);
       node.style.setProperty("--detail-opacity", String(details));
@@ -134,33 +183,69 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
       frame = window.requestAnimationFrame(render);
     };
     const onWheel = (event: WheelEvent) => {
-      if (window.matchMedia("(max-width:650px)").matches) return;
+      if (window.matchMedia("(max-width:650px)").matches || event.deltaY === 0) return;
+      const direction = event.deltaY > 0 ? 1 : -1;
       const maxPhase = sequence.length + 1;
-      const next = Math.max(0, Math.min(maxPhase, phase + event.deltaY / 620));
-      if (next === phase) return;
+      const next = Math.max(1, Math.min(maxPhase, phase + direction));
+      if (next === phase || wheelLocked) return;
       event.preventDefault();
       phase = next;
+      wheelLocked = true;
       scheduleRender();
+      wheelUnlockTimer = window.setTimeout(() => {
+        wheelLocked = false;
+        wheelUnlockTimer = undefined;
+      }, 520);
+    };
+    const onScroll = () => {
+      if (!window.matchMedia("(max-width:900px), (pointer:coarse)").matches) return;
+      const rect = node.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+      const distance = Math.max(1, node.offsetHeight - window.innerHeight);
+      const progress = clamp(-rect.top / distance);
+      const nextPhase = 1 + progress * sequence.length;
+      if (Math.abs(nextPhase - phase) > .005) {
+        phase = nextPhase;
+        scheduleRender();
+      }
     };
     render();
     node.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
+      if (wheelUnlockTimer !== undefined) window.clearTimeout(wheelUnlockTimer);
       node.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [sequence.length]);
+
   return <article
     ref={trackRef}
     className="keyVisualTrack"
     data-keyvisual
-    style={{ height: "calc(100svh - 82px)", "--key-index": index } as React.CSSProperties}
+    style={{ height: "calc(100svh + 180px)", "--key-index": index, "--key-scroll-length": sequence.length + 1 } as React.CSSProperties}
   >
-    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin">
-      {sequence.map((image, imageIndex) => (
-        <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "scale(.82)" }}>
-          {image ? <img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/> : <span>VISUAL</span>}
+    <Link to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="keyVisualPin" onPointerEnter={preloadProjectPage} onFocus={preloadProjectPage} onTouchStart={preloadProjectPage}>
+      <div className="keyVisualSwipeHint" aria-hidden="true"><span>SWIPE LEFT / RIGHT — DETAILS ON LAST SLIDE</span><i><b>‹</b><b>›</b></i></div>
+      <div className="keyVisualSlides">
+        {sequence.map((image, imageIndex) => (
+          <div key={project.id + "-" + imageIndex} className="keyVisualArtwork" data-visual-layer style={{ opacity: 0, transform: "translate3d(0, 100%, 0)" }}>
+            {image ? <div className="keyVisualFrame"><img src={getAssetUrl(image)} alt={project.titleEn + " key visual " + (imageIndex + 1)} loading={imageIndex > 0 ? "lazy" : "eager"} decoding="async"/></div> : <div className="keyVisualFrame keyVisualFrameFallback">VISUAL</div>}
+          </div>
+        ))}
+        <div className="keyVisualDetailsSlide" aria-label="Campaign details">
+          <div className="keyVisualDetailsContent">
+            <span>CAMPAIGN / {project.year}</span>
+            <h3>{project.titleEn}</h3>
+            <p>{project.descriptionEn}</p>
+            <b>EXPLORE CAMPAIGN <ArrowIcon/></b>
+          </div>
         </div>
-      ))}
+      </div>
       <div className="keyVisualShade"/>
       <div className="keyVisualDetails">
         <span>CAMPAIGN / {project.year}</span>
@@ -173,51 +258,62 @@ function KeyVisualCard({ project, index }: { project: ProjectRecord; index: numb
   </article>;
 }
 
-function BrandingGrid({ projects }: { projects: ProjectRecord[] }) {
-  const [phase,setPhase] = useState(0);
-  const location = useLocation();
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timer: number | undefined;
-    const start = () => {
-      if (timer === undefined) timer = window.setInterval(() => setPhase(value => (value + 1) % 3), 5200);
-    };
-    const stop = () => {
-      if (timer !== undefined) {
-        window.clearInterval(timer);
-        timer = undefined;
-      }
-    };
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) start();
-      else stop();
-    }, { threshold: 0.1 });
-    observer.observe(root);
-    return () => {
-      stop();
-      observer.disconnect();
-    };
-  }, []);
-  return <div ref={rootRef} className={`brandingGrid brandingGridPhase${phase}`}>
-    {projects.map((project,index) => {
-      const image = project.previewImage && (project.gallery ?? []).includes(project.previewImage) ? project.previewImage : project.gallery?.[0];
-      return <Link key={project.id} to={"/project/" + project.slug} state={{ backgroundLocation: location }} className="brandingTile" data-reveal style={{ "--brand-index": index } as React.CSSProperties}>
-        <div className="brandingTileImage">{image ? <img src={getAssetUrl(image)} alt={project.titleEn + " brand identity"} loading="lazy" decoding="async"/> : <span>VISUAL</span>}</div>
-        <div className="brandingTileCaption"><span>{String(index+1).padStart(2,"0")} / {project.year}</span><h3>{project.titleEn}</h3><b><ArrowIcon/></b></div>
-      </Link>;
-    })}
+function BrandingLogosCarousel({ logos }: { logos: string[] }) {
+  const items = logos.filter(Boolean);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ pointerId: number; startX: number; currentX: number; groupWidth: number } | null>(null);
+  if (!items.length) return <div className="emptyWork" data-reveal>BRAND LOGOS COMING SOON.</div>;
+  const startDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const track = trackRef.current;
+    const group = track?.querySelector<HTMLElement>(".brandingLogoGroup");
+    if (!track || !group) return;
+    const transform = window.getComputedStyle(track).transform;
+    const matrix = transform && transform !== "none" ? new DOMMatrixReadOnly(transform) : null;
+    const currentX = matrix?.m41 ?? 0;
+    dragRef.current = { pointerId: event.pointerId, startX: event.clientX, currentX, groupWidth: group.getBoundingClientRect().width };
+    track.style.animationPlayState = "paused";
+    track.style.animation = "none";
+    track.style.transform = `translate3d(${currentX}px,0,0)`;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  };
+  const moveDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const track = trackRef.current;
+    if (!drag || !track || drag.pointerId !== event.pointerId) return;
+    const x = drag.currentX + event.clientX - drag.startX;
+    track.style.transform = `translate3d(${x}px,0,0)`;
+  };
+  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const track = trackRef.current;
+    if (!drag || !track || drag.pointerId !== event.pointerId) return;
+    const matrix = new DOMMatrixReadOnly(window.getComputedStyle(track).transform);
+    const x = matrix.m41;
+    const width = drag.groupWidth || 1;
+    const progress = ((-x % width) + width) % width / width;
+    track.style.transform = "";
+    track.style.animation = "";
+    track.style.animationDelay = `-${progress * 38}s`;
+    track.style.animationPlayState = "running";
+    dragRef.current = null;
+  };
+  return <div className="brandingLogoCarousel" aria-label="Brand identity logos">
+    <div ref={trackRef} className="brandingLogoTrack" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
+      {[0, 1].map(copy => <div className="brandingLogoGroup" key={copy} aria-hidden={copy === 1}>
+        {items.map((logo, index) => <div className="brandingLogoItem" key={copy + "-" + index}>
+          <img src={getAssetUrl(logo)} alt="" draggable={false} loading={copy === 0 ? "lazy" : "eager"} decoding="async"/>
+        </div>)}
+      </div>)}
+    </div>
   </div>;
 }
 
-const HERO_LINES = [
-  { first: "Ideas", second: "into", accent: "impact." },
-  { first: "Building", second: "brands with", accent: "purpose." },
-  { first: "Turning briefs", second: "into visual", accent: "stories." },
-  { first: "Designing", second: "to make brands", accent: "matter." },
-  { first: "Concept first.", second: "Design that", accent: "connects." }
-];
+const HERO_LINES = (siteContent.heroPhrases || "").split("\n").map(line => {
+  const parts = line.split("|").map(part => part.trim());
+  return { first: parts[0] || "", second: parts[1] || "", accent: parts[2] || "" };
+}).filter(line => line.first.length > 0 && line.second.length > 0 && line.accent.length > 0);
 
 function HeroTypewriter() {
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -248,10 +344,10 @@ function HeroTypewriter() {
   const accent = typed.length > secondEnd ? typed.slice(secondEnd + 1) : "";
   return <h1 className={styles.heroTitle} aria-label={phrase.first + " " + phrase.second + " " + phrase.accent}>
     <span>{first}{typed.length <= firstEnd && <i className={styles.typingCursor} aria-hidden="true" />}</span>
-    <span>{second}{typed.length > firstEnd && typed.length <= secondEnd && <i className={styles.typingCursor} aria-hidden="true" />} {accent && <em>{accent}</em>}{typed.length > secondEnd && <i className={styles.typingCursor} aria-hidden="true" />}</span>
+    <span>{second}{typed.length > firstEnd && typed.length <= secondEnd && <i className={styles.typingCursor} aria-hidden="true" />}</span>
+    <span><em>{accent}</em>{typed.length > secondEnd && <i className={styles.typingCursor} aria-hidden="true" />}</span>
   </h1>;
 }
-
 function CursorColorPortrait({ src }: { src: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -287,13 +383,13 @@ function CursorColorPortrait({ src }: { src: string }) {
 
     const draw = () => {
       if (disposed || !photo.complete || !photo.naturalWidth || !width || !height) return;
-      const scale = Math.min(width / photo.naturalWidth, height / photo.naturalHeight);
+      const scale = Math.min(width / photo.naturalWidth, height / photo.naturalHeight) * 0.82;
       const dw = photo.naturalWidth * scale;
       const dh = photo.naturalHeight * scale;
       const dx = (width - dw) / 2;
-      const dy = height - dh;
+      const dy = (height - dh) / 2;
       ctx.clearRect(0, 0, width, height);
-      ctx.filter = "grayscale(1) blur(5px) contrast(1.08) brightness(.94)";
+      ctx.filter = window.matchMedia("(hover: none), (pointer: coarse)").matches ? "none" : "grayscale(1) blur(5px) contrast(1.08) brightness(.94)";
       ctx.drawImage(photo, dx, dy, dw, dh);
       ctx.filter = "none";
       if (active) {
@@ -363,28 +459,66 @@ export default function HomePage() {
   const projects = getPublishedProjects();
   const socialProjects = projects.filter(p => p.category.toUpperCase().includes("SOCIAL"));
   const keyVisualProjects = projects.filter(p => /KEY VISUAL|CAMPAIGN/i.test(p.category));
-  const brandingProjects = projects.filter(p => /BRAND IDENTITY|BRANDING/i.test(p.category));
-  const copy = {
-work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJECTS",
-    eyebrow:"INDEPENDENT GRAPHIC DESIGNER · EGYPT", heroTop:"I TURN IDEAS INTO", heroAccent:"VISUAL STORIES", heroBottom:"THAT STAY.",
-    intro:"I’m Mostafa Ghalwash, a graphic designer with 3 years of experience across branding, visual identity, advertising, and digital content. I turn briefs into clear visual directions — balancing the idea, the audience, and the details that make a brand recognisable.",
-    explore:"EXPLORE THE WORK", reel:"A SELECTION OF MY WORK", selected:"Selected projects", selectedSub:"A mix of identities, campaigns, and digital work shaped around different brands, audiences, and ideas.",
-    all:"ALL", view:"VIEW PROJECT", aboutEyebrow:"A LITTLE ABOUT MY APPROACH", aboutTitle:"Good design starts before the first pixel.",
-    aboutText:"I’m a graphic designer with 3 years of experience working across different industries, from real estate and construction to food, technology, media, and cosmetics. I enjoy exploring different visual styles, but I don’t believe in forcing one look onto every brand. I start by understanding the brief, the audience, and what the business needs to communicate — then turn that into a clear visual direction. I care about the thinking behind the work as much as the craft, consistency, and details that bring it to life.",
-    years:"YEARS OF EXPERIENCE", projects:"SELECTED PROJECTS", focus:"INDUSTRIES WORKED ACROSS",
-    servicesEyebrow:"WHAT I BRING TO THE TABLE", servicesTitle:"One brief. The right visual language.",
-    service1:"Brand Identity & Visual Systems", service1d:"Creating distinctive identities and flexible visual systems that stay consistent across every touchpoint.",
-    service2:"Campaigns & Advertising", service2d:"Turning a message into a strong visual idea, then shaping it into clear, memorable campaign creative.",
-    service3:"Social Media & Digital Content", service3d:"Designing platform-aware content that connects with its audience while keeping the brand recognisable.",
-    service4:"Art Direction", service4d:"Setting the visual tone and bringing composition, imagery, typography, and details together as one story.",
-    processEyebrow:"HOW I WORK", processTitle:"Think it through. Make it matter.",
-    step1:"Understand", step1d:"Get to the heart of the brief, the audience, and the message that needs to land.",
-    step2:"Find the angle", step2d:"Explore the right concept, visual style, and creative direction for the brand.",
-    step3:"Build", step3d:"Translate the idea into considered layouts, imagery, typography, and a coherent visual system.",
-    step4:"Refine", step4d:"Fine-tune the details, strengthen consistency, and make sure every element earns its place.",
-    contactEyebrow:"HAVE A PROJECT IN MIND?", contactTitle:"LET’S GIVE IT A POINT OF VIEW.", contactButton:"TELL ME ABOUT IT",
-    footer:"THOUGHT THROUGH. BUILT WITH INTENT.", scroll:"SCROLL TO EXPLORE"
-  };
+  const brandingLogos = brandingLogoData.logos;
+  const copy = siteContent;
+  const storedEmail = (copy.contactEmailUrl || "").trim().replace(/^mailto:/i, "");
+  const emailAddress = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(storedEmail)
+    ? storedEmail
+    : "mostafaghlwash1@gmail.com";
+  const emailHref = "mailto:" + emailAddress;
+  const footerContacts: { label: string; detail: string; href: string; icon: FooterContactIconName }[] = [
+    { label: "BEHANCE", detail: "VIEW PORTFOLIO", href: copy.socialBehanceUrl, icon: "behance" },
+    { label: "LINKEDIN", detail: "PROFESSIONAL PROFILE", href: copy.socialLinkedInUrl, icon: "linkedin" },
+    { label: "FACEBOOK", detail: "FOLLOW", href: copy.socialFacebookUrl, icon: "facebook" },
+    { label: "INSTAGRAM", detail: "FOLLOW", href: copy.socialInstagramUrl, icon: "instagram" },
+    { label: "EMAIL", detail: emailAddress, href: emailHref, icon: "email" },
+    { label: "WHATSAPP", detail: copy.whatsappNumber || "SEND A MESSAGE", href: copy.contactWhatsappUrl || copy.contactButtonUrl, icon: "whatsapp" },
+  ].filter(item => item.href && item.href.trim());
+  const [showFirstProjectButton, setShowFirstProjectButton] = useState(false);
+
+  useEffect(() => {
+    const handleSectionNavigation = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const origin = event.target;
+      if (!(origin instanceof Element)) return;
+      const link = origin.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+      const href = link.getAttribute("href");
+      if (!href || href === "#" || href.startsWith("#/")) return;
+      let targetId = href.slice(1);
+      try { targetId = decodeURIComponent(targetId); } catch { /* Keep the literal fragment. */ }
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      event.preventDefault();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    };
+    document.addEventListener("click", handleSectionNavigation);
+    return () => document.removeEventListener("click", handleSectionNavigation);
+  }, []);
+
+  useEffect(() => {
+    const section = document.getElementById("social-media");
+    if (!section) return;
+    let frame = 0;
+    const updateVisibility = () => {
+      frame = 0;
+      const passed = section.getBoundingClientRect().bottom <= 0;
+      setShowFirstProjectButton(current => current === passed ? current : passed);
+    };
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateVisibility);
+    };
+    updateVisibility();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, []);
 
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
@@ -399,93 +533,119 @@ work:"WORK", about:"ABOUT", contact:"CONTACT", availability:"AVAILABLE FOR PROJE
   return <main className={styles.page} dir="ltr">
     <div className={styles.grain} aria-hidden="true" />
     <header className={styles.header}>
-      <a className={styles.logo} href="#top" aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
-      <nav className={styles.nav}><a href="#work">{copy.work}</a><a href="#about">{copy.about}</a><a href="#contact">{copy.contact}</a></nav>
-      <div className={styles.headerTools}><span className={styles.availability}><i />{copy.availability}</span></div>
+      <a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
+      <nav className={styles.nav}><a href={copy.navWorkUrl}>{copy.work}</a><a href={copy.navAboutUrl}>{copy.about}</a><a href={copy.navContactUrl}>{copy.contact}</a></nav>
+      <div className={styles.headerTools}>
+        <a className={styles.headerCvButton} href={copy.cvUrl ? getAssetUrl(copy.cvUrl) : undefined} download="Mostafa-Ghalwash-CV.pdf" aria-disabled={!copy.cvUrl} title={!copy.cvUrl ? "Upload your CV PDF in the dashboard" : "Download CV"}>
+          DOWNLOAD CV <ArrowIcon direction="diagonal" />
+        </a>
+      </div>
     </header>
 
     <section className={styles.hero} id="top">
       <div className={styles.heroStage}>
         <div className={styles.heroMeta}>
-          <span>PORTFOLIO 2026</span>
-          <span>INDEPENDENT GRAPHIC DESIGNER · EGYPT</span>
+          <span>{copy.metaYear}</span>
+          <span>{copy.metaRole}</span>
         </div>
 
         <div className={styles.heroPortrait}>
           <div className={styles.heroPortraitOrbit} aria-hidden="true">
-            <i /><i /><i /><b>✳</b>
+            <i /><i /><i /><b><SparkIcon /></b>
           </div>
           <div className={styles.heroPortraitGlow} />
           <span className={styles.heroPortraitIndex} aria-hidden="true">01</span>
-          <CursorColorPortrait src={getAssetUrl("hero/mostafa-hero.webp")} />
+          <CursorColorPortrait src={getAssetUrl("hero/hero-pic.jpg")} />
           
           <span className={styles.heroPortraitHint}>HOVER TO REVEAL COLOR <i /></span>
           <span className={styles.heroPortraitSide}>THE THINKING BEHIND THE VISUALS</span>
         </div>
 
         <div className={styles.heroCopy}>
-          <p className={styles.heroEyebrow}><i /> GRAPHIC DESIGNER / VISUAL PROBLEM SOLVER</p>
+          <p className={styles.heroEyebrow}><i /> {copy.heroRole}</p>
           <HeroTypewriter />
           <p className={styles.heroDescription}>
-            I’m Mostafa Ghalwash — a graphic designer with 3 years of experience turning briefs into distinctive brand identities, campaign visuals, and digital content.
+            {copy.intro}
           </p>
           <div className={styles.heroActions}>
-            <a href="#social-media" className={styles.heroPrimary}>EXPLORE SELECTED WORK <b><ArrowIcon direction="right" /></b></a>
-            <a href="#contact" className={styles.heroSecondary}>LET'S TALK <ArrowIcon /></a>
+            <a href={copy.heroExploreUrl} className={styles.heroPrimary}>{copy.explore} <b><ArrowIcon direction="right" /></b></a>
+            <a href={copy.heroTalkUrl} className={styles.heroSecondary}>{copy.heroTalk} <ArrowIcon /></a>
           </div>
         </div>
 
         <div className={styles.heroBottomLine}>
-          <span>BRAND IDENTITY&nbsp; / &nbsp;CAMPAIGNS&nbsp; / &nbsp;DIGITAL DESIGN</span>
-          <a href="#work">SCROLL TO DISCOVER <ArrowIcon direction="down" /></a>
+          <span>{copy.heroSpecialties}</span>
+          <a href={copy.heroScrollUrl}>{copy.heroScroll} <ArrowIcon direction="down" /></a>
         </div>
       </div>
     </section>
 
-    <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>THINKING INTO VISUALS <b><SparkIcon /></b> CONCEPT / CRAFT / DETAIL</span>)}</div></div>
+    <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>{copy.marqueeOne} <b><SparkIcon /></b> {copy.marqueeTwo}</span>)}</div></div>
 
     <section className={styles.work} id="social-media">
+      <span className={styles.sectionNumber} aria-hidden="true">02</span>
       <div className={styles.sectionIntro} data-reveal>
-        <div><span className={styles.eyebrow}>01 / SOCIAL MEDIA</span><h2>Social stories<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
-        <p>Social-first visuals and connected content that keep the message clear, the brand consistent, and the audience engaged.</p>
+        <div><span className={styles.eyebrow}>02 / {copy.socialEyebrow}</span><h2>{copy.socialTitle}<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
+        <p>{copy.socialDescription}</p>
       </div>
-      {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>NEW SOCIAL WORK IS ON THE WAY.</div>}
+      {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>{copy.socialEmpty}</div>}
     </section>
 
     <section className="keyVisualSection" id="key-visuals">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>02 / KEY VISUALS</span><h2>One idea.<br/><em>One visual world.</em></h2><p>Concept-led campaign visuals built around one clear idea and a strong visual hook.</p></div>
-      {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>KEY VISUAL PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
+      <span className={styles.sectionNumber} aria-hidden="true">03</span>
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / {copy.keyVisualEyebrow}</span><h2>{copy.keyVisualTitle}<br/><em>{copy.keyVisualAccent}</em></h2><p>{copy.keyVisualDescription}</p></div>
+      {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>{copy.keyVisualEmpty}</div>}
     </section>
 
     <section className="brandingSection" id="branding">
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / BRANDING</span><h2>Built to be<br/><em>recognised.</em></h2><p>Distinctive identities and flexible visual systems designed to work consistently beyond the logo.</p></div>
-      {brandingProjects.length ? <BrandingGrid projects={brandingProjects}/> : <div className="emptyWork" data-reveal>BRAND IDENTITY PROJECTS<br/><span>COMING INTO FOCUS.</span></div>}
+      <span className={styles.sectionNumber} aria-hidden="true">04</span>
+      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>04 / {copy.brandingEyebrow}</span><h2>{copy.brandingTitle}<br/><em>{copy.brandingAccent}</em></h2><p>{copy.brandingDescription}</p></div>
+      {brandingLogos.length ? <BrandingLogosCarousel logos={brandingLogos}/> : <div className="emptyWork" data-reveal>{copy.brandingEmpty}</div>}
     </section>
 
     <section className={styles.about} id="about">
-      <div className={styles.aboutLabel} data-reveal><span>04 / {copy.about}</span><b>✳</b></div>
-      <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>04<span>+</span></strong><small>{copy.years}</small></div><div><strong>{projects.length.toString().padStart(2, "0")}<span>+</span></strong><small>{copy.projects}</small></div><div><strong>∞</strong><small>{copy.focus}</small></div></div></div></div>
+      <span className={styles.sectionNumber} aria-hidden="true">05</span>
+      <div className={styles.aboutLabel} data-reveal><span>05 / {copy.about}</span><b><SparkIcon /></b></div>
+      <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>03<span>+</span></strong><small>{copy.years}</small></div><div><strong>35<span>+</span></strong><small>{copy.projects}</small></div></div></div></div>
     </section>
 
     <section className={styles.services}>
-      <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>05 / {copy.servicesEyebrow}</span><h2>{copy.servicesTitle}</h2></div><span className={styles.sectionMark}><SparkIcon /></span></div>
+      <span className={styles.sectionNumber} aria-hidden="true">06</span>
+      <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>06 / {copy.servicesEyebrow}</span><h2>{copy.servicesTitle}</h2></div><span className={styles.sectionMark}><SparkIcon /></span></div>
       <div className={styles.serviceList}>
         {[{n:"01",t:copy.service1,d:copy.service1d},{n:"02",t:copy.service2,d:copy.service2d},{n:"03",t:copy.service3,d:copy.service3d},{n:"04",t:copy.service4,d:copy.service4d}].map(item => <div className={styles.serviceRow} key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p><b><ArrowIcon /></b></div>)}
       </div>
     </section>
 
     <section className={styles.process}>
-      <div className={styles.processHead} data-reveal><span className={styles.eyebrow}>06 / {copy.processEyebrow}</span><h2>{copy.processTitle}</h2></div>
+      <span className={styles.sectionNumber} aria-hidden="true">07</span>
+      <div className={styles.processHead} data-reveal><span className={styles.eyebrow}>07 / {copy.processEyebrow}</span><h2>{copy.processTitle}</h2></div>
       <div className={styles.processSteps}>
         {[{n:"01",t:copy.step1,d:copy.step1d},{n:"02",t:copy.step2,d:copy.step2d},{n:"03",t:copy.step3,d:copy.step3d},{n:"04",t:copy.step4,d:copy.step4d}].map(item => <article key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p></article>)}
       </div>
     </section>
 
     <footer className={styles.footer} id="contact">
-      <div className={styles.footerTop}><span className={styles.eyebrow}>07 / {copy.contactEyebrow}</span><span>LET’S MAKE SOMETHING THAT FEELS RIGHT</span></div>
+      <span className={styles.sectionNumber} aria-hidden="true">08</span>
+      <div className={styles.footerTop}><span className={styles.eyebrow}>08 / {copy.contactEyebrow}</span><span>{copy.footerTopLine}</span></div>
       <h2>{copy.contactTitle}</h2>
-      <a className={styles.contactLink} href="mailto:hello@mostafaghalwash.com">{copy.contactButton}<b><ArrowIcon /></b></a>
-      <div className={styles.footerBottom}><a className={styles.logo} href="#top" aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>© 2026 MOSTAFA GHALWASH</span><span>{copy.footer}</span><Link to="/admin" className={styles.adminLink}>ADMIN <ArrowIcon /></Link></div>
+      <a className={styles.contactLink} href={copy.contactButtonUrl} target="_blank" rel="noopener noreferrer">{copy.contactButton}<b><ArrowIcon /></b></a>
+      {footerContacts.length > 0 && <div className={styles.footerContacts}>
+        <div className={styles.footerContactsLabel}>FIND ME / SAY HELLO</div>
+        <div className={styles.footerContactsList}>
+          {footerContacts.map(item => <a className={styles.footerContactLink} key={item.label} href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
+            <span className={styles.footerContactHeading}>
+              <span className={styles.footerContactIcon}><FooterContactIcon name={item.icon} /></span>
+              <span className={styles.footerContactLabel}>{item.label}</span>
+            </span>
+            <strong>{item.detail}</strong>
+          </a>)}
+        </div>
+      </div>}
+      <div className={styles.footerBottom}><a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>{copy.copyright}</span><span>{copy.footer}</span></div>
     </footer>
+    <a className={`${styles.firstProjectButton} ${showFirstProjectButton ? styles.firstProjectButtonVisible : ""}`} href="#top" aria-label="Back to top" title="Back to top" aria-hidden={!showFirstProjectButton} tabIndex={showFirstProjectButton ? 0 : -1}>
+      <ArrowIcon direction="up" />
+    </a>
   </main>;
 }

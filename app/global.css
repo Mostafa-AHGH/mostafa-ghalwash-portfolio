@@ -1,9 +1,8 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:#090909}body{margin:0;background:#090909;color:#f3f0eb;font-family:var(--font-family-base)}button,input,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}::selection{background:#ed2929;color:#fff}a{color:inherit}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px;background:#090909}body{margin:0;background:#090909;color:#f3f0eb;font-family:var(--font-family-base)}button,input,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}::selection{background:#ed2929;color:#fff}a{color:inherit}
 
 /* Native wheel, trackpad, and touch scrolling. Smooth behavior is reserved for navigation jumps. */
 html, body, #root { min-height: 100%; }
-html { scroll-behavior: smooth; scroll-padding-top: 18px; }
-.modalScroll { scroll-behavior: auto; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
