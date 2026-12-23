@@ -115,6 +115,50 @@ function SocialShowcase({ projects }: { projects: ProjectRecord[] }) {
     };
   }, [projects.length]);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    const supportsTilt = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    if (!root || !supportsTilt.matches) return;
+
+    const cards = Array.from(root.querySelectorAll<HTMLElement>(".socialDesktop .showCardLink"));
+    const cleanups: Array<() => void> = [];
+
+    cards.forEach(link => {
+      const media = link.querySelector<HTMLElement>(".showCardMedia");
+      if (!media) return;
+
+      const onPointerMove = (event: PointerEvent) => {
+        const rect = media.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        media.style.setProperty("--social-tilt-x", `${((x - .5) * 5).toFixed(2)}deg`);
+        media.style.setProperty("--social-tilt-y", `${((.5 - y) * 5).toFixed(2)}deg`);
+        media.style.setProperty("--social-pointer-x", `${(x * 100).toFixed(1)}%`);
+        media.style.setProperty("--social-pointer-y", `${(y * 100).toFixed(1)}%`);
+      };
+
+      const reset = () => {
+        media.style.removeProperty("--social-tilt-x");
+        media.style.removeProperty("--social-tilt-y");
+        media.style.removeProperty("--social-pointer-x");
+        media.style.removeProperty("--social-pointer-y");
+      };
+
+      link.addEventListener("pointermove", onPointerMove, { passive: true });
+      link.addEventListener("pointerleave", reset);
+      link.addEventListener("blur", reset);
+      cleanups.push(() => {
+        link.removeEventListener("pointermove", onPointerMove);
+        link.removeEventListener("pointerleave", reset);
+        link.removeEventListener("blur", reset);
+        reset();
+      });
+    });
+
+    return () => cleanups.forEach(cleanup => cleanup());
+  }, [projects.length]);
+
   return <div ref={rootRef} className="socialShowcase">
     <div className="socialDesktop">
       {groups.map((group, groupIndex) => <div key={groupIndex} className="socialGrid socialGridGroup" data-social-group>
