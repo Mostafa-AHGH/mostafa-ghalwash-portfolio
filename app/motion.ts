@@ -144,7 +144,7 @@ export function attachShowcasePointerMotion(root: HTMLElement): () => void {
   const targets: TiltTarget[] = [];
   root.querySelectorAll<HTMLElement>(".socialDesktop .showCardLink").forEach((trigger) => {
     const target = trigger.querySelector<HTMLElement>(".showCardMedia");
-    if (target) targets.push({ trigger, target, kind: "social" });
+    if (target) targets.push({ trigger: target, target, kind: "social" });
   });
   root.querySelectorAll<HTMLElement>(".keyVisualTrack .keyVisualPin").forEach((pin) => targets.push({ trigger: pin, target: pin, kind: "keyvisual" }));
   root.querySelectorAll<HTMLElement>(".brandingLogoItem").forEach((item) => targets.push({ trigger: item, target: item, kind: "branding" }));
