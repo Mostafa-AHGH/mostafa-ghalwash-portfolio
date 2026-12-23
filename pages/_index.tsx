@@ -5,7 +5,7 @@ import { getPublishedProjects, getAssetUrl } from "../app/data";
 import siteContent from "../data/site-content.json";
 import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
-import { attachMagneticInteractions } from "../app/motion";
+import { attachHeroScrollMotion, attachMagneticInteractions } from "../app/motion";
 
 function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" | "up" }) {
   const paths = {
@@ -480,7 +480,12 @@ export default function HomePage() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-portfolio-motion-root]");
     if (!root) return;
-    return attachMagneticInteractions(root);
+    const detachMagnetic = attachMagneticInteractions(root);
+    const detachScrollMotion = attachHeroScrollMotion(root);
+    return () => {
+      detachMagnetic();
+      detachScrollMotion();
+    };
   }, []);
 
   useEffect(() => {
