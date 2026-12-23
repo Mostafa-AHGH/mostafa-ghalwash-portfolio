@@ -5,7 +5,7 @@ import { getPublishedProjects, getAssetUrl } from "../app/data";
 import siteContent from "../data/site-content.json";
 import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
-import { attachHeroScrollMotion, attachMagneticInteractions } from "../app/motion";
+import { attachHeroPointerMotion, attachHeroScrollMotion, attachMagneticInteractions } from "../app/motion";
 
 function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" | "up" }) {
   const paths = {
@@ -481,9 +481,11 @@ export default function HomePage() {
     const root = document.querySelector<HTMLElement>("[data-portfolio-motion-root]");
     if (!root) return;
     const detachMagnetic = attachMagneticInteractions(root);
+    const detachHeroPointer = attachHeroPointerMotion(root);
     const detachScrollMotion = attachHeroScrollMotion(root);
     return () => {
       detachMagnetic();
+      detachHeroPointer();
       detachScrollMotion();
     };
   }, []);
