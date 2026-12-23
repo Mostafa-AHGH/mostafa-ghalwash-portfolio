@@ -1771,3 +1771,12 @@
     will-change:auto;
   }
 }
+
+
+/* Hero pointer parallax uses the independent CSS translate property, leaving layout and GSAP transforms intact. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .heroPortraitOrbit,.heroPortraitGlow{will-change:translate}
+}
+@media (prefers-reduced-motion:reduce){
+  .heroPortraitOrbit,.heroPortraitGlow{translate:none!important;will-change:auto}
+}
