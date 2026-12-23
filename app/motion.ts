@@ -54,7 +54,7 @@ export function attachMagneticInteractions(root: HTMLElement): () => void {
 
 export function attachHeroScrollMotion(root: HTMLElement): () => void {
   let disposed = false;
-  let revert = () => undefined;
+  let revert: () => void = () => {};
 
   void Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
     .then(([gsapModule, scrollTriggerModule]) => {
