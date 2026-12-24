@@ -2550,7 +2550,7 @@
 .deckProgressTrack{grid-column:1/-1;grid-row:1;height:2px!important}.deckSlideTabs{grid-column:1;grid-row:2;justify-content:flex-start!important;gap:clamp(10px,2vw,25px)!important;overflow-x:auto}.deckScrollLabel{grid-column:2;grid-row:2;font:700 7px var(--font-family-display);letter-spacing:1px;color:#918981;white-space:nowrap}.deckScrollLabel b{color:var(--deck-red);margin-left:10px}
 .deckPage a,.deckPage a:visited,.deckPage a:hover,.deckPage a:focus{text-decoration:none!important}
 .deckPage a:focus-visible,.deckPage button:focus-visible{outline:1px solid var(--deck-red);outline-offset:4px}
-.deckSlide [data-motion]{opacity:0;transform:translate3d(var(--enter-x,0),var(--enter-y,28px),0) scale(.985);filter:blur(7px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter .8s}
+.deckSlide [data-motion]{opacity:1;transform:translate3d(0,0,0) scale(1);filter:none;transition:opacity .85s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter .8s}
 .deckSlide.is-in-view [data-motion]{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 .deckSlide[data-scroll-direction="up"] [data-motion="left"]{--enter-x:52px;--enter-y:-12px}.deckSlide[data-scroll-direction="up"] [data-motion="right"]{--enter-x:-52px;--enter-y:12px}.deckSlide[data-scroll-direction="down"] [data-motion="left"]{--enter-x:-52px;--enter-y:12px}.deckSlide[data-scroll-direction="down"] [data-motion="right"]{--enter-x:52px;--enter-y:-12px}
 .deckSlide [data-motion="depth"]{--enter-x:34px;--enter-y:42px}.deckSlide [data-motion="zoom"]{--enter-x:0;--enter-y:0}.deckSlide [data-motion="bottom"]{--enter-y:48px}.deckSlide [data-motion="top"]{--enter-y:-44px}
@@ -2561,3 +2561,54 @@
 /* Scroll choreography overrides older entrance-only keyframes. */
 .deckSlide [data-motion]{animation:none!important}
 .deckProjectCard[data-motion-item] .deckProjectVisual,.deckProjectCard[data-motion-item] .deckProjectInfo,.deckLogoTile img[data-motion]{animation:none!important}
+
+
+/* Lenis + GSAP cinematic scroll system */
+.deckPage{isolation:isolate!important}
+.deckAtmosphere{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate;contain:strict;
+}
+.deckAtmosphereLayer{
+  position:absolute;display:block;width:min(88vw,1120px);aspect-ratio:1;border-radius:50%;
+  filter:blur(54px);mix-blend-mode:screen;will-change:transform;opacity:.68;
+}
+.deckAtmosphereLayer:nth-child(1){
+  top:-48%;left:-32%;
+  background:radial-gradient(circle at 48% 50%,rgba(183,27,27,.34),rgba(183,27,27,.08) 38%,transparent 70%);
+}
+.deckAtmosphereLayer:nth-child(2){
+  top:2%;right:-38%;width:min(78vw,980px);opacity:.58;
+  background:radial-gradient(circle at 50% 48%,rgba(104,83,151,.27),rgba(104,83,151,.06) 42%,transparent 72%);
+}
+.deckAtmosphereLayer:nth-child(3){
+  bottom:-62%;left:8%;width:min(96vw,1220px);opacity:.54;
+  background:radial-gradient(circle at 50% 50%,rgba(170,104,67,.23),rgba(170,104,67,.045) 44%,transparent 72%);
+}
+.deckViewport{position:relative!important;z-index:1!important}
+.deckHeader{z-index:30!important}
+.deckControls{z-index:40!important}
+.deckSlide{background:transparent!important}
+.deckPage[data-gsap-scroll="true"] .deckSlide [data-motion],
+.deckPage[data-gsap-scroll="true"] .deckProjectCard,
+.deckPage[data-gsap-scroll="true"] .deckProjectVisual img,
+.deckPage[data-gsap-scroll="true"] .deckLogoTile{
+  transition:none!important;will-change:transform,opacity,filter;
+}
+.deckPage[data-gsap-scroll="true"] .deckProjectRail{
+  perspective:1400px;scroll-behavior:auto!important;overscroll-behavior-x:contain;overscroll-behavior-y:auto;
+}
+.deckPage[data-gsap-scroll="true"] .deckProjectCard{transform-style:preserve-3d;transform-origin:50% 55%}
+.deckPage a,.deckPage a:visited,.deckPage a:hover,.deckPage a:focus{text-decoration:none!important}
+@media(max-width:900px){
+  .deckAtmosphereLayer{filter:blur(38px);opacity:.48}
+  .deckAtmosphereLayer:nth-child(1){top:-34%;left:-48%}
+  .deckAtmosphereLayer:nth-child(2){right:-52%;top:12%}
+  .deckAtmosphereLayer:nth-child(3){bottom:-48%;left:-6%}
+}
+@media(prefers-reduced-motion:reduce){
+  .deckAtmosphereLayer{transform:none!important;filter:blur(24px)!important}
+  .deckPage[data-gsap-scroll="true"] .deckSlide [data-motion],
+  .deckPage[data-gsap-scroll="true"] .deckProjectCard,
+  .deckPage[data-gsap-scroll="true"] .deckProjectVisual img,
+  .deckPage[data-gsap-scroll="true"] .deckLogoTile{will-change:auto;transition:none!important}
+}
