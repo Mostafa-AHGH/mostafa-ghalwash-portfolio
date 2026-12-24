@@ -645,7 +645,7 @@ export default function HomePage() {
     const target = document.getElementById(ids[Math.max(0,Math.min(5,index))]);
     if (!target) return;
     const lenis = getPortfolioLenis();
-    if (lenis) lenis.scrollTo(target, { offset: -78, duration: 1.2 });
+    if (lenis) lenis.scrollTo(target, { offset: -78, lerp: 0.09 });
     else target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   };
 
@@ -800,7 +800,7 @@ export default function HomePage() {
           <div><span className={styles.deckEyebrow}>02 / SELECTED WORK</span><h1>SOCIAL <em>MEDIA</em></h1><p>{copy.socialDescription}</p></div>
           <div className={styles.deckSlideTools}><span>{String(socialProjects.length).padStart(2, "0")} PROJECTS <i>／</i> SCROLL OR DRAG</span></div>
         </div>
-        <div className={styles.deckProjectRail} data-motion="right" id="deck-social-rail" data-deck-rail data-lenis-prevent tabIndex={0} aria-label="Social media projects, horizontally scrollable">
+        <div className={styles.deckProjectRail} data-motion="right" id="deck-social-rail" data-deck-rail data-lenis-prevent-wheel tabIndex={0} aria-label="Social media projects, horizontally scrollable">
           {socialProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="social" />)}
         </div>
         <div className={styles.deckSlideFoot} data-motion="bottom"><span>HORIZONTAL SCROLL / DRAG TO BROWSE ALL PROJECTS</span><span>01 — {String(socialProjects.length).padStart(2, "0")}</span></div>
@@ -811,7 +811,7 @@ export default function HomePage() {
           <div><span className={styles.deckEyebrow}>03 / CONCEPT-LED ADVERTISING</span><h1>KEY <em>VISUALS</em></h1><p>{copy.keyVisualDescription}</p></div>
           <div className={styles.deckSlideTools}><span>{String(keyVisualProjects.length).padStart(2, "0")} CAMPAIGNS <i>／</i> SCROLL OR DRAG</span></div>
         </div>
-        <div className={styles.deckProjectRail} data-motion="depth" id="deck-campaign-rail" data-deck-rail data-lenis-prevent tabIndex={0} aria-label="Key visual campaigns, horizontally scrollable">
+        <div className={styles.deckProjectRail} data-motion="depth" id="deck-campaign-rail" data-deck-rail data-lenis-prevent-wheel tabIndex={0} aria-label="Key visual campaigns, horizontally scrollable">
           {keyVisualProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="campaign" />)}
         </div>
         <div className={styles.deckSlideFoot} data-motion="left"><span>SELECT A CAMPAIGN TO OPEN ITS FULL VISUAL STORY</span><span>01 — {String(keyVisualProjects.length).padStart(2, "0")}</span></div>
