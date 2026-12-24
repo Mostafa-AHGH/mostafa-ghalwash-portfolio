@@ -743,7 +743,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.deckSlide} aria-label="Social media projects" data-motion-slide="social" data-deck-section data-scroll-direction={scrollDirection}>
+      <section className={styles.deckSlide} id="social" aria-label="Social media projects" data-motion-slide="social" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideHeading} data-motion="left">
           <div><span className={styles.deckEyebrow}>02 / SELECTED WORK</span><h1>SOCIAL <em>MEDIA</em></h1><p>{copy.socialDescription}</p></div>
           <div className={styles.deckSlideTools}><span>{String(socialProjects.length).padStart(2, "0")} PROJECTS <i>／</i> SCROLL OR DRAG</span></div>
@@ -754,7 +754,7 @@ export default function HomePage() {
         <div className={styles.deckSlideFoot} data-motion="bottom"><span>HORIZONTAL SCROLL / DRAG TO BROWSE ALL PROJECTS</span><span>01 — {String(socialProjects.length).padStart(2, "0")}</span></div>
       </section>
 
-      <section className={styles.deckSlide} aria-label="Key visual campaigns" data-motion-slide="campaigns" data-deck-section data-scroll-direction={scrollDirection}>
+      <section className={styles.deckSlide} id="campaigns" aria-label="Key visual campaigns" data-motion-slide="campaigns" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideHeading} data-motion="right">
           <div><span className={styles.deckEyebrow}>03 / CONCEPT-LED ADVERTISING</span><h1>KEY <em>VISUALS</em></h1><p>{copy.keyVisualDescription}</p></div>
           <div className={styles.deckSlideTools}><span>{String(keyVisualProjects.length).padStart(2, "0")} CAMPAIGNS <i>／</i> SCROLL OR DRAG</span></div>
@@ -765,7 +765,7 @@ export default function HomePage() {
         <div className={styles.deckSlideFoot} data-motion="left"><span>SELECT A CAMPAIGN TO OPEN ITS FULL VISUAL STORY</span><span>01 — {String(keyVisualProjects.length).padStart(2, "0")}</span></div>
       </section>
 
-      <section className={styles.deckSlide} aria-label="Brand identities" data-motion-slide="branding" data-deck-section data-scroll-direction={scrollDirection}>
+      <section className={styles.deckSlide} id="branding" aria-label="Brand identities" data-motion-slide="branding" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideHeading} data-motion="top">
           <div><span className={styles.deckEyebrow}>04 / IDENTITY SYSTEMS</span><h1>BUILT TO BE <em>RECOGNISED.</em></h1><p>{copy.brandingDescription}</p></div>
           <span className={styles.deckLogoCount}>{String(brandingLogos.length).padStart(2, "0")} BRAND MARKS</span>
@@ -790,7 +790,7 @@ export default function HomePage() {
         <div className={styles.deckSlideFoot} data-motion="bottom"><span>BRAND MARKS / VISUAL PERSONALITIES / CONSISTENCY</span><span>11+ IDENTITIES</span></div>
       </section>
 
-      <section className={styles.deckSlide} aria-label="About, capabilities, and process" data-motion-slide="profile" data-deck-section data-scroll-direction={scrollDirection}>
+      <section className={styles.deckSlide} id="profile" aria-label="About, capabilities, and process" data-motion-slide="profile" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideHeading} data-motion="left">
           <div><span className={styles.deckEyebrow}>05 / THE THINKING BEHIND THE VISUALS</span><h1>DESIGN WITH <em>INTENT.</em></h1></div>
           <span className={styles.deckLogoCount}>ABOUT / CAPABILITIES / PROCESS</span>
@@ -820,7 +820,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={`${styles.deckSlide} ${styles.deckContact}`} aria-label="Contact" data-motion-slide="contact" data-deck-section data-scroll-direction={scrollDirection}>
+      <section className={`${styles.deckSlide} ${styles.deckContact}`} id="contact" aria-label="Contact" data-motion-slide="contact" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideMeta} data-motion="top"><span>06 / HAVE A PROJECT IN MIND?</span><span>LET'S MAKE SOMETHING THAT FEELS RIGHT</span></div>
         <div className={styles.deckContactGrid}>
           <div className={styles.deckContactMain} data-motion="left">
