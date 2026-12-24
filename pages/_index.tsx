@@ -6,6 +6,8 @@ import siteContent from "../data/site-content.json";
 import brandingLogoData from "../data/branding-logos.json";
 import styles from "./_index.module.css";
 import { attachHeroPointerMotion, attachHeroScrollMotion, attachMagneticInteractions, attachShowcasePointerMotion } from "../app/motion";
+import { attachCinematicScrollMotion } from "../app/scrollScenes";
+import { getPortfolioLenis } from "../app/scroll";
 
 function ArrowIcon({ direction = "diagonal" }: { direction?: "diagonal" | "left" | "right" | "down" | "up" }) {
   const paths = {
@@ -640,7 +642,11 @@ export default function HomePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const goToSlide = (index: number) => {
     const ids=["top","social","campaigns","branding","profile","contact"];
-    document.getElementById(ids[Math.max(0,Math.min(5,index))])?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+    const target = document.getElementById(ids[Math.max(0,Math.min(5,index))]);
+    if (!target) return;
+    const lenis = getPortfolioLenis();
+    if (lenis) lenis.scrollTo(target, { offset: -78, duration: 1.2 });
+    else target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   };
 
   useEffect(() => {
@@ -648,9 +654,11 @@ export default function HomePage() {
     if (!root) return;
     const detachMagnetic = attachMagneticInteractions(root);
     const detachHeroPointer = attachHeroPointerMotion(root);
+    const detachScrollMotion = attachCinematicScrollMotion(root);
     return () => {
       detachMagnetic();
       detachHeroPointer();
+      detachScrollMotion();
     };
   }, []);
 
@@ -670,13 +678,59 @@ export default function HomePage() {
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);update();
     return()=>{if(frame)cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);};
   },[]);
-  useEffect(()=>{const cleanups:Array<()=>void>=[];document.querySelectorAll<HTMLElement>("[data-deck-rail]").forEach(rail=>{
-    let startX=0,scrollLeft=0,pointerId:number|null=null,dragged=false;
-    const down=(e:PointerEvent)=>{if(e.pointerType!=="mouse"||e.button!==0||(e.target as Element).closest("button"))return;pointerId=e.pointerId;startX=e.clientX;scrollLeft=rail.scrollLeft;dragged=false;rail.classList.add("is-dragging");rail.setPointerCapture(pointerId);};
-    const move=(e:PointerEvent)=>{if(pointerId!==e.pointerId)return;const dx=e.clientX-startX;if(Math.abs(dx)>4)dragged=true;if(dragged){rail.scrollLeft=scrollLeft-dx;e.preventDefault();}};
-    const end=(e:PointerEvent)=>{if(pointerId!==e.pointerId)return;pointerId=null;rail.classList.remove("is-dragging");if(dragged){const suppress=(click:MouseEvent)=>{click.preventDefault();click.stopPropagation();rail.removeEventListener("click",suppress,true);};rail.addEventListener("click",suppress,true);setTimeout(()=>rail.removeEventListener("click",suppress,true),0);}};
-    rail.addEventListener("pointerdown",down);rail.addEventListener("pointermove",move);rail.addEventListener("pointerup",end);rail.addEventListener("pointercancel",end);
-    cleanups.push(()=>{rail.removeEventListener("pointerdown",down);rail.removeEventListener("pointermove",move);rail.removeEventListener("pointerup",end);rail.removeEventListener("pointercancel",end);});});return()=>cleanups.forEach(fn=>fn());},[]);
+  useEffect(() => {
+    const cleanups: Array<() => void> = [];
+    document.querySelectorAll<HTMLElement>("[data-deck-rail]").forEach(rail => {
+      let startX = 0, scrollLeft = 0, pointerId: number | null = null, dragged = false;
+      const down = (e: PointerEvent) => {
+        if (e.pointerType !== "mouse" || e.button !== 0 || (e.target as Element).closest("button")) return;
+        pointerId = e.pointerId; startX = e.clientX; scrollLeft = rail.scrollLeft; dragged = false;
+        rail.classList.add("is-dragging"); rail.setPointerCapture(pointerId);
+      };
+      const move = (e: PointerEvent) => {
+        if (pointerId !== e.pointerId) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) dragged = true;
+        if (dragged) { rail.scrollLeft = scrollLeft - dx; e.preventDefault(); }
+      };
+      const end = (e: PointerEvent) => {
+        if (pointerId !== e.pointerId) return;
+        pointerId = null; rail.classList.remove("is-dragging");
+        if (dragged) {
+          const suppress = (click: MouseEvent) => { click.preventDefault(); click.stopPropagation(); rail.removeEventListener("click", suppress, true); };
+          rail.addEventListener("click", suppress, true);
+          setTimeout(() => rail.removeEventListener("click", suppress, true), 0);
+        }
+      };
+      const wheel = (event: WheelEvent) => {
+        if (!event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+        const max = rail.scrollWidth - rail.clientWidth;
+        if (max <= 1) return;
+        let delta = event.deltaY;
+        if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) delta *= 16;
+        else if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) delta *= window.innerHeight;
+        const current = rail.scrollLeft;
+        const next = Math.max(0, Math.min(max, current + delta * 1.08));
+        if (Math.abs(next - current) < 1) return;
+        event.preventDefault();
+        event.stopPropagation();
+        rail.scrollLeft = next;
+      };
+      rail.addEventListener("pointerdown", down);
+      rail.addEventListener("pointermove", move);
+      rail.addEventListener("pointerup", end);
+      rail.addEventListener("pointercancel", end);
+      rail.addEventListener("wheel", wheel, { passive: false });
+      cleanups.push(() => {
+        rail.removeEventListener("pointerdown", down);
+        rail.removeEventListener("pointermove", move);
+        rail.removeEventListener("pointerup", end);
+        rail.removeEventListener("pointercancel", end);
+        rail.removeEventListener("wheel", wheel);
+      });
+    });
+    return () => cleanups.forEach(fn => fn());
+  }, []);
 
   const services = [
     { title: copy.service1, description: "Distinctive identities and flexible visual systems." },
@@ -692,6 +746,11 @@ export default function HomePage() {
   ];
 
   return <main className={styles.deckPage} dir="ltr" data-portfolio-motion-root>
+    <div className={styles.deckAtmosphere} aria-hidden="true">
+      <span className={styles.deckAtmosphereLayer} data-atmosphere-layer="red" />
+      <span className={styles.deckAtmosphereLayer} data-atmosphere-layer="violet" />
+      <span className={styles.deckAtmosphereLayer} data-atmosphere-layer="amber" />
+    </div>
     <div className={styles.grain} aria-hidden="true" />
     <header className={styles.deckHeader}>
       <button className={styles.deckLogo} type="button" onClick={() => goToSlide(0)} aria-label="Back to introduction">
@@ -741,7 +800,7 @@ export default function HomePage() {
           <div><span className={styles.deckEyebrow}>02 / SELECTED WORK</span><h1>SOCIAL <em>MEDIA</em></h1><p>{copy.socialDescription}</p></div>
           <div className={styles.deckSlideTools}><span>{String(socialProjects.length).padStart(2, "0")} PROJECTS <i>／</i> SCROLL OR DRAG</span></div>
         </div>
-        <div className={styles.deckProjectRail} data-motion="right" id="deck-social-rail" data-deck-rail tabIndex={0} aria-label="Social media projects, horizontally scrollable">
+        <div className={styles.deckProjectRail} data-motion="right" id="deck-social-rail" data-deck-rail data-lenis-prevent tabIndex={0} aria-label="Social media projects, horizontally scrollable">
           {socialProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="social" />)}
         </div>
         <div className={styles.deckSlideFoot} data-motion="bottom"><span>HORIZONTAL SCROLL / DRAG TO BROWSE ALL PROJECTS</span><span>01 — {String(socialProjects.length).padStart(2, "0")}</span></div>
@@ -752,7 +811,7 @@ export default function HomePage() {
           <div><span className={styles.deckEyebrow}>03 / CONCEPT-LED ADVERTISING</span><h1>KEY <em>VISUALS</em></h1><p>{copy.keyVisualDescription}</p></div>
           <div className={styles.deckSlideTools}><span>{String(keyVisualProjects.length).padStart(2, "0")} CAMPAIGNS <i>／</i> SCROLL OR DRAG</span></div>
         </div>
-        <div className={styles.deckProjectRail} data-motion="depth" id="deck-campaign-rail" data-deck-rail tabIndex={0} aria-label="Key visual campaigns, horizontally scrollable">
+        <div className={styles.deckProjectRail} data-motion="depth" id="deck-campaign-rail" data-deck-rail data-lenis-prevent tabIndex={0} aria-label="Key visual campaigns, horizontally scrollable">
           {keyVisualProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="campaign" />)}
         </div>
         <div className={styles.deckSlideFoot} data-motion="left"><span>SELECT A CAMPAIGN TO OPEN ITS FULL VISUAL STORY</span><span>01 — {String(keyVisualProjects.length).padStart(2, "0")}</span></div>
