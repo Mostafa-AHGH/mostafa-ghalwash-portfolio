@@ -363,7 +363,8 @@ function JourneyLauncher({
       href: "#social-media",
       image: previewOf(socialProject),
       alt: socialProject?.titleEn || "Social media design projects",
-      meta: "DIGITAL / CONTENT"
+      meta: "DIGITAL / CONTENT",
+      logo: false
     },
     {
       id: "02",
@@ -373,7 +374,8 @@ function JourneyLauncher({
       href: "#key-visuals",
       image: previewOf(keyVisualProject),
       alt: keyVisualProject?.titleEn || "Key visual campaign projects",
-      meta: "CONCEPT / CAMPAIGN"
+      meta: "CONCEPT / CAMPAIGN",
+      logo: false
     },
     {
       id: "03",
