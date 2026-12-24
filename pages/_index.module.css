@@ -2529,10 +2529,10 @@
 .deckSlide:before{background:radial-gradient(ellipse at 82% 28%,rgba(237,41,41,.17),transparent 34%),radial-gradient(ellipse at 18% 78%,rgba(110,62,48,.13),transparent 40%);transform:translate3d(calc(var(--section-progress,0)*-5%),calc(var(--section-progress,0)*3%),0) scale(1.08);filter:blur(10px)}
 .deckSlide:after{background:linear-gradient(118deg,transparent 15%,rgba(255,255,255,.035) 48%,transparent 78%);transform:translate3d(calc(var(--section-progress,0)*9%),0,0)}
 .deckSlide:nth-child(1):before{background:radial-gradient(ellipse at 78% 42%,rgba(183,27,27,.25),transparent 40%),radial-gradient(ellipse at 18% 80%,rgba(255,255,255,.06),transparent 32%)}
-.deckSlide:nth-child(2):before{background:radial-gradient(ellipse at 18% 30%,rgba(30,91,90,.14),transparent 42%),radial-gradient(ellipse at 85% 80%,rgba(237,41,41,.19),transparent 38%)}
+.deckSlide:nth-child(2):before{background:radial-gradient(ellipse at 18% 30%,rgba(65,72,122,.15),transparent 42%),radial-gradient(ellipse at 85% 80%,rgba(237,41,41,.19),transparent 38%)}
 .deckSlide:nth-child(3):before{background:radial-gradient(ellipse at 80% 24%,rgba(170,88,42,.18),transparent 38%),radial-gradient(ellipse at 15% 80%,rgba(237,41,41,.14),transparent 40%)}
 .deckSlide:nth-child(4):before{background:radial-gradient(ellipse at 28% 20%,rgba(108,79,137,.15),transparent 38%),radial-gradient(ellipse at 84% 78%,rgba(237,41,41,.13),transparent 40%)}
-.deckSlide:nth-child(5):before{background:radial-gradient(ellipse at 80% 20%,rgba(52,105,100,.13),transparent 40%),radial-gradient(ellipse at 12% 80%,rgba(237,41,41,.15),transparent 38%)}
+.deckSlide:nth-child(5):before{background:radial-gradient(ellipse at 80% 20%,rgba(112,75,130,.14),transparent 40%),radial-gradient(ellipse at 12% 80%,rgba(237,41,41,.15),transparent 38%)}
 .deckSlide:nth-child(6):before{background:radial-gradient(ellipse at 15% 75%,rgba(237,41,41,.23),transparent 40%),radial-gradient(ellipse at 85% 20%,rgba(153,87,45,.14),transparent 38%)}
 .deckCover{min-height:calc(100svh - 66px)!important}
 .deckProjectRail{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-behavior:smooth;cursor:grab;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(237,41,41,.65) rgba(255,255,255,.08)}
