@@ -672,7 +672,7 @@ export default function HomePage() {
   },[]);
   useEffect(()=>{const cleanups:Array<()=>void>=[];document.querySelectorAll<HTMLElement>("[data-deck-rail]").forEach(rail=>{
     let startX=0,scrollLeft=0,pointerId:number|null=null,dragged=false;
-    const down=(e:PointerEvent)=>{if(e.pointerType!=="mouse"||e.button!==0||(e.target as Element).closest("a,button"))return;pointerId=e.pointerId;startX=e.clientX;scrollLeft=rail.scrollLeft;dragged=false;rail.classList.add("is-dragging");rail.setPointerCapture(pointerId);};
+    const down=(e:PointerEvent)=>{if(e.pointerType!=="mouse"||e.button!==0||(e.target as Element).closest("button"))return;pointerId=e.pointerId;startX=e.clientX;scrollLeft=rail.scrollLeft;dragged=false;rail.classList.add("is-dragging");rail.setPointerCapture(pointerId);};
     const move=(e:PointerEvent)=>{if(pointerId!==e.pointerId)return;const dx=e.clientX-startX;if(Math.abs(dx)>4)dragged=true;if(dragged){rail.scrollLeft=scrollLeft-dx;e.preventDefault();}};
     const end=(e:PointerEvent)=>{if(pointerId!==e.pointerId)return;pointerId=null;rail.classList.remove("is-dragging");if(dragged){const suppress=(click:MouseEvent)=>{click.preventDefault();click.stopPropagation();rail.removeEventListener("click",suppress,true);};rail.addEventListener("click",suppress,true);setTimeout(()=>rail.removeEventListener("click",suppress,true),0);}};
     rail.addEventListener("pointerdown",down);rail.addEventListener("pointermove",move);rail.addEventListener("pointerup",end);rail.addEventListener("pointercancel",end);
