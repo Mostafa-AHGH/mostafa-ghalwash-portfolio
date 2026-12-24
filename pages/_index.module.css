@@ -2514,3 +2514,13 @@
     animation:none!important;opacity:1!important;transform:none!important;will-change:auto!important;
   }
 }
+
+/* Keep every presentation link clean: no browser or inherited underline in any state. */
+.deckPage a,
+.deckPage a:visited,
+.deckPage a:hover,
+.deckPage a:focus,
+.deckPage a:focus-visible,
+.deckPage a:active{
+  text-decoration:none!important;
+}
