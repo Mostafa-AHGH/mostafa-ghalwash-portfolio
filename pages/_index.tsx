@@ -590,7 +590,7 @@ function DeckProjectCard({ project, index, kind }: { project: ProjectRecord; ind
   const preview = project.previewImage && gallery.includes(project.previewImage)
     ? project.previewImage
     : gallery.find(Boolean) || project.previewImage || "";
-  return <article className={styles.deckProjectCard}>
+  return <article className={styles.deckProjectCard} data-motion-item style={{ "--motion-delay": `${150 + Math.min(index, 10) * 48}ms` } as React.CSSProperties}>
     <Link
       to={"/project/" + project.slug}
       state={{ backgroundLocation: location }}
@@ -636,6 +636,7 @@ export default function HomePage() {
   ].filter(item => item.href && item.href.trim());
 
   const [activeSlide, setActiveSlide] = useState(0);
+  const [scrollDirection, setScrollDirection] = useState<"down" | "up">("down");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const pointerStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
@@ -643,6 +644,8 @@ export default function HomePage() {
 
   const goToSlide = (index: number) => {
     const next = Math.max(0, Math.min(DECK_SLIDES.length - 1, index));
+    if (next === activeSlide) return;
+    setScrollDirection(next > activeSlide ? "down" : "up");
     setActiveSlide(next);
   };
 
@@ -792,10 +795,10 @@ export default function HomePage() {
       onPointerCancel={() => { pointerStartRef.current = null; }}
       aria-live="polite"
     >
-      {activeSlide === 0 && <section className={`${styles.deckSlide} ${styles.deckCover}`} id="top" key="cover" aria-label="Introduction">
-        <div className={styles.deckSlideMeta}><span>INDEPENDENT GRAPHIC DESIGNER <i>／</i> EGYPT</span><span>01 — 06 <b>INTRODUCTION</b></span></div>
+      {activeSlide === 0 && <section className={`${styles.deckSlide} ${styles.deckCover}`} id="top" key="cover" aria-label="Introduction" data-motion-slide="cover" data-scroll-direction={scrollDirection}>
+        <div className={styles.deckSlideMeta} data-motion="top"><span>INDEPENDENT GRAPHIC DESIGNER <i>／</i> EGYPT</span><span>01 — 06 <b>INTRODUCTION</b></span></div>
         <div className={styles.deckCoverGrid}>
-          <div className={styles.deckCoverCopy}>
+          <div className={styles.deckCoverCopy} data-motion="left">
             <p className={styles.heroEyebrow}><i /> {copy.heroRole}</p>
             <HeroTypewriter />
             <p className={styles.deckCoverDescription}>{copy.intro}</p>
@@ -804,7 +807,7 @@ export default function HomePage() {
               <button type="button" className={styles.deckTextButton} data-magnetic onClick={() => goToSlide(5)}>LET'S TALK <ArrowIcon direction="diagonal" /></button>
             </div>
           </div>
-          <div className={styles.deckPortrait} aria-label="Portrait of Mostafa Ghalwash">
+          <div className={styles.deckPortrait} data-motion="right" aria-label="Portrait of Mostafa Ghalwash">
             <div className={styles.heroPortraitOrbit} aria-hidden="true"><i /><i /><i /><b><SparkIcon /></b></div>
             <div className={styles.heroPortraitGlow} />
             <span className={styles.deckPortraitIndex}>01</span>
@@ -812,46 +815,47 @@ export default function HomePage() {
             <span className={styles.deckPortraitHint}>HOVER TO REVEAL COLOR</span>
           </div>
         </div>
-        <div className={styles.deckCoverFooter}>
+        <div className={styles.deckCoverFooter} data-motion="bottom">
           <span>{copy.heroSpecialties}</span>
           <span><b>03+</b> YEARS <i>·</i> <b>35+</b> PROJECTS</span>
           <span>USE ← → TO NAVIGATE</span>
         </div>
       </section>}
 
-      {activeSlide === 1 && <section className={styles.deckSlide} key="social" aria-label="Social media projects">
-        <div className={styles.deckSlideHeading}>
+      {activeSlide === 1 && <section className={styles.deckSlide} key="social" aria-label="Social media projects" data-motion-slide="social" data-scroll-direction={scrollDirection}>
+        <div className={styles.deckSlideHeading} data-motion="left">
           <div><span className={styles.deckEyebrow}>02 / SELECTED WORK</span><h1>SOCIAL <em>MEDIA</em></h1><p>{copy.socialDescription}</p></div>
           <div className={styles.deckSlideTools}><span>{String(socialProjects.length).padStart(2, "0")} PROJECTS</span><button type="button" onClick={() => moveProjectRail("deck-social-rail", -1)} aria-label="Scroll projects left"><ArrowIcon direction="left" /></button><button type="button" onClick={() => moveProjectRail("deck-social-rail", 1)} aria-label="Scroll projects right"><ArrowIcon direction="right" /></button></div>
         </div>
-        <div className={styles.deckProjectRail} id="deck-social-rail" data-deck-rail tabIndex={0} aria-label="Social media projects, horizontally scrollable">
+        <div className={styles.deckProjectRail} data-motion="right" id="deck-social-rail" data-deck-rail tabIndex={0} aria-label="Social media projects, horizontally scrollable">
           {socialProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="social" />)}
         </div>
-        <div className={styles.deckSlideFoot}><span>DRAG OR SHIFT THE WHEEL TO BROWSE ALL PROJECTS</span><span>01 — {String(socialProjects.length).padStart(2, "0")}</span></div>
+        <div className={styles.deckSlideFoot} data-motion="bottom"><span>DRAG OR SHIFT THE WHEEL TO BROWSE ALL PROJECTS</span><span>01 — {String(socialProjects.length).padStart(2, "0")}</span></div>
       </section>}
 
-      {activeSlide === 2 && <section className={styles.deckSlide} key="campaigns" aria-label="Key visual campaigns">
-        <div className={styles.deckSlideHeading}>
+      {activeSlide === 2 && <section className={styles.deckSlide} key="campaigns" aria-label="Key visual campaigns" data-motion-slide="campaigns" data-scroll-direction={scrollDirection}>
+        <div className={styles.deckSlideHeading} data-motion="right">
           <div><span className={styles.deckEyebrow}>03 / CONCEPT-LED ADVERTISING</span><h1>KEY <em>VISUALS</em></h1><p>{copy.keyVisualDescription}</p></div>
           <div className={styles.deckSlideTools}><span>{String(keyVisualProjects.length).padStart(2, "0")} CAMPAIGNS</span><button type="button" onClick={() => moveProjectRail("deck-campaign-rail", -1)} aria-label="Scroll campaigns left"><ArrowIcon direction="left" /></button><button type="button" onClick={() => moveProjectRail("deck-campaign-rail", 1)} aria-label="Scroll campaigns right"><ArrowIcon direction="right" /></button></div>
         </div>
-        <div className={styles.deckProjectRail} id="deck-campaign-rail" data-deck-rail tabIndex={0} aria-label="Key visual campaigns, horizontally scrollable">
+        <div className={styles.deckProjectRail} data-motion="depth" id="deck-campaign-rail" data-deck-rail tabIndex={0} aria-label="Key visual campaigns, horizontally scrollable">
           {keyVisualProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="campaign" />)}
         </div>
-        <div className={styles.deckSlideFoot}><span>SELECT A CAMPAIGN TO OPEN ITS FULL VISUAL STORY</span><span>01 — {String(keyVisualProjects.length).padStart(2, "0")}</span></div>
+        <div className={styles.deckSlideFoot} data-motion="left"><span>SELECT A CAMPAIGN TO OPEN ITS FULL VISUAL STORY</span><span>01 — {String(keyVisualProjects.length).padStart(2, "0")}</span></div>
       </section>}
 
-      {activeSlide === 3 && <section className={styles.deckSlide} key="branding" aria-label="Brand identities">
-        <div className={styles.deckSlideHeading}>
+      {activeSlide === 3 && <section className={styles.deckSlide} key="branding" aria-label="Brand identities" data-motion-slide="branding" data-scroll-direction={scrollDirection}>
+        <div className={styles.deckSlideHeading} data-motion="top">
           <div><span className={styles.deckEyebrow}>04 / IDENTITY SYSTEMS</span><h1>BUILT TO BE <em>RECOGNISED.</em></h1><p>{copy.brandingDescription}</p></div>
           <span className={styles.deckLogoCount}>{String(brandingLogos.length).padStart(2, "0")} BRAND MARKS</span>
         </div>
-        <div className={styles.deckLogoWall}>
+        <div className={styles.deckLogoWall} data-motion="depth">
           {brandingLogos.map((logo, index) => <div className={styles.deckLogoTile} key={logo}>
-            <img src={getAssetUrl(logo)} alt={`Brand identity mark ${index + 1}`} loading="lazy" decoding="async" />
+            <img src={getAssetUrl(logo)} alt={`Brand identity mark ${index + 1}`} loading="lazy" decoding="async" data-motion="zoom" style={{ "--motion-delay": `${130 + Math.min(index, 12) * 42}ms` } as React.CSSProperties} />
           </div>)}
           {identityProjects.map(project => <Link
             className={styles.deckIdentityProject}
+            data-motion="right"
             key={project.id}
             to={"/project/" + project.slug}
             state={{ backgroundLocation: location }}
@@ -862,16 +866,16 @@ export default function HomePage() {
             <b>OPEN PROJECT <ArrowIcon direction="diagonal" /></b>
           </Link>)}
         </div>
-        <div className={styles.deckSlideFoot}><span>BRAND MARKS / VISUAL PERSONALITIES / CONSISTENCY</span><span>11+ IDENTITIES</span></div>
+        <div className={styles.deckSlideFoot} data-motion="bottom"><span>BRAND MARKS / VISUAL PERSONALITIES / CONSISTENCY</span><span>11+ IDENTITIES</span></div>
       </section>}
 
-      {activeSlide === 4 && <section className={styles.deckSlide} key="profile" aria-label="About, capabilities, and process">
-        <div className={styles.deckSlideHeading}>
+      {activeSlide === 4 && <section className={styles.deckSlide} key="profile" aria-label="About, capabilities, and process" data-motion-slide="profile" data-scroll-direction={scrollDirection}>
+        <div className={styles.deckSlideHeading} data-motion="left">
           <div><span className={styles.deckEyebrow}>05 / THE THINKING BEHIND THE VISUALS</span><h1>DESIGN WITH <em>INTENT.</em></h1></div>
           <span className={styles.deckLogoCount}>ABOUT / CAPABILITIES / PROCESS</span>
         </div>
         <div className={styles.deckProfileGrid}>
-          <div className={styles.deckProfileIntro}>
+          <div className={styles.deckProfileIntro} data-motion="left">
             <span>THE APPROACH</span>
             <h2>{copy.aboutTitle}</h2>
             <p>{copy.aboutText}</p>
@@ -880,38 +884,38 @@ export default function HomePage() {
               <div><strong>35<span>+</span></strong><small>{copy.projects}</small></div>
             </div>
           </div>
-          <div className={styles.deckCapabilities}>
+          <div className={styles.deckCapabilities} data-motion="right">
             <div className={styles.deckCapabilitiesHead}><span>WHAT I DO</span><span>01 — 04</span></div>
             <div className={styles.deckServiceGrid}>
-              {services.map((service, index) => <article className={styles.deckServiceCard} key={service.title}>
+              {services.map((service, index) => <article className={styles.deckServiceCard} data-motion="bottom" style={{ "--motion-delay": `${170 + index * 90}ms` } as React.CSSProperties} key={service.title}>
                 <span>{String(index + 1).padStart(2, "0")}</span><h3>{service.title}</h3><p>{service.description}</p>
               </article>)}
             </div>
           </div>
         </div>
-        <div className={styles.deckProcess}>
+        <div className={styles.deckProcess} data-motion="bottom">
           <span>HOW I WORK</span>
-          <div>{process.map(step => <div key={step.number}><i>{step.number}</i><b>{step.title}</b></div>)}</div>
+          <div>{process.map(step => <div key={step.number} data-motion="left" style={{ "--motion-delay": `${240 + Number(step.number) * 70}ms` } as React.CSSProperties}><i>{step.number}</i><b>{step.title}</b></div>)}</div>
         </div>
       </section>}
 
-      {activeSlide === 5 && <section className={`${styles.deckSlide} ${styles.deckContact}`} key="contact" aria-label="Contact">
-        <div className={styles.deckSlideMeta}><span>06 / HAVE A PROJECT IN MIND?</span><span>LET'S MAKE SOMETHING THAT FEELS RIGHT</span></div>
+      {activeSlide === 5 && <section className={`${styles.deckSlide} ${styles.deckContact}`} key="contact" aria-label="Contact" data-motion-slide="contact" data-scroll-direction={scrollDirection}>
+        <div className={styles.deckSlideMeta} data-motion="top"><span>06 / HAVE A PROJECT IN MIND?</span><span>LET'S MAKE SOMETHING THAT FEELS RIGHT</span></div>
         <div className={styles.deckContactGrid}>
-          <div className={styles.deckContactMain}>
+          <div className={styles.deckContactMain} data-motion="left">
             <span className={styles.deckEyebrow}>AVAILABLE FOR SELECTED PROJECTS</span>
             <h1>LET'S GIVE IT A <em>POINT OF VIEW.</em></h1>
             <p>Have an idea, a brief, or a brand that needs a stronger visual direction? Let's talk.</p>
             <a className={styles.deckContactCta} href={copy.contactWhatsappUrl || copy.contactButtonUrl} target="_blank" rel="noopener noreferrer">START A CONVERSATION <ArrowIcon direction="diagonal" /></a>
           </div>
-          <div className={styles.deckContactLinks}>
+          <div className={styles.deckContactLinks} data-motion="right">
             <span>FIND ME / SAY HELLO</span>
             {footerContacts.map(item => <a key={item.label} href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
               <i><FooterContactIcon name={item.icon} /></i><b>{item.label}</b><small>{item.detail}</small><ArrowIcon direction="diagonal" />
             </a>)}
           </div>
         </div>
-        <div className={styles.deckContactFooter}>
+        <div className={styles.deckContactFooter} data-motion="bottom">
           <a className={styles.deckContactLogo} href="#top" onClick={event => { event.preventDefault(); goToSlide(0); }}><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
           <span>{copy.copyright}</span><span>{copy.footer}</span>
         </div>
