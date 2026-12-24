@@ -2438,8 +2438,8 @@
 }
 @keyframes deckPanelArrival{from{opacity:.72}to{opacity:1}}
 .deckSlide [data-motion]{
-  opacity:0;
-  animation:deckElementArrival .82s cubic-bezier(.16,1,.3,1) var(--motion-delay,130ms) both;
+  opacity:1;
+  animation:deckElementArrival .82s cubic-bezier(.16,1,.3,1) var(--motion-delay,130ms) backwards;
   will-change:opacity,transform,filter;
 }
 @keyframes deckElementArrival{
@@ -2461,11 +2461,11 @@
 .deckSlide[data-scroll-direction="up"] [data-motion="zoom"]{--motion-x:0;--motion-y:0;--motion-scale:.76;--motion-rotate:3deg}
 
 .deckProjectCard[data-motion-item] .deckProjectVisual{
-  animation:deckProjectVisualArrival .88s cubic-bezier(.16,1,.3,1) var(--motion-delay,160ms) both;
+  animation:deckProjectVisualArrival .88s cubic-bezier(.16,1,.3,1) var(--motion-delay,160ms) backwards;
   will-change:opacity,transform,filter;
 }
 .deckProjectCard[data-motion-item] .deckProjectInfo{
-  animation:deckProjectInfoArrival .68s cubic-bezier(.16,1,.3,1) var(--motion-delay,160ms) both;
+  animation:deckProjectInfoArrival .68s cubic-bezier(.16,1,.3,1) var(--motion-delay,160ms) backwards;
   will-change:opacity,transform;
 }
 @keyframes deckProjectVisualArrival{
@@ -2485,8 +2485,8 @@
 .deckSlide[data-motion-slide="campaigns"][data-scroll-direction="up"] .deckProjectCard:nth-child(even) .deckProjectVisual{--card-x:-48px;--card-y:-34px}
 
 .deckLogoTile img[data-motion]{
-  opacity:0;
-  animation:deckLogoMarkArrival .74s cubic-bezier(.16,1,.3,1) var(--motion-delay,150ms) both;
+  opacity:.83;
+  animation:deckLogoMarkArrival .74s cubic-bezier(.16,1,.3,1) var(--motion-delay,150ms) backwards;
   will-change:opacity,transform,filter;
 }
 @keyframes deckLogoMarkArrival{
@@ -2511,6 +2511,6 @@
 @media(prefers-reduced-motion:reduce){
   .deckSlide,.deckSlide [data-motion],.deckProjectCard[data-motion-item] .deckProjectVisual,
   .deckProjectCard[data-motion-item] .deckProjectInfo,.deckLogoTile img[data-motion]{
-    animation:none!important;opacity:1!important;filter:none!important;transform:none!important;will-change:auto!important;
+    animation:none!important;opacity:1!important;transform:none!important;will-change:auto!important;
   }
 }
