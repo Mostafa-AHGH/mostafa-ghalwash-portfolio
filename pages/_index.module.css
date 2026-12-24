@@ -2561,3 +2561,54 @@
 /* Scroll choreography overrides older entrance-only keyframes. */
 .deckSlide [data-motion]{animation:none!important}
 .deckProjectCard[data-motion-item] .deckProjectVisual,.deckProjectCard[data-motion-item] .deckProjectInfo,.deckLogoTile img[data-motion]{animation:none!important}
+
+
+/* Lenis + GSAP cinematic scroll system */
+.deckPage{isolation:isolate!important}
+.deckAtmosphere{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate;contain:strict;
+}
+.deckAtmosphereLayer{
+  position:absolute;display:block;width:min(88vw,1120px);aspect-ratio:1;border-radius:50%;
+  filter:blur(54px);mix-blend-mode:screen;will-change:transform;opacity:.68;
+}
+.deckAtmosphereLayer:nth-child(1){
+  top:-48%;left:-32%;
+  background:radial-gradient(circle at 48% 50%,rgba(183,27,27,.34),rgba(183,27,27,.08) 38%,transparent 70%);
+}
+.deckAtmosphereLayer:nth-child(2){
+  top:2%;right:-38%;width:min(78vw,980px);opacity:.58;
+  background:radial-gradient(circle at 50% 48%,rgba(104,83,151,.27),rgba(104,83,151,.06) 42%,transparent 72%);
+}
+.deckAtmosphereLayer:nth-child(3){
+  bottom:-62%;left:8%;width:min(96vw,1220px);opacity:.54;
+  background:radial-gradient(circle at 50% 50%,rgba(170,104,67,.23),rgba(170,104,67,.045) 44%,transparent 72%);
+}
+.deckViewport{position:relative!important;z-index:1!important}
+.deckHeader{z-index:30!important}
+.deckControls{z-index:40!important}
+.deckSlide{background:transparent!important}
+.deckPage[data-gsap-scroll="true"] .deckSlide [data-motion],
+.deckPage[data-gsap-scroll="true"] .deckProjectCard,
+.deckPage[data-gsap-scroll="true"] .deckProjectVisual img,
+.deckPage[data-gsap-scroll="true"] .deckLogoTile{
+  transition:none!important;will-change:transform,opacity,filter;
+}
+.deckPage[data-gsap-scroll="true"] .deckProjectRail{
+  perspective:1400px;scroll-behavior:auto!important;overscroll-behavior-x:contain;overscroll-behavior-y:auto;
+}
+.deckPage[data-gsap-scroll="true"] .deckProjectCard{transform-style:preserve-3d;transform-origin:50% 55%}
+.deckPage a,.deckPage a:visited,.deckPage a:hover,.deckPage a:focus{text-decoration:none!important}
+@media(max-width:900px){
+  .deckAtmosphereLayer{filter:blur(38px);opacity:.48}
+  .deckAtmosphereLayer:nth-child(1){top:-34%;left:-48%}
+  .deckAtmosphereLayer:nth-child(2){right:-52%;top:12%}
+  .deckAtmosphereLayer:nth-child(3){bottom:-48%;left:-6%}
+}
+@media(prefers-reduced-motion:reduce){
+  .deckAtmosphereLayer{transform:none!important;filter:blur(24px)!important}
+  .deckPage[data-gsap-scroll="true"] .deckSlide [data-motion],
+  .deckPage[data-gsap-scroll="true"] .deckProjectCard,
+  .deckPage[data-gsap-scroll="true"] .deckProjectVisual img,
+  .deckPage[data-gsap-scroll="true"] .deckLogoTile{will-change:auto;transition:none!important}
+}
