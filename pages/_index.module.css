@@ -2425,3 +2425,6 @@
   .deckProjectCard,.deckProjectVisual img,.deckProjectArrow,.deckLogoTile,.deckSlideTabs button,.deckProgressTrack span{transition:none!important}
   .deckPortrait .heroPortraitOrbit:before,.deckPortrait .heroPortraitOrbit:after{animation:none!important}
 }
+
+@keyframes deckOrbit{to{transform:rotate(348deg)}}
+@keyframes deckOrbitReverse{to{transform:rotate(-342deg)}}
