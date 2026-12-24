@@ -708,14 +708,7 @@ export default function HomePage() {
       </div>
     </header>
 
-    <div
-      className={styles.deckViewport}
-      ref={viewportRef}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={() => { pointerStartRef.current = null; }}
-      aria-live="polite"
-    >
+    <div className={styles.deckViewport}>
       <section className={`${styles.deckSlide} ${styles.deckCover}`} id="top" aria-label="Introduction" data-motion-slide="cover" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideMeta} data-motion="top"><span>INDEPENDENT GRAPHIC DESIGNER <i>／</i> EGYPT</span><span>01 — 06 <b>INTRODUCTION</b></span></div>
         <div className={styles.deckCoverGrid}>
@@ -848,6 +841,6 @@ export default function HomePage() {
       <nav className={styles.deckSlideTabs} aria-label="Jump to portfolio section">
         {DECK_SLIDES.map((slide,index)=><button key={slide.id} type="button" className={activeSlide===index?styles.deckSlideTabActive:""} onClick={()=>goToSlide(index)} aria-current={activeSlide===index?"location":undefined}><i>{slide.number}</i><span>{slide.label}</span></button>)}
       </nav><span className={styles.deckScrollLabel}>SCROLL TO EXPLORE <b>{String(activeSlide+1).padStart(2,"0")} / 06</b></span>
-    </footer>>
+    </footer>
   </main>;
 }
