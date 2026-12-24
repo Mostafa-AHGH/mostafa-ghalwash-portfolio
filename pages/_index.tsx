@@ -637,34 +637,10 @@ export default function HomePage() {
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [scrollDirection, setScrollDirection] = useState<"down" | "up">("down");
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const viewportRef = useRef<HTMLDivElement | null>(null);
-  const pointerStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
-  const lastWheelRef = useRef(0);
-
+  const [scrollProgress, setScrollProgress] = useState(0);
   const goToSlide = (index: number) => {
-    const next = Math.max(0, Math.min(DECK_SLIDES.length - 1, index));
-    if (next === activeSlide) return;
-    setScrollDirection(next > activeSlide ? "down" : "up");
-    setActiveSlide(next);
-  };
-
-  const moveProjectRail = (id: string, direction: -1 | 1) => {
-    const rail = document.getElementById(id);
-    if (!rail) return;
-    rail.scrollBy({
-      left: direction * Math.max(240, rail.clientWidth * 0.72),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-    });
-  };
-
-  const toggleFullscreen = async () => {
-    try {
-      if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
-      else await document.exitFullscreen?.();
-    } catch {
-      // Full-screen mode is an optional browser capability.
-    }
+    const ids=["top","social","campaigns","branding","profile","contact"];
+    document.getElementById(ids[Math.max(0,Math.min(5,index))])?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   };
 
   useEffect(() => {
@@ -681,81 +657,26 @@ export default function HomePage() {
   useEffect(() => {
     document.documentElement.classList.add("presentation-mode");
     document.body.classList.add("presentation-mode");
-    const updateFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener("fullscreenchange", updateFullscreen);
-    return () => {
-      document.documentElement.classList.remove("presentation-mode");
-      document.body.classList.remove("presentation-mode");
-      document.removeEventListener("fullscreenchange", updateFullscreen);
-    };
+    return () => { document.documentElement.classList.remove("presentation-mode"); document.body.classList.remove("presentation-mode"); };
   }, []);
 
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const target = event.target;
-      if (target instanceof HTMLElement && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName))) return;
-      if (target instanceof Element && target.closest("[data-deck-rail]")) return;
-      if (event.key === "ArrowRight" || event.key === "PageDown") {
-        event.preventDefault();
-        goToSlide(activeSlide + 1);
-      } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
-        event.preventDefault();
-        goToSlide(activeSlide - 1);
-      } else if (event.key === "Home") {
-        event.preventDefault();
-        goToSlide(0);
-      } else if (event.key === "End") {
-        event.preventDefault();
-        goToSlide(DECK_SLIDES.length - 1);
-      } else if (event.key === "Escape" && document.fullscreenElement) {
-        void document.exitFullscreen?.();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeSlide]);
-
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    const handleWheel = (event: WheelEvent) => {
-      const target = event.target;
-      const rail = target instanceof Element ? target.closest<HTMLElement>("[data-deck-rail]") : null;
-      if (rail) {
-        if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && Math.abs(event.deltaY) > 2) {
-          rail.scrollLeft += event.deltaY;
-          event.preventDefault();
-        }
-        return;
-      }
-      if (Math.abs(event.deltaY) < 12) return;
-      event.preventDefault();
-      const now = Date.now();
-      if (now - lastWheelRef.current < 680) return;
-      lastWheelRef.current = now;
-      goToSlide(activeSlide + (event.deltaY > 0 ? 1 : -1));
-    };
-    viewport.addEventListener("wheel", handleWheel, { passive: false });
-    return () => viewport.removeEventListener("wheel", handleWheel);
-  }, [activeSlide]);
-
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    const target = event.target;
-    if (target instanceof Element && target.closest("a,button,[data-deck-rail]")) return;
-    pointerStartRef.current = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
-  };
-
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    const start = pointerStartRef.current;
-    if (!start || start.pointerId !== event.pointerId) return;
-    pointerStartRef.current = null;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      goToSlide(activeSlide + (dx < 0 ? 1 : -1));
-    }
-  };
+    const sections=Array.from(document.querySelectorAll<HTMLElement>("[data-deck-section]"));let previousY=window.scrollY,frame=0;
+    const update=()=>{frame=0;const y=window.scrollY,direction=y>=previousY?"down":"up";if(Math.abs(y-previousY)>1)setScrollDirection(direction);previousY=y;
+      const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);setScrollProgress(Math.max(0,Math.min(1,y/max)));
+      let closest=Infinity,current=0;sections.forEach((section,index)=>{const r=section.getBoundingClientRect(),center=r.top+r.height*.5,d=Math.abs(center-window.innerHeight*.5);if(d<closest){closest=d;current=index;}
+        section.style.setProperty("--section-progress",String(Math.max(-1,Math.min(1,(window.innerHeight*.5-center)/Math.max(window.innerHeight,r.height)))));
+        section.dataset.scrollDirection=direction;section.classList.toggle("is-in-view",r.top<window.innerHeight*.82&&r.bottom>window.innerHeight*.18);});setActiveSlide(current);};
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);update();
+    return()=>{if(frame)cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);};
+  },[]);
+  useEffect(()=>{const cleanups:Array<()=>void>=[];document.querySelectorAll<HTMLElement>("[data-deck-rail]").forEach(rail=>{
+    let startX=0,scrollLeft=0,pointerId:number|null=null,dragged=false;
+    const down=(e:PointerEvent)=>{if(e.pointerType!=="mouse"||e.button!==0||(e.target as Element).closest("button"))return;pointerId=e.pointerId;startX=e.clientX;scrollLeft=rail.scrollLeft;dragged=false;rail.classList.add("is-dragging");rail.setPointerCapture(pointerId);};
+    const move=(e:PointerEvent)=>{if(pointerId!==e.pointerId)return;const dx=e.clientX-startX;if(Math.abs(dx)>4)dragged=true;if(dragged){rail.scrollLeft=scrollLeft-dx;e.preventDefault();}};
+    const end=(e:PointerEvent)=>{if(pointerId!==e.pointerId)return;pointerId=null;rail.classList.remove("is-dragging");if(dragged){const suppress=(click:MouseEvent)=>{click.preventDefault();click.stopPropagation();rail.removeEventListener("click",suppress,true);};rail.addEventListener("click",suppress,true);setTimeout(()=>rail.removeEventListener("click",suppress,true),0);}};
+    rail.addEventListener("pointerdown",down);rail.addEventListener("pointermove",move);rail.addEventListener("pointerup",end);rail.addEventListener("pointercancel",end);
+    cleanups.push(()=>{rail.removeEventListener("pointerdown",down);rail.removeEventListener("pointermove",move);rail.removeEventListener("pointerup",end);rail.removeEventListener("pointercancel",end);});});return()=>cleanups.forEach(fn=>fn());},[]);
 
   const services = [
     { title: copy.service1, description: "Distinctive identities and flexible visual systems." },
@@ -787,15 +708,8 @@ export default function HomePage() {
       </div>
     </header>
 
-    <div
-      className={styles.deckViewport}
-      ref={viewportRef}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={() => { pointerStartRef.current = null; }}
-      aria-live="polite"
-    >
-      {activeSlide === 0 && <section className={`${styles.deckSlide} ${styles.deckCover}`} id="top" key="cover" aria-label="Introduction" data-motion-slide="cover" data-scroll-direction={scrollDirection}>
+    <div className={styles.deckViewport}>
+      <section className={`${styles.deckSlide} ${styles.deckCover}`} id="top" aria-label="Introduction" data-motion-slide="cover" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideMeta} data-motion="top"><span>INDEPENDENT GRAPHIC DESIGNER <i>／</i> EGYPT</span><span>01 — 06 <b>INTRODUCTION</b></span></div>
         <div className={styles.deckCoverGrid}>
           <div className={styles.deckCoverCopy} data-motion="left">
@@ -818,33 +732,33 @@ export default function HomePage() {
         <div className={styles.deckCoverFooter} data-motion="bottom">
           <span>{copy.heroSpecialties}</span>
           <span><b>03+</b> YEARS <i>·</i> <b>35+</b> PROJECTS</span>
-          <span>USE ← → TO NAVIGATE</span>
+          <span>SCROLL TO EXPLORE</span>
         </div>
-      </section>}
+      </section>
 
-      {activeSlide === 1 && <section className={styles.deckSlide} key="social" aria-label="Social media projects" data-motion-slide="social" data-scroll-direction={scrollDirection}>
+      <section className={styles.deckSlide} id="social" aria-label="Social media projects" data-motion-slide="social" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideHeading} data-motion="left">
           <div><span className={styles.deckEyebrow}>02 / SELECTED WORK</span><h1>SOCIAL <em>MEDIA</em></h1><p>{copy.socialDescription}</p></div>
-          <div className={styles.deckSlideTools}><span>{String(socialProjects.length).padStart(2, "0")} PROJECTS</span><button type="button" onClick={() => moveProjectRail("deck-social-rail", -1)} aria-label="Scroll projects left"><ArrowIcon direction="left" /></button><button type="button" onClick={() => moveProjectRail("deck-social-rail", 1)} aria-label="Scroll projects right"><ArrowIcon direction="right" /></button></div>
+          <div className={styles.deckSlideTools}><span>{String(socialProjects.length).padStart(2, "0")} PROJECTS <i>／</i> SCROLL OR DRAG</span></div>
         </div>
         <div className={styles.deckProjectRail} data-motion="right" id="deck-social-rail" data-deck-rail tabIndex={0} aria-label="Social media projects, horizontally scrollable">
           {socialProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="social" />)}
         </div>
-        <div className={styles.deckSlideFoot} data-motion="bottom"><span>DRAG OR SHIFT THE WHEEL TO BROWSE ALL PROJECTS</span><span>01 — {String(socialProjects.length).padStart(2, "0")}</span></div>
-      </section>}
+        <div className={styles.deckSlideFoot} data-motion="bottom"><span>HORIZONTAL SCROLL / DRAG TO BROWSE ALL PROJECTS</span><span>01 — {String(socialProjects.length).padStart(2, "0")}</span></div>
+      </section>
 
-      {activeSlide === 2 && <section className={styles.deckSlide} key="campaigns" aria-label="Key visual campaigns" data-motion-slide="campaigns" data-scroll-direction={scrollDirection}>
+      <section className={styles.deckSlide} id="campaigns" aria-label="Key visual campaigns" data-motion-slide="campaigns" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideHeading} data-motion="right">
           <div><span className={styles.deckEyebrow}>03 / CONCEPT-LED ADVERTISING</span><h1>KEY <em>VISUALS</em></h1><p>{copy.keyVisualDescription}</p></div>
-          <div className={styles.deckSlideTools}><span>{String(keyVisualProjects.length).padStart(2, "0")} CAMPAIGNS</span><button type="button" onClick={() => moveProjectRail("deck-campaign-rail", -1)} aria-label="Scroll campaigns left"><ArrowIcon direction="left" /></button><button type="button" onClick={() => moveProjectRail("deck-campaign-rail", 1)} aria-label="Scroll campaigns right"><ArrowIcon direction="right" /></button></div>
+          <div className={styles.deckSlideTools}><span>{String(keyVisualProjects.length).padStart(2, "0")} CAMPAIGNS <i>／</i> SCROLL OR DRAG</span></div>
         </div>
         <div className={styles.deckProjectRail} data-motion="depth" id="deck-campaign-rail" data-deck-rail tabIndex={0} aria-label="Key visual campaigns, horizontally scrollable">
           {keyVisualProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="campaign" />)}
         </div>
         <div className={styles.deckSlideFoot} data-motion="left"><span>SELECT A CAMPAIGN TO OPEN ITS FULL VISUAL STORY</span><span>01 — {String(keyVisualProjects.length).padStart(2, "0")}</span></div>
-      </section>}
+      </section>
 
-      {activeSlide === 3 && <section className={styles.deckSlide} key="branding" aria-label="Brand identities" data-motion-slide="branding" data-scroll-direction={scrollDirection}>
+      <section className={styles.deckSlide} id="branding" aria-label="Brand identities" data-motion-slide="branding" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideHeading} data-motion="top">
           <div><span className={styles.deckEyebrow}>04 / IDENTITY SYSTEMS</span><h1>BUILT TO BE <em>RECOGNISED.</em></h1><p>{copy.brandingDescription}</p></div>
           <span className={styles.deckLogoCount}>{String(brandingLogos.length).padStart(2, "0")} BRAND MARKS</span>
@@ -867,9 +781,9 @@ export default function HomePage() {
           </Link>)}
         </div>
         <div className={styles.deckSlideFoot} data-motion="bottom"><span>BRAND MARKS / VISUAL PERSONALITIES / CONSISTENCY</span><span>11+ IDENTITIES</span></div>
-      </section>}
+      </section>
 
-      {activeSlide === 4 && <section className={styles.deckSlide} key="profile" aria-label="About, capabilities, and process" data-motion-slide="profile" data-scroll-direction={scrollDirection}>
+      <section className={styles.deckSlide} id="profile" aria-label="About, capabilities, and process" data-motion-slide="profile" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideHeading} data-motion="left">
           <div><span className={styles.deckEyebrow}>05 / THE THINKING BEHIND THE VISUALS</span><h1>DESIGN WITH <em>INTENT.</em></h1></div>
           <span className={styles.deckLogoCount}>ABOUT / CAPABILITIES / PROCESS</span>
@@ -897,9 +811,9 @@ export default function HomePage() {
           <span>HOW I WORK</span>
           <div>{process.map(step => <div key={step.number} data-motion="left" style={{ "--motion-delay": `${240 + Number(step.number) * 70}ms` } as React.CSSProperties}><i>{step.number}</i><b>{step.title}</b></div>)}</div>
         </div>
-      </section>}
+      </section>
 
-      {activeSlide === 5 && <section className={`${styles.deckSlide} ${styles.deckContact}`} key="contact" aria-label="Contact" data-motion-slide="contact" data-scroll-direction={scrollDirection}>
+      <section className={`${styles.deckSlide} ${styles.deckContact}`} id="contact" aria-label="Contact" data-motion-slide="contact" data-deck-section data-scroll-direction={scrollDirection}>
         <div className={styles.deckSlideMeta} data-motion="top"><span>06 / HAVE A PROJECT IN MIND?</span><span>LET'S MAKE SOMETHING THAT FEELS RIGHT</span></div>
         <div className={styles.deckContactGrid}>
           <div className={styles.deckContactMain} data-motion="left">
@@ -919,30 +833,14 @@ export default function HomePage() {
           <a className={styles.deckContactLogo} href="#top" onClick={event => { event.preventDefault(); goToSlide(0); }}><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
           <span>{copy.copyright}</span><span>{copy.footer}</span>
         </div>
-      </section>}
+      </section>
     </div>
 
     <footer className={styles.deckControls}>
-      <div className={styles.deckProgressTrack} aria-label="Presentation progress"><span style={{ width: ((activeSlide + 1) / DECK_SLIDES.length * 100) + "%" }} /></div>
-      <nav className={styles.deckSlideTabs} aria-label="Go to presentation slide">
-        {DECK_SLIDES.map((slide, index) => <button
-          key={slide.id}
-          type="button"
-          className={activeSlide === index ? styles.deckSlideTabActive : ""}
-          onClick={() => goToSlide(index)}
-          aria-current={activeSlide === index ? "step" : undefined}
-        >
-          <i>{slide.number}</i><span>{slide.label}</span>
-        </button>)}
-      </nav>
-      <div className={styles.deckControlActions}>
-        <button type="button" onClick={() => goToSlide(activeSlide - 1)} disabled={activeSlide === 0} aria-label="Previous slide"><ArrowIcon direction="left" /></button>
-        <span>{String(activeSlide + 1).padStart(2, "0")} <i>/</i> {String(DECK_SLIDES.length).padStart(2, "0")}</span>
-        <button type="button" onClick={() => goToSlide(activeSlide + 1)} disabled={activeSlide === DECK_SLIDES.length - 1} aria-label="Next slide"><ArrowIcon direction="right" /></button>
-        <button type="button" className={styles.deckPresentButton} onClick={() => void toggleFullscreen()} aria-label={isFullscreen ? "Exit presentation mode" : "Enter full screen"} title={isFullscreen ? "Exit presentation mode" : "Enter full screen"}>
-          {isFullscreen ? "EXIT" : "PRESENT"}
-        </button>
-      </div>
+      <div className={styles.deckProgressTrack} aria-label="Page progress"><span style={{width:(scrollProgress*100)+"%"}}/></div>
+      <nav className={styles.deckSlideTabs} aria-label="Jump to portfolio section">
+        {DECK_SLIDES.map((slide,index)=><button key={slide.id} type="button" className={activeSlide===index?styles.deckSlideTabActive:""} onClick={()=>goToSlide(index)} aria-current={activeSlide===index?"location":undefined}><i>{slide.number}</i><span>{slide.label}</span></button>)}
+      </nav><span className={styles.deckScrollLabel}>SCROLL TO EXPLORE <b>{String(activeSlide+1).padStart(2,"0")} / 06</b></span>
     </footer>
   </main>;
 }
