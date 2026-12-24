@@ -79,7 +79,7 @@ export function attachCinematicScrollMotion(root: HTMLElement): () => void {
         );
       });
 
-      const heading = section.querySelector<HTMLElement>(".deckSlideHeading h1, .deckCoverCopy h1, .deckContactMain h1");
+      const heading = section.querySelector<HTMLElement>("h1");
       if (heading) {
         gsap.fromTo(heading,
           { x: sectionIndex % 2 ? 44 : -44, y: 26, autoAlpha: 0.55, letterSpacing: "-0.045em" },
@@ -92,7 +92,7 @@ export function attachCinematicScrollMotion(root: HTMLElement): () => void {
 
       const rail = section.querySelector<HTMLElement>("[data-deck-rail]");
       if (rail) {
-        const cards = gsap.utils.toArray<HTMLElement>(".deckProjectCard", rail);
+        const cards = gsap.utils.toArray<HTMLElement>("[data-motion-item]", rail);
         cards.forEach((card, cardIndex) => {
           const side = cardIndex % 2 === 0 ? -1 : 1;
           gsap.fromTo(card,
@@ -111,7 +111,7 @@ export function attachCinematicScrollMotion(root: HTMLElement): () => void {
             }
           );
 
-          const image = card.querySelector<HTMLElement>(".deckProjectVisual img");
+          const image = card.querySelector<HTMLElement>("img");
           if (image) {
             gsap.fromTo(image,
               { scale: 1.16, xPercent: side * -5, yPercent: 5 },
@@ -132,17 +132,7 @@ export function attachCinematicScrollMotion(root: HTMLElement): () => void {
         });
       }
 
-      const logoTiles = gsap.utils.toArray<HTMLElement>(".deckLogoTile", section);
-      logoTiles.forEach((tile, tileIndex) => {
-        const side = tileIndex % 2 === 0 ? -1 : 1;
-        gsap.fromTo(tile,
-          { y: 56 + (tileIndex % 4) * 7, x: side * 22, rotation: side * 2.6, scale: 0.86, autoAlpha: 0.28 },
-          {
-            y: 0, x: 0, rotation: 0, scale: 1, autoAlpha: 1, ease: "none",
-            scrollTrigger: { trigger: tile, start: "top 94%", end: "top 52%", scrub: 0.7, invalidateOnRefresh: true }
-          }
-        );
-      });
+
     });
   }, root);
 
