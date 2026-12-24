@@ -574,16 +574,57 @@ function CursorColorPortrait({ src }: { src: string }) {
   return <canvas ref={canvasRef} className={styles.heroPortraitImage} data-hero-parallax role="img" aria-label="Mostafa Ghalwash" />;
 }
 
+
+const DECK_SLIDES = [
+  { id: "cover", label: "INTRO", number: "01" },
+  { id: "social", label: "SOCIAL", number: "02" },
+  { id: "campaigns", label: "CAMPAIGNS", number: "03" },
+  { id: "branding", label: "BRANDING", number: "04" },
+  { id: "profile", label: "PROFILE", number: "05" },
+  { id: "contact", label: "CONTACT", number: "06" }
+] as const;
+
+function DeckProjectCard({ project, index, kind }: { project: ProjectRecord; index: number; kind: "social" | "campaign" }) {
+  const location = useLocation();
+  const gallery = project.gallery ?? [];
+  const preview = project.previewImage && gallery.includes(project.previewImage)
+    ? project.previewImage
+    : gallery.find(Boolean) || project.previewImage || "";
+  return <article className={styles.deckProjectCard}>
+    <Link
+      to={"/project/" + project.slug}
+      state={{ backgroundLocation: location }}
+      className={styles.deckProjectLink}
+      aria-label={"Open " + project.titleEn}
+      onPointerEnter={preloadProjectPage}
+      onFocus={preloadProjectPage}
+      onTouchStart={preloadProjectPage}
+    >
+      <div className={styles.deckProjectVisual}>
+        {preview ? <img src={getAssetUrl(preview)} alt={project.titleEn + " project artwork"} loading={index < 3 ? "eager" : "lazy"} decoding="async" /> : <span className={styles.deckProjectFallback}>{String(index + 1).padStart(2, "0")}</span>}
+        <span className={styles.deckProjectIndex}>{String(index + 1).padStart(2, "0")} / {kind === "social" ? "SOCIAL" : "CAMPAIGN"}</span>
+        <span className={styles.deckProjectArrow}><ArrowIcon direction="diagonal" /></span>
+      </div>
+      <div className={styles.deckProjectInfo}>
+        <span>{project.category} <i>／</i> {project.year}</span>
+        <h3>{project.titleEn}</h3>
+        <div><b>{kind === "social" ? "VIEW PROJECT" : "VIEW CAMPAIGN"}</b><ArrowIcon direction="right" /></div>
+      </div>
+    </Link>
+  </article>;
+}
+
+
 export default function HomePage() {
   const projects = getPublishedProjects();
-  const socialProjects = projects.filter(p => p.category.toUpperCase().includes("SOCIAL"));
-  const keyVisualProjects = projects.filter(p => /KEY VISUAL|CAMPAIGN/i.test(p.category));
-  const brandingLogos = brandingLogoData.logos;
+  const socialProjects = projects.filter(project => project.category.toUpperCase().includes("SOCIAL"));
+  const keyVisualProjects = projects.filter(project => /KEY VISUAL|CAMPAIGN/i.test(project.category));
+  const identityProjects = projects.filter(project => /BRAND IDENTITY|BRANDING/i.test(project.category));
+  const brandingLogos = brandingLogoData.logos.filter(Boolean);
   const copy = siteContent;
+  const location = useLocation();
   const storedEmail = (copy.contactEmailUrl || "").trim().replace(/^mailto:/i, "");
-  const emailAddress = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(storedEmail)
-    ? storedEmail
-    : "mostafaghlwash1@gmail.com";
+  const emailAddress = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(storedEmail) ? storedEmail : "mostafaghlwash1@gmail.com";
   const emailHref = "mailto:" + emailAddress;
   const footerContacts: { label: string; detail: string; href: string; icon: FooterContactIconName }[] = [
     { label: "BEHANCE", detail: "VIEW PORTFOLIO", href: copy.socialBehanceUrl, icon: "behance" },
@@ -591,231 +632,313 @@ export default function HomePage() {
     { label: "FACEBOOK", detail: "FOLLOW", href: copy.socialFacebookUrl, icon: "facebook" },
     { label: "INSTAGRAM", detail: "FOLLOW", href: copy.socialInstagramUrl, icon: "instagram" },
     { label: "EMAIL", detail: emailAddress, href: emailHref, icon: "email" },
-    { label: "WHATSAPP", detail: copy.whatsappNumber || "SEND A MESSAGE", href: copy.contactWhatsappUrl || copy.contactButtonUrl, icon: "whatsapp" },
+    { label: "WHATSAPP", detail: copy.whatsappNumber || "SEND A MESSAGE", href: copy.contactWhatsappUrl || copy.contactButtonUrl, icon: "whatsapp" }
   ].filter(item => item.href && item.href.trim());
-  const [showFirstProjectButton, setShowFirstProjectButton] = useState(false);
-  const [activeJourneyStep, setActiveJourneyStep] = useState(0);
+
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const pointerStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const lastWheelRef = useRef(0);
+
+  const goToSlide = (index: number) => {
+    const next = Math.max(0, Math.min(DECK_SLIDES.length - 1, index));
+    setActiveSlide(next);
+  };
+
+  const moveProjectRail = (id: string, direction: -1 | 1) => {
+    const rail = document.getElementById(id);
+    if (!rail) return;
+    rail.scrollBy({
+      left: direction * Math.max(240, rail.clientWidth * 0.72),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  };
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
+      else await document.exitFullscreen?.();
+    } catch {
+      // Full-screen mode is an optional browser capability.
+    }
+  };
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-portfolio-motion-root]");
     if (!root) return;
     const detachMagnetic = attachMagneticInteractions(root);
     const detachHeroPointer = attachHeroPointerMotion(root);
-    const detachScrollMotion = attachHeroScrollMotion(root);
-    const detachShowcasePointer = attachShowcasePointerMotion(root);
     return () => {
       detachMagnetic();
       detachHeroPointer();
-      detachScrollMotion();
-      detachShowcasePointer();
     };
   }, []);
 
   useEffect(() => {
-    const handleSectionNavigation = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const origin = event.target;
-      if (!(origin instanceof Element)) return;
-      const link = origin.closest<HTMLAnchorElement>('a[href^="#"]');
-      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
-      const href = link.getAttribute("href");
-      if (!href || href === "#" || href.startsWith("#/")) return;
-      let targetId = href.slice(1);
-      try { targetId = decodeURIComponent(targetId); } catch { /* Keep the literal fragment. */ }
-      const target = document.getElementById(targetId);
-      if (!target) return;
+    document.documentElement.classList.add("presentation-mode");
+    document.body.classList.add("presentation-mode");
+    const updateFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", updateFullscreen);
+    return () => {
+      document.documentElement.classList.remove("presentation-mode");
+      document.body.classList.remove("presentation-mode");
+      document.removeEventListener("fullscreenchange", updateFullscreen);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName))) return;
+      if (target instanceof Element && target.closest("[data-deck-rail]")) return;
+      if (event.key === "ArrowRight" || event.key === "PageDown") {
+        event.preventDefault();
+        goToSlide(activeSlide + 1);
+      } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        goToSlide(activeSlide - 1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        goToSlide(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        goToSlide(DECK_SLIDES.length - 1);
+      } else if (event.key === "Escape" && document.fullscreenElement) {
+        void document.exitFullscreen?.();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeSlide]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const handleWheel = (event: WheelEvent) => {
+      const target = event.target;
+      const rail = target instanceof Element ? target.closest<HTMLElement>("[data-deck-rail]") : null;
+      if (rail) {
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && Math.abs(event.deltaY) > 2) {
+          rail.scrollLeft += event.deltaY;
+          event.preventDefault();
+        }
+        return;
+      }
+      if (Math.abs(event.deltaY) < 12) return;
       event.preventDefault();
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      const now = Date.now();
+      if (now - lastWheelRef.current < 680) return;
+      lastWheelRef.current = now;
+      goToSlide(activeSlide + (event.deltaY > 0 ? 1 : -1));
     };
-    document.addEventListener("click", handleSectionNavigation);
-    return () => document.removeEventListener("click", handleSectionNavigation);
-  }, []);
+    viewport.addEventListener("wheel", handleWheel, { passive: false });
+    return () => viewport.removeEventListener("wheel", handleWheel);
+  }, [activeSlide]);
 
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest("a,button,[data-deck-rail]")) return;
+    pointerStartRef.current = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+  };
 
-  useEffect(() => {
-    let frame = 0;
-    const updateActiveChapter = () => {
-      frame = 0;
-      const threshold = window.innerHeight * 0.42;
-      let next = 0;
-      JOURNEY_STEPS.forEach((step, index) => {
-        const section = document.getElementById(step.id);
-        if (section && section.getBoundingClientRect().top <= threshold) next = index;
-      });
-      setActiveJourneyStep(current => current === next ? current : next);
-    };
-    const scheduleUpdate = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(updateActiveChapter);
-    };
-    updateActiveChapter();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-    };
-  }, []);
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = pointerStartRef.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+    pointerStartRef.current = null;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      goToSlide(activeSlide + (dx < 0 ? 1 : -1));
+    }
+  };
 
+  const services = [
+    { title: copy.service1, description: "Distinctive identities and flexible visual systems." },
+    { title: copy.service2, description: "Strong ideas shaped into memorable campaign creative." },
+    { title: copy.service3, description: "Platform-aware content with a consistent brand voice." },
+    { title: "Visual Direction", description: "Composition, imagery, typography, and visual consistency." }
+  ];
+  const process = [
+    { number: "01", title: copy.step1 },
+    { number: "02", title: copy.step2 },
+    { number: "03", title: copy.step3 },
+    { number: "04", title: copy.step4 }
+  ];
 
-  useEffect(() => {
-    const section = document.getElementById("social-media");
-    if (!section) return;
-    let frame = 0;
-    const updateVisibility = () => {
-      frame = 0;
-      const passed = section.getBoundingClientRect().bottom <= 0;
-      setShowFirstProjectButton(current => current === passed ? current : passed);
-    };
-    const scheduleUpdate = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(updateVisibility);
-    };
-    updateVisibility();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-    };
-  }, []);
-
-  useEffect(() => {
-    const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    if (!("IntersectionObserver" in window)) { nodes.forEach(n => n.classList.add("revealed", styles.revealed)); return; }
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add("revealed", styles.revealed); observer.unobserve(entry.target); }
-    }), { threshold: .12, rootMargin: "0px 0px -5% 0px" });
-    nodes.forEach(node => observer.observe(node));
-    return () => observer.disconnect();
-  }, [projects.length]);
-
-  return <main className={styles.page} dir="ltr" data-portfolio-motion-root>
+  return <main className={styles.deckPage} dir="ltr" data-portfolio-motion-root>
     <div className={styles.grain} aria-hidden="true" />
-    <header className={styles.header}>
-      <a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
-      <nav className={styles.nav}><a href={copy.navWorkUrl}>{copy.work}</a><a href={copy.navAboutUrl}>{copy.about}</a><a href={copy.navContactUrl}>{copy.contact}</a></nav>
-      <div className={styles.headerTools}>
-        <a className={styles.headerCvButton} data-magnetic href={copy.cvUrl ? getAssetUrl(copy.cvUrl) : undefined} download="Mostafa-Ghalwash-CV.pdf" aria-disabled={!copy.cvUrl} title={!copy.cvUrl ? "Upload your CV PDF in the dashboard" : "Download CV"}>
-          DOWNLOAD CV <ArrowIcon direction="diagonal" />
-        </a>
+    <header className={styles.deckHeader}>
+      <button className={styles.deckLogo} type="button" onClick={() => goToSlide(0)} aria-label="Back to introduction">
+        <img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" />
+      </button>
+      <span className={styles.deckHeaderMeta}>PORTFOLIO <i>／</i> 2026</span>
+      <nav className={styles.deckHeaderNav} aria-label="Presentation sections">
+        <button type="button" onClick={() => goToSlide(1)}>WORK</button>
+        <button type="button" onClick={() => goToSlide(4)}>ABOUT</button>
+        <button type="button" onClick={() => goToSlide(5)}>CONTACT</button>
+      </nav>
+      <div className={styles.deckHeaderActions}>
+        <a href={copy.cvUrl ? getAssetUrl(copy.cvUrl) : undefined} download="Mostafa-Ghalwash-CV.pdf" aria-disabled={!copy.cvUrl}>DOWNLOAD CV <ArrowIcon direction="diagonal" /></a>
       </div>
     </header>
-    <JourneyRail activeIndex={activeJourneyStep} />
 
-    <section className={styles.hero} id="top">
-      <div className={styles.heroStage}>
-        <div className={styles.heroDisc} data-hero-disc aria-hidden="true"><span /></div>
-        <div className={styles.heroMeta}>
-          <span>{copy.metaYear}</span>
-          <span>{copy.metaRole}</span>
-        </div>
-
-        <div className={styles.heroPortrait}>
-          <div className={styles.heroPortraitOrbit} aria-hidden="true">
-            <i /><i /><i /><b><SparkIcon /></b>
+    <div
+      className={styles.deckViewport}
+      ref={viewportRef}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => { pointerStartRef.current = null; }}
+      aria-live="polite"
+    >
+      {activeSlide === 0 && <section className={`${styles.deckSlide} ${styles.deckCover}`} id="top" key="cover" aria-label="Introduction">
+        <div className={styles.deckSlideMeta}><span>INDEPENDENT GRAPHIC DESIGNER <i>／</i> EGYPT</span><span>01 — 06 <b>INTRODUCTION</b></span></div>
+        <div className={styles.deckCoverGrid}>
+          <div className={styles.deckCoverCopy}>
+            <p className={styles.heroEyebrow}><i /> {copy.heroRole}</p>
+            <HeroTypewriter />
+            <p className={styles.deckCoverDescription}>{copy.intro}</p>
+            <div className={styles.deckCoverActions}>
+              <button type="button" className={styles.deckPrimaryButton} data-magnetic onClick={() => goToSlide(1)}>EXPLORE SELECTED WORK <ArrowIcon direction="right" /></button>
+              <button type="button" className={styles.deckTextButton} data-magnetic onClick={() => goToSlide(5)}>LET'S TALK <ArrowIcon direction="diagonal" /></button>
+            </div>
           </div>
-          <div className={styles.heroPortraitGlow} />
-          <span className={styles.heroPortraitIndex} aria-hidden="true">01</span>
-          <CursorColorPortrait src={getAssetUrl("hero/hero-pic.jpg")} />
-          
-          <span className={styles.heroPortraitHint}>HOVER TO REVEAL COLOR <i /></span>
-          <span className={styles.heroPortraitSide}>THE THINKING BEHIND THE VISUALS</span>
-        </div>
-
-        <div className={styles.heroCopy}>
-          <p className={styles.heroEyebrow}><i /> {copy.heroRole}</p>
-          <HeroTypewriter />
-          <p className={styles.heroDescription}>
-            {copy.intro}
-          </p>
-          <div className={styles.heroActions}>
-            <a href={copy.heroExploreUrl} className={styles.heroPrimary} data-magnetic>{copy.explore} <b><ArrowIcon direction="right" /></b></a>
-            <a href={copy.heroTalkUrl} className={styles.heroSecondary} data-magnetic>{copy.heroTalk} <ArrowIcon /></a>
+          <div className={styles.deckPortrait} aria-label="Portrait of Mostafa Ghalwash">
+            <div className={styles.heroPortraitOrbit} aria-hidden="true"><i /><i /><i /><b><SparkIcon /></b></div>
+            <div className={styles.heroPortraitGlow} />
+            <span className={styles.deckPortraitIndex}>01</span>
+            <CursorColorPortrait src={getAssetUrl("hero/hero-pic.jpg")} />
+            <span className={styles.deckPortraitHint}>HOVER TO REVEAL COLOR</span>
           </div>
         </div>
-
-        <div className={styles.heroBottomLine}>
+        <div className={styles.deckCoverFooter}>
           <span>{copy.heroSpecialties}</span>
-          <a href={copy.heroScrollUrl}>{copy.heroScroll} <ArrowIcon direction="down" /></a>
+          <span><b>03+</b> YEARS <i>·</i> <b>35+</b> PROJECTS</span>
+          <span>USE ← → TO NAVIGATE</span>
         </div>
-      </div>
-    </section>
+      </section>}
 
-    <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>{copy.marqueeOne} <b><SparkIcon /></b> {copy.marqueeTwo}</span>)}</div></div>
-
-    <JourneyLauncher socialProject={socialProjects[0]} keyVisualProject={keyVisualProjects[0]} brandingLogo={brandingLogos[0]} />
-
-    <section className={styles.work} id="social-media">
-      <span className={styles.sectionNumber} aria-hidden="true">02</span>
-      <div className={styles.sectionIntro} data-reveal>
-        <div><span className={styles.eyebrow}>02 / {copy.socialEyebrow}</span><h2>{copy.socialTitle}<sup>{String(socialProjects.length).padStart(2,"0")}</sup></h2></div>
-        <p>{copy.socialDescription}</p>
-      </div>
-      {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>{copy.socialEmpty}</div>}
-      <JourneyNext chapter="03" title="One idea. One visual world." href="#key-visuals" />
-    </section>
-
-    <section className="keyVisualSection" id="key-visuals">
-      <span className={styles.sectionNumber} aria-hidden="true">03</span>
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / {copy.keyVisualEyebrow}</span><h2>{copy.keyVisualTitle}<br/><em>{copy.keyVisualAccent}</em></h2><p>{copy.keyVisualDescription}</p></div>
-      {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>{copy.keyVisualEmpty}</div>}
-      <JourneyNext chapter="04" title="Built to be recognised." href="#branding" />
-    </section>
-
-    <section className="brandingSection" id="branding">
-      <span className={styles.sectionNumber} aria-hidden="true">04</span>
-      <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>04 / {copy.brandingEyebrow}</span><h2>{copy.brandingTitle}<br/><em>{copy.brandingAccent}</em></h2><p>{copy.brandingDescription}</p></div>
-      {brandingLogos.length ? <BrandingLogosCarousel logos={brandingLogos}/> : <div className="emptyWork" data-reveal>{copy.brandingEmpty}</div>}
-      <JourneyNext chapter="05" title="Meet the thinking behind the work." href="#about" />
-    </section>
-
-    <section className={styles.about} id="about">
-      <span className={styles.sectionNumber} aria-hidden="true">05</span>
-      <div className={styles.aboutLabel} data-reveal><span>05 / {copy.about}</span><b><SparkIcon /></b></div>
-      <div className={styles.aboutMain} data-reveal><p className={styles.eyebrow}>{copy.aboutEyebrow}</p><h2>{copy.aboutTitle}</h2><div className={styles.aboutLower}><p>{copy.aboutText}</p><div className={styles.stats}><div><strong>03<span>+</span></strong><small>{copy.years}</small></div><div><strong>35<span>+</span></strong><small>{copy.projects}</small></div></div></div></div>
-    </section>
-
-    <section className={styles.services}>
-      <span className={styles.sectionNumber} aria-hidden="true">06</span>
-      <div className={styles.sectionIntro} data-reveal><div><span className={styles.eyebrow}>06 / {copy.servicesEyebrow}</span><h2>{copy.servicesTitle}</h2></div><span className={styles.sectionMark}><SparkIcon /></span></div>
-      <div className={styles.serviceList}>
-        {[{n:"01",t:copy.service1,d:copy.service1d},{n:"02",t:copy.service2,d:copy.service2d},{n:"03",t:copy.service3,d:copy.service3d},{n:"04",t:copy.service4,d:copy.service4d}].map(item => <div className={styles.serviceRow} key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p><b><ArrowIcon /></b></div>)}
-      </div>
-    </section>
-
-    <section className={styles.process}>
-      <span className={styles.sectionNumber} aria-hidden="true">07</span>
-      <div className={styles.processHead} data-reveal><span className={styles.eyebrow}>07 / {copy.processEyebrow}</span><h2>{copy.processTitle}</h2></div>
-      <div className={styles.processSteps}>
-        {[{n:"01",t:copy.step1,d:copy.step1d},{n:"02",t:copy.step2,d:copy.step2d},{n:"03",t:copy.step3,d:copy.step3d},{n:"04",t:copy.step4,d:copy.step4d}].map(item => <article key={item.n} data-reveal><span>{item.n}</span><h3>{item.t}</h3><p>{item.d}</p></article>)}
-      </div>
-    </section>
-
-    <footer className={styles.footer} id="contact">
-      <span className={styles.sectionNumber} aria-hidden="true">08</span>
-      <div className={styles.footerTop}><span className={styles.eyebrow}>08 / {copy.contactEyebrow}</span><span>{copy.footerTopLine}</span></div>
-      <h2>{copy.contactTitle}</h2>
-      <a className={styles.contactLink} data-magnetic href={copy.contactButtonUrl} target="_blank" rel="noopener noreferrer">{copy.contactButton}<b><ArrowIcon /></b></a>
-      {footerContacts.length > 0 && <div className={styles.footerContacts}>
-        <div className={styles.footerContactsLabel}>FIND ME / SAY HELLO</div>
-        <div className={styles.footerContactsList}>
-          {footerContacts.map(item => <a className={styles.footerContactLink} key={item.label} href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
-            <span className={styles.footerContactHeading}>
-              <span className={styles.footerContactIcon}><FooterContactIcon name={item.icon} /></span>
-              <span className={styles.footerContactLabel}>{item.label}</span>
-            </span>
-            <strong>{item.detail}</strong>
-          </a>)}
+      {activeSlide === 1 && <section className={styles.deckSlide} key="social" aria-label="Social media projects">
+        <div className={styles.deckSlideHeading}>
+          <div><span className={styles.deckEyebrow}>02 / SELECTED WORK</span><h1>SOCIAL <em>MEDIA</em></h1><p>{copy.socialDescription}</p></div>
+          <div className={styles.deckSlideTools}><span>{String(socialProjects.length).padStart(2, "0")} PROJECTS</span><button type="button" onClick={() => moveProjectRail("deck-social-rail", -1)} aria-label="Scroll projects left"><ArrowIcon direction="left" /></button><button type="button" onClick={() => moveProjectRail("deck-social-rail", 1)} aria-label="Scroll projects right"><ArrowIcon direction="right" /></button></div>
         </div>
-      </div>}
-      <div className={styles.footerBottom}><a className={styles.logo} href={copy.homeUrl} aria-label="Mostafa Ghalwash — Home"><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a><span>{copy.copyright}</span><span>{copy.footer}</span></div>
+        <div className={styles.deckProjectRail} id="deck-social-rail" data-deck-rail tabIndex={0} aria-label="Social media projects, horizontally scrollable">
+          {socialProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="social" />)}
+        </div>
+        <div className={styles.deckSlideFoot}><span>DRAG OR SHIFT THE WHEEL TO BROWSE ALL PROJECTS</span><span>01 — {String(socialProjects.length).padStart(2, "0")}</span></div>
+      </section>}
+
+      {activeSlide === 2 && <section className={styles.deckSlide} key="campaigns" aria-label="Key visual campaigns">
+        <div className={styles.deckSlideHeading}>
+          <div><span className={styles.deckEyebrow}>03 / CONCEPT-LED ADVERTISING</span><h1>KEY <em>VISUALS</em></h1><p>{copy.keyVisualDescription}</p></div>
+          <div className={styles.deckSlideTools}><span>{String(keyVisualProjects.length).padStart(2, "0")} CAMPAIGNS</span><button type="button" onClick={() => moveProjectRail("deck-campaign-rail", -1)} aria-label="Scroll campaigns left"><ArrowIcon direction="left" /></button><button type="button" onClick={() => moveProjectRail("deck-campaign-rail", 1)} aria-label="Scroll campaigns right"><ArrowIcon direction="right" /></button></div>
+        </div>
+        <div className={styles.deckProjectRail} id="deck-campaign-rail" data-deck-rail tabIndex={0} aria-label="Key visual campaigns, horizontally scrollable">
+          {keyVisualProjects.map((project, index) => <DeckProjectCard key={project.id} project={project} index={index} kind="campaign" />)}
+        </div>
+        <div className={styles.deckSlideFoot}><span>SELECT A CAMPAIGN TO OPEN ITS FULL VISUAL STORY</span><span>01 — {String(keyVisualProjects.length).padStart(2, "0")}</span></div>
+      </section>}
+
+      {activeSlide === 3 && <section className={styles.deckSlide} key="branding" aria-label="Brand identities">
+        <div className={styles.deckSlideHeading}>
+          <div><span className={styles.deckEyebrow}>04 / IDENTITY SYSTEMS</span><h1>BUILT TO BE <em>RECOGNISED.</em></h1><p>{copy.brandingDescription}</p></div>
+          <span className={styles.deckLogoCount}>{String(brandingLogos.length).padStart(2, "0")} BRAND MARKS</span>
+        </div>
+        <div className={styles.deckLogoWall}>
+          {brandingLogos.map((logo, index) => <div className={styles.deckLogoTile} key={logo}>
+            <img src={getAssetUrl(logo)} alt={`Brand identity mark ${index + 1}`} loading="lazy" decoding="async" />
+          </div>)}
+          {identityProjects.map(project => <Link
+            className={styles.deckIdentityProject}
+            key={project.id}
+            to={"/project/" + project.slug}
+            state={{ backgroundLocation: location }}
+            onPointerEnter={preloadProjectPage}
+          >
+            <span>FEATURED IDENTITY <i>／</i> {project.year}</span>
+            <strong>{project.titleEn}</strong>
+            <b>OPEN PROJECT <ArrowIcon direction="diagonal" /></b>
+          </Link>)}
+        </div>
+        <div className={styles.deckSlideFoot}><span>BRAND MARKS / VISUAL PERSONALITIES / CONSISTENCY</span><span>11+ IDENTITIES</span></div>
+      </section>}
+
+      {activeSlide === 4 && <section className={styles.deckSlide} key="profile" aria-label="About, capabilities, and process">
+        <div className={styles.deckSlideHeading}>
+          <div><span className={styles.deckEyebrow}>05 / THE THINKING BEHIND THE VISUALS</span><h1>DESIGN WITH <em>INTENT.</em></h1></div>
+          <span className={styles.deckLogoCount}>ABOUT / CAPABILITIES / PROCESS</span>
+        </div>
+        <div className={styles.deckProfileGrid}>
+          <div className={styles.deckProfileIntro}>
+            <span>THE APPROACH</span>
+            <h2>{copy.aboutTitle}</h2>
+            <p>{copy.aboutText}</p>
+            <div className={styles.deckStats}>
+              <div><strong>03<span>+</span></strong><small>{copy.years}</small></div>
+              <div><strong>35<span>+</span></strong><small>{copy.projects}</small></div>
+            </div>
+          </div>
+          <div className={styles.deckCapabilities}>
+            <div className={styles.deckCapabilitiesHead}><span>WHAT I DO</span><span>01 — 04</span></div>
+            <div className={styles.deckServiceGrid}>
+              {services.map((service, index) => <article className={styles.deckServiceCard} key={service.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span><h3>{service.title}</h3><p>{service.description}</p>
+              </article>)}
+            </div>
+          </div>
+        </div>
+        <div className={styles.deckProcess}>
+          <span>HOW I WORK</span>
+          <div>{process.map(step => <div key={step.number}><i>{step.number}</i><b>{step.title}</b></div>)}</div>
+        </div>
+      </section>}
+
+      {activeSlide === 5 && <section className={`${styles.deckSlide} ${styles.deckContact}`} key="contact" aria-label="Contact">
+        <div className={styles.deckSlideMeta}><span>06 / HAVE A PROJECT IN MIND?</span><span>LET'S MAKE SOMETHING THAT FEELS RIGHT</span></div>
+        <div className={styles.deckContactGrid}>
+          <div className={styles.deckContactMain}>
+            <span className={styles.deckEyebrow}>AVAILABLE FOR SELECTED PROJECTS</span>
+            <h1>LET'S GIVE IT A <em>POINT OF VIEW.</em></h1>
+            <p>Have an idea, a brief, or a brand that needs a stronger visual direction? Let's talk.</p>
+            <a className={styles.deckContactCta} href={copy.contactWhatsappUrl || copy.contactButtonUrl} target="_blank" rel="noopener noreferrer">START A CONVERSATION <ArrowIcon direction="diagonal" /></a>
+          </div>
+          <div className={styles.deckContactLinks}>
+            <span>FIND ME / SAY HELLO</span>
+            {footerContacts.map(item => <a key={item.label} href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
+              <i><FooterContactIcon name={item.icon} /></i><b>{item.label}</b><small>{item.detail}</small><ArrowIcon direction="diagonal" />
+            </a>)}
+          </div>
+        </div>
+        <div className={styles.deckContactFooter}>
+          <a className={styles.deckContactLogo} href="#top" onClick={event => { event.preventDefault(); goToSlide(0); }}><img src={getAssetUrl("assets/mostafa-logo.svg")} alt="Mostafa Ghalwash" /></a>
+          <span>{copy.copyright}</span><span>{copy.footer}</span>
+        </div>
+      </section>}
+    </div>
+
+    <footer className={styles.deckControls}>
+      <div className={styles.deckProgressTrack} aria-label="Presentation progress"><span style={{ width: ((activeSlide + 1) / DECK_SLIDES.length * 100) + "%" }} /></div>
+      <nav className={styles.deckSlideTabs} aria-label="Go to presentation slide">
+        {DECK_SLIDES.map((slide, index) => <button
+          key={slide.id}
+          type="button"
+          className={activeSlide === index ? styles.deckSlideTabActive : ""}
+          onClick={() => goToSlide(index)}
+          aria-current={activeSlide === index ? "step" : undefined}
+        >
+          <i>{slide.number}</i><span>{slide.label}</span>
+        </button>)}
+      </nav>
+      <div className={styles.deckControlActions}>
+        <button type="button" onClick={() => goToSlide(activeSlide - 1)} disabled={activeSlide === 0} aria-label="Previous slide"><ArrowIcon direction="left" /></button>
+        <span>{String(activeSlide + 1).padStart(2, "0")} <i>/</i> {String(DECK_SLIDES.length).padStart(2, "0")}</span>
+        <button type="button" onClick={() => goToSlide(activeSlide + 1)} disabled={activeSlide === DECK_SLIDES.length - 1} aria-label="Next slide"><ArrowIcon direction="right" /></button>
+        <button type="button" className={styles.deckPresentButton} onClick={() => void toggleFullscreen()} aria-label={isFullscreen ? "Exit presentation mode" : "Enter full screen"} title={isFullscreen ? "Exit presentation mode" : "Enter full screen"}>
+          {isFullscreen ? "EXIT" : "PRESENT"}
+        </button>
+      </div>
     </footer>
-    <a className={`${styles.firstProjectButton} ${showFirstProjectButton ? styles.firstProjectButtonVisible : ""}`} href="#top" aria-label="Back to top" title="Back to top" aria-hidden={!showFirstProjectButton} tabIndex={showFirstProjectButton ? 0 : -1}>
-      <ArrowIcon direction="up" />
-    </a>
   </main>;
 }

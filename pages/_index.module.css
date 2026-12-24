@@ -2045,3 +2045,386 @@
   .journeyChapter,.journeyChapterVisual img,.journeyChapterArrow,.journeyNext,.journeyNextArrow,
   .journeyRailItem,.journeyRailLabel{transition:none!important;transform:none!important}
 }
+
+
+
+/* PRESENTATION PORTFOLIO — compact 16:9-style slide experience. */
+:global(html.presentation-mode),:global(body.presentation-mode){
+  width:100%;height:100%;overflow:hidden!important;overscroll-behavior:none;
+}
+.deckPage{
+  --deck-red:#ed2929;--deck-paper:#f3f0eb;--deck-muted:#928a82;
+  position:fixed;inset:0;z-index:40;display:grid;
+  grid-template-rows:66px minmax(0,1fr) 76px;
+  width:100%;height:100vh;height:100svh;overflow:hidden;
+  padding:0 clamp(16px,3vw,48px);
+  background:
+    radial-gradient(ellipse at 78% 48%,rgba(237,41,41,.08),transparent 34%),
+    linear-gradient(130deg,#080808,#11100f 58%,#090909);
+  color:var(--deck-paper);isolation:isolate;
+}
+.deckPage:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background-image:radial-gradient(rgba(255,255,255,.16) .65px,transparent .9px);
+  background-size:21px 21px;opacity:.32;
+}
+.deckHeader{
+  position:relative;z-index:5;display:grid;grid-template-columns:110px 1fr auto auto;
+  align-items:center;gap:clamp(18px,3vw,46px);border-bottom:1px solid rgba(243,240,235,.13);
+  min-width:0;
+}
+.deckLogo{
+  display:flex;align-items:center;justify-content:flex-start;width:85px;height:42px;
+  border:0;background:none;padding:0;cursor:pointer;
+}
+.deckLogo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.deckHeaderMeta{color:#77716b;font:700 7px var(--font-family-display);letter-spacing:1.8px;white-space:nowrap}
+.deckHeaderMeta i{font-style:normal;color:var(--deck-red);margin:0 5px}
+.deckHeaderNav{display:flex;align-items:center;gap:clamp(17px,2.5vw,36px)}
+.deckHeaderNav button{
+  padding:8px 0;border:0;background:none;color:#bbb4ac;
+  font:700 8px var(--font-family-display);letter-spacing:1.5px;cursor:pointer;transition:color .2s;
+}
+.deckHeaderNav button:hover{color:var(--deck-red)}
+.deckHeaderActions a{
+  display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid rgba(243,240,235,.26);
+  color:var(--deck-paper);font:700 7px var(--font-family-display);letter-spacing:1.2px;white-space:nowrap;
+  transition:background .25s,border-color .25s;
+}
+.deckHeaderActions a:hover{background:var(--deck-red);border-color:var(--deck-red)}
+.deckViewport{position:relative;min-height:0;overflow:hidden;touch-action:auto}
+.deckSlide{
+  position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
+  padding:clamp(18px,2.3vw,34px) clamp(18px,4vw,62px) clamp(14px,1.8vw,24px);
+  animation:deckSlideIn .48s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes deckSlideIn{
+  from{opacity:0;transform:translate3d(0,15px,0) scale(.994);filter:blur(4px)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+.deckSlideMeta,.deckSlideFoot{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  color:#756e67;font:700 7px var(--font-family-display);letter-spacing:1.45px;
+}
+.deckSlideMeta i{font-style:normal;color:var(--deck-red);padding:0 5px}
+.deckSlideMeta b{color:#d8d1ca;margin-left:12px}
+.deckCover{padding-top:clamp(17px,2vw,28px)}
+.deckCoverGrid{
+  flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.82fr);
+  gap:4vw;align-items:center;position:relative;
+}
+.deckCoverCopy{position:relative;z-index:3;max-width:760px;padding:20px 0}
+.deckCoverCopy .heroEyebrow{font-size:8px;letter-spacing:1.6px;margin-bottom:22px}
+.deckCover .heroTitle{
+  display:flex;flex-direction:column;gap:4px;margin:0;align-items:flex-start;
+  width:100%;font:800 clamp(52px,6.4vw,102px)/.88 var(--font-family-display);
+  letter-spacing:-.085em;text-transform:uppercase;
+}
+.deckCover .heroTitle span{display:block;max-width:100%;white-space:nowrap}
+.deckCover .heroTitle span:nth-child(2){color:var(--deck-paper)}
+.deckCover .heroTitle em{font-style:normal;color:var(--deck-red)}
+.deckCover .typingCursor{display:inline-block;width:3px;height:.76em;margin-left:5px;background:var(--deck-red);vertical-align:baseline;animation:typingBlink .8s steps(2,start) infinite}
+.deckCoverDescription{
+  max-width:590px;margin:clamp(19px,2.3vw,34px) 0 0;color:#a49c94;
+  font-size:clamp(10px,.95vw,13px);line-height:1.8;
+}
+.deckCoverActions{display:flex;align-items:center;gap:25px;margin-top:clamp(21px,2.8vw,38px)}
+.deckPrimaryButton,.deckTextButton{
+  display:inline-flex;align-items:center;gap:15px;min-height:42px;cursor:pointer;
+  font:700 8px var(--font-family-display);letter-spacing:1.25px;transition:gap .25s,background .25s,color .25s;
+}
+.deckPrimaryButton{padding:0 15px;background:var(--deck-red);border:1px solid var(--deck-red);color:white}
+.deckPrimaryButton:hover{gap:22px;background:#c91d1d}
+.deckTextButton{padding:0;border:0;background:none;color:#cfc8c1}
+.deckTextButton:hover{gap:22px;color:var(--deck-red)}
+.deckPortrait{
+  position:relative;align-self:stretch;min-height:0;display:flex;align-items:flex-end;justify-content:center;
+  width:100%;max-width:590px;justify-self:end;isolation:isolate;pointer-events:auto;
+}
+.deckPortrait canvas,.deckPortrait :global(.heroPortraitImage){
+  display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 18px 44px rgba(0,0,0,.42));
+}
+.deckPortrait .heroPortraitGlow{
+  position:absolute;z-index:-1;width:88%;aspect-ratio:1;right:6%;bottom:7%;border-radius:50%;
+  background:radial-gradient(circle,rgba(237,41,41,.22),rgba(237,41,41,.06) 42%,transparent 72%);filter:blur(15px);
+}
+.deckPortrait .heroPortraitOrbit{position:absolute;z-index:3;inset:6% 2% 2%;pointer-events:none}
+.deckPortrait .heroPortraitOrbit:before,.deckPortrait .heroPortraitOrbit:after{
+  content:"";position:absolute;inset:0;border:1px solid rgba(243,240,235,.42);border-radius:48% 52% 44% 56%;
+  transform:rotate(-12deg);animation:deckOrbit 18s linear infinite;
+}
+.deckPortrait .heroPortraitOrbit:after{inset:5% -3%;border-color:rgba(237,41,41,.5);border-style:dashed;transform:rotate(18deg);animation:deckOrbitReverse 24s linear infinite}
+.deckPortrait .heroPortraitOrbit i{position:absolute;left:50%;top:0;width:6px;height:6px;border-radius:50%;background:var(--deck-red);box-shadow:0 0 14px rgba(237,41,41,.9)}
+.deckPortrait .heroPortraitOrbit i:nth-child(2){left:1%;top:52%;background:var(--deck-paper)}
+.deckPortrait .heroPortraitOrbit i:nth-child(3){left:auto;right:3%;top:72%}
+.deckPortrait .heroPortraitOrbit b{position:absolute;right:1%;top:3%;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(243,240,235,.4);border-radius:50%;color:var(--deck-red);background:#0b0b0b}
+.deckPortrait .heroPortraitOrbit b svg{width:15px;height:15px}
+.deckPortraitIndex{position:absolute;left:4%;bottom:7%;z-index:4;color:rgba(243,240,235,.72);font:800 clamp(25px,4vw,54px)/1 var(--font-family-display);letter-spacing:-.08em}
+.deckPortraitHint{position:absolute;right:0;bottom:4%;z-index:4;color:#8f8780;font:700 6px var(--font-family-display);letter-spacing:1.3px}
+.deckCoverFooter{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:13px;border-top:1px solid rgba(243,240,235,.13);color:#756e67;font:700 7px var(--font-family-display);letter-spacing:1.35px}
+.deckCoverFooter b{color:var(--deck-paper);font-size:12px;letter-spacing:-.02em;margin-right:4px}
+.deckCoverFooter i{color:var(--deck-red);font-style:normal;margin:0 7px}
+.deckSlideHeading{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;min-height:112px;margin-bottom:clamp(16px,2.2vh,26px)}
+.deckEyebrow{display:block;color:var(--deck-red);font:700 7px var(--font-family-display);letter-spacing:1.7px}
+.deckSlideHeading h1{
+  margin:10px 0 7px;font:800 clamp(37px,5vw,70px)/.9 var(--font-family-display);
+  letter-spacing:-.08em;text-transform:uppercase;
+}
+.deckSlideHeading h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(243,240,235,.78)}
+.deckSlideHeading p{max-width:530px;margin:0;color:#918980;font-size:10px;line-height:1.65}
+.deckSlideTools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.deckSlideTools>span,.deckLogoCount{margin-right:10px;color:#817970;font:700 7px var(--font-family-display);letter-spacing:1.35px;white-space:nowrap}
+.deckSlideTools button{
+  display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(243,240,235,.25);
+  background:transparent;color:var(--deck-paper);cursor:pointer;transition:background .2s,border-color .2s;
+}
+.deckSlideTools button:hover{background:var(--deck-red);border-color:var(--deck-red)}
+.deckProjectRail{
+  display:flex;align-items:stretch;gap:clamp(10px,1.15vw,17px);min-width:0;min-height:0;flex:1;
+  overflow-x:auto;overflow-y:hidden;padding:3px 2px 9px;scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(237,41,41,.7) rgba(243,240,235,.08);
+  -webkit-overflow-scrolling:touch;touch-action:pan-x;
+}
+.deckProjectRail::-webkit-scrollbar{height:4px}
+.deckProjectRail::-webkit-scrollbar-track{background:rgba(243,240,235,.08)}
+.deckProjectRail::-webkit-scrollbar-thumb{background:rgba(237,41,41,.7)}
+.deckProjectCard{
+  display:flex;flex:0 0 clamp(225px,23.5vw,350px);height:100%;min-width:0;max-height:100%;
+  scroll-snap-align:start;background:#151313;border:1px solid rgba(243,240,235,.12);
+  transition:border-color .3s,transform .3s,background .3s;
+}
+.deckProjectCard:hover{border-color:rgba(237,41,41,.7);transform:translateY(-4px);background:#191515}
+.deckProjectLink{display:flex;flex-direction:column;width:100%;min-width:0;min-height:0}
+.deckProjectVisual{
+  position:relative;display:grid;place-items:center;flex:1;min-height:0;overflow:hidden;
+  background:radial-gradient(ellipse at center,#2a2522,#0b0b0b 76%);
+}
+.deckProjectVisual img{width:100%;height:100%;display:block;object-fit:contain;padding:clamp(10px,1.5vw,20px);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
+.deckProjectCard:hover .deckProjectVisual img{transform:scale(1.045);filter:saturate(1.08)}
+.deckProjectIndex{position:absolute;left:12px;top:11px;color:rgba(243,240,235,.74);font:700 6px var(--font-family-display);letter-spacing:1.4px}
+.deckProjectArrow{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(243,240,235,.5);border-radius:50%;color:var(--deck-paper);transition:background .25s,border-color .25s,transform .25s}
+.deckProjectCard:hover .deckProjectArrow{background:var(--deck-red);border-color:var(--deck-red);transform:rotate(45deg)}
+.deckProjectFallback{font:800 70px var(--font-family-display);color:rgba(243,240,235,.14)}
+.deckProjectInfo{display:flex;flex-direction:column;gap:7px;padding:13px 15px 14px;min-height:94px}
+.deckProjectInfo>span{color:#a49b92;font:700 6px var(--font-family-display);letter-spacing:1.1px;text-transform:uppercase}
+.deckProjectInfo>span i{font-style:normal;color:var(--deck-red)}
+.deckProjectInfo h3{margin:0;font:700 clamp(17px,1.75vw,24px)/1.05 var(--font-family-display);letter-spacing:-.045em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deckProjectInfo>div{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;color:#9c938a;font:700 6px var(--font-family-display);letter-spacing:1.15px}
+.deckProjectInfo>div svg{color:var(--deck-red);width:14px;height:14px;transition:transform .25s}
+.deckProjectCard:hover .deckProjectInfo>div svg{transform:translateX(4px)}
+.deckSlideFoot{padding-top:11px}
+.deckLogoWall{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:10px;min-height:0;flex:1;
+}
+.deckLogoTile{
+  display:grid;place-items:center;min-width:0;min-height:0;padding:10px 16px;
+  border:1px solid rgba(243,240,235,.12);background:rgba(243,240,235,.025);
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.deckLogoTile:hover{background:rgba(237,41,41,.07);border-color:rgba(237,41,41,.48);transform:translateY(-3px)}
+.deckLogoTile img{display:block;width:100%;height:100%;max-height:76px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.83;transition:opacity .25s}
+.deckLogoTile:hover img{opacity:1}
+.deckIdentityProject{
+  display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0;padding:16px 20px;
+  border:1px solid rgba(237,41,41,.5);background:linear-gradient(135deg,rgba(237,41,41,.12),rgba(243,240,235,.025));
+}
+.deckIdentityProject>span{font:700 6px var(--font-family-display);letter-spacing:1.1px;color:#a49b92}
+.deckIdentityProject>span i{font-style:normal;color:var(--deck-red)}
+.deckIdentityProject strong{font:700 clamp(17px,1.8vw,25px)/1.05 var(--font-family-display)}
+.deckIdentityProject b{display:flex;align-items:center;justify-content:space-between;margin-top:5px;font:700 6px var(--font-family-display);letter-spacing:1.2px;color:var(--deck-red)}
+.deckProfileGrid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(20px,4vw,58px);min-height:0;flex:1}
+.deckProfileIntro{display:flex;flex-direction:column;min-height:0}
+.deckProfileIntro>span,.deckCapabilitiesHead,.deckProcess>span{color:var(--deck-red);font:700 7px var(--font-family-display);letter-spacing:1.45px}
+.deckProfileIntro h2{margin:13px 0 12px;font:800 clamp(24px,3vw,42px)/.96 var(--font-family-display);letter-spacing:-.06em;max-width:470px}
+.deckProfileIntro>p{margin:0;color:#938b83;font-size:clamp(9px,.8vw,11px);line-height:1.7;max-width:510px}
+.deckStats{display:flex;gap:32px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(243,240,235,.15)}
+.deckStats>div{display:flex;flex-direction:column;gap:2px}
+.deckStats strong{font:800 clamp(27px,3.2vw,42px)/1 var(--font-family-display);letter-spacing:-.07em}
+.deckStats strong span{color:var(--deck-red);font-size:.6em}
+.deckStats small{color:#8c847c;font:700 6px var(--font-family-display);letter-spacing:1.05px}
+.deckCapabilities{display:flex;flex-direction:column;min-height:0}
+.deckCapabilitiesHead{display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid rgba(243,240,235,.16)}
+.deckCapabilitiesHead span:last-child{color:#7e766e}
+.deckServiceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;flex:1;min-height:0;padding-top:10px}
+.deckServiceCard{position:relative;min-width:0;padding:12px 13px;border:1px solid rgba(243,240,235,.12);background:rgba(243,240,235,.025)}
+.deckServiceCard>span{font:700 6px var(--font-family-display);letter-spacing:1.3px;color:var(--deck-red)}
+.deckServiceCard h3{margin:8px 0 5px;font:700 clamp(13px,1.3vw,17px)/1.05 var(--font-family-display);letter-spacing:-.03em}
+.deckServiceCard p{margin:0;color:#887f77;font-size:8px;line-height:1.45}
+.deckProcess{display:flex;align-items:center;gap:25px;margin-top:15px;padding-top:11px;border-top:1px solid rgba(243,240,235,.15)}
+.deckProcess>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1}
+.deckProcess>div>div{display:flex;align-items:center;gap:8px;min-width:0}
+.deckProcess i{color:var(--deck-red);font:700 7px var(--font-family-display);font-style:normal}
+.deckProcess b{font:700 8px var(--font-family-display);color:#d7d0c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deckContact{background:radial-gradient(ellipse at 15% 80%,rgba(237,41,41,.12),transparent 37%)}
+.deckContactGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:7vw;align-items:center;flex:1;min-height:0}
+.deckContactMain{max-width:850px}
+.deckContactMain h1{margin:18px 0 17px;font:800 clamp(52px,7vw,104px)/.88 var(--font-family-display);letter-spacing:-.09em;text-transform:uppercase}
+.deckContactMain h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(243,240,235,.82)}
+.deckContactMain p{max-width:470px;color:#a19991;font-size:12px;line-height:1.75}
+.deckContactCta{display:inline-flex;align-items:center;gap:25px;margin-top:20px;padding:15px 17px;background:var(--deck-red);color:white;font:700 8px var(--font-family-display);letter-spacing:1.2px;transition:gap .25s,background .25s}
+.deckContactCta:hover{gap:34px;background:#c91d1d}
+.deckContactLinks{display:flex;flex-direction:column;min-width:0;border-top:1px solid rgba(243,240,235,.16)}
+.deckContactLinks>span{padding:0 0 12px;color:var(--deck-red);font:700 7px var(--font-family-display);letter-spacing:1.3px}
+.deckContactLinks>a{display:grid;grid-template-columns:25px 75px minmax(0,1fr) 14px;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(243,240,235,.1);color:#ddd6ce;min-width:0}
+.deckContactLinks>a>i{display:grid;place-items:center;width:23px;height:23px;border:1px solid rgba(243,240,235,.22);font-style:normal;color:var(--deck-red)}
+.deckContactLinks>a>i svg{width:13px;height:13px}
+.deckContactLinks>a>b{font:700 7px var(--font-family-display);letter-spacing:.8px}
+.deckContactLinks>a>small{color:#8f877f;font:600 7px var(--font-family-display);letter-spacing:.35px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deckContactLinks>a>svg{width:12px;height:12px;color:#77716b;transition:color .2s,transform .2s}
+.deckContactLinks>a:hover{color:var(--deck-red)}
+.deckContactLinks>a:hover>svg{color:var(--deck-red);transform:translate(2px,-2px)}
+.deckContactFooter{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:12px;border-top:1px solid rgba(243,240,235,.15);color:#756e67;font:700 6px var(--font-family-display);letter-spacing:1.1px}
+.deckContactLogo{display:block;width:62px;height:32px}
+.deckContactLogo img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
+.deckControls{
+  position:relative;z-index:5;display:grid;grid-template-columns:minmax(130px,.7fr) minmax(0,1.7fr) auto;
+  align-items:center;gap:clamp(15px,3vw,40px);border-top:1px solid rgba(243,240,235,.13);
+}
+.deckProgressTrack{height:2px;width:100%;background:rgba(243,240,235,.13);overflow:hidden}
+.deckProgressTrack span{display:block;height:100%;background:var(--deck-red);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.deckSlideTabs{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.5vw,22px);min-width:0}
+.deckSlideTabs button{display:flex;align-items:center;gap:6px;padding:7px 0;border:0;background:none;color:#726b64;cursor:pointer;white-space:nowrap;transition:color .2s}
+.deckSlideTabs button i{font:700 6px var(--font-family-display);font-style:normal}
+.deckSlideTabs button span{font:700 6px var(--font-family-display);letter-spacing:1.05px}
+.deckSlideTabs button:hover,.deckSlideTabs .deckSlideTabActive{color:var(--deck-paper)}
+.deckSlideTabs .deckSlideTabActive i{color:var(--deck-red)}
+.deckControlActions{display:flex;align-items:center;gap:10px}
+.deckControlActions>button:not(.deckPresentButton){
+  display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(243,240,235,.24);
+  background:none;color:var(--deck-paper);cursor:pointer;transition:background .2s,border-color .2s;
+}
+.deckControlActions>button:not(.deckPresentButton):hover:not(:disabled){background:var(--deck-red);border-color:var(--deck-red)}
+.deckControlActions>button:disabled{opacity:.25;cursor:not-allowed}
+.deckControlActions>span{color:#bcb4ac;font:700 7px var(--font-family-display);letter-spacing:1px;white-space:nowrap}
+.deckControlActions>span i{color:var(--deck-red);font-style:normal;margin:0 3px}
+.deckPresentButton{border:0;background:none;color:#8f877f;font:700 6px var(--font-family-display);letter-spacing:1.1px;cursor:pointer}
+.deckPresentButton:hover{color:var(--deck-red)}
+@media(max-width:900px){
+  .deckPage{grid-template-rows:58px minmax(0,1fr) 70px;padding:0 16px}
+  .deckHeader{grid-template-columns:75px 1fr auto;gap:12px}
+  .deckLogo{width:65px;height:36px}
+  .deckHeaderMeta{display:none}
+  .deckHeaderNav{justify-content:flex-end;gap:17px}
+  .deckHeaderNav button{font-size:7px}
+  .deckHeaderActions a{padding:8px 9px;font-size:6px}
+  .deckSlide{padding:16px 18px 12px}
+  .deckCoverGrid{grid-template-columns:minmax(0,1.1fr) minmax(230px,.8fr);gap:14px}
+  .deckCover .heroTitle{font-size:clamp(44px,7.5vw,72px)}
+  .deckCoverDescription{font-size:10px}
+  .deckProjectCard{flex-basis:clamp(215px,32vw,290px)}
+  .deckLogoWall{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+  .deckProfileGrid{gap:20px}
+  .deckProfileIntro h2{font-size:clamp(22px,3.3vw,32px)}
+  .deckProfileIntro>p{font-size:9px}
+  .deckServiceCard{padding:9px}
+  .deckServiceCard p{font-size:7px}
+}
+@media(max-width:650px){
+  .deckPage{grid-template-rows:52px minmax(0,1fr) 68px;padding:0 10px}
+  .deckHeader{grid-template-columns:62px minmax(0,1fr) auto;gap:7px}
+  .deckLogo{width:58px;height:32px}
+  .deckHeaderNav{gap:10px}
+  .deckHeaderNav button{font-size:6px;letter-spacing:.75px;padding:7px 0}
+  .deckHeaderActions a{padding:7px;font-size:0;gap:0}
+  .deckHeaderActions a svg{width:15px;height:15px}
+  .deckSlide{padding:13px 11px 10px}
+  .deckSlideMeta,.deckSlideFoot{font-size:5px;letter-spacing:.8px;gap:8px}
+  .deckCoverGrid{display:block;position:relative}
+  .deckCoverCopy{position:absolute;left:0;right:0;top:11%;padding:0;max-width:none}
+  .deckCoverCopy .heroEyebrow{font-size:6px;margin-bottom:15px}
+  .deckCover .heroTitle{font-size:clamp(34px,9.5vw,54px);line-height:.92;letter-spacing:-.078em}
+  .deckCover .heroTitle span{white-space:nowrap}
+  .deckCoverDescription{max-width:63%;margin-top:15px;font-size:8px;line-height:1.55}
+  .deckCoverActions{gap:13px;margin-top:17px;align-items:flex-start;flex-direction:column}
+  .deckPrimaryButton,.deckTextButton{min-height:33px;font-size:6px;gap:9px}
+  .deckPrimaryButton{padding:0 10px}
+  .deckPortrait{position:absolute;right:-5%;bottom:0;top:20%;width:57%;height:80%;opacity:.86}
+  .deckPortrait .heroPortraitOrbit{inset:10% 0 5%}
+  .deckPortraitHint{display:none}
+  .deckPortraitIndex{font-size:26px}
+  .deckCoverFooter{gap:9px;padding-top:8px;font-size:5px;letter-spacing:.65px}
+  .deckCoverFooter>span:last-child{display:none}
+  .deckCoverFooter b{font-size:9px}
+  .deckSlideHeading{min-height:84px;gap:9px;margin-bottom:12px;align-items:flex-end}
+  .deckSlideHeading h1{font-size:clamp(32px,9vw,48px);margin:8px 0 5px}
+  .deckSlideHeading p{max-width:95%;font-size:8px;line-height:1.45}
+  .deckSlideTools{gap:5px}
+  .deckSlideTools>span{display:none}
+  .deckSlideTools button{width:27px;height:27px}
+  .deckProjectRail{gap:9px;padding-bottom:6px}
+  .deckProjectCard{flex-basis:82vw}
+  .deckProjectVisual img{padding:9px}
+  .deckProjectIndex{font-size:5px;left:8px;top:8px}
+  .deckProjectArrow{width:25px;height:25px;right:8px;bottom:8px}
+  .deckProjectInfo{padding:10px 11px 11px;min-height:77px;gap:5px}
+  .deckProjectInfo>span{font-size:5px}
+  .deckProjectInfo h3{font-size:18px}
+  .deckProjectInfo>div{font-size:5px}
+  .deckSlideFoot{padding-top:7px}
+  .deckLogoWall{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
+  .deckLogoTile{padding:5px 8px}
+  .deckLogoTile img{max-height:48px}
+  .deckIdentityProject{padding:8px;gap:5px}
+  .deckIdentityProject>span,.deckIdentityProject b{font-size:5px}
+  .deckIdentityProject strong{font-size:11px}
+  .deckLogoCount{font-size:5px;margin:0}
+  .deckProfileGrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px}
+  .deckProfileIntro>span,.deckCapabilitiesHead,.deckProcess>span{font-size:5px;letter-spacing:.7px}
+  .deckProfileIntro h2{font-size:clamp(17px,4.7vw,23px);margin:8px 0 7px}
+  .deckProfileIntro>p{font-size:7px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+  .deckStats{gap:13px;padding-top:8px}
+  .deckStats strong{font-size:25px}
+  .deckStats small{font-size:5px;letter-spacing:.45px}
+  .deckCapabilitiesHead{padding-bottom:6px}
+  .deckServiceGrid{gap:5px;padding-top:6px}
+  .deckServiceCard{padding:6px}
+  .deckServiceCard>span{font-size:5px}
+  .deckServiceCard h3{font-size:clamp(9px,2.5vw,12px);margin:5px 0 3px}
+  .deckServiceCard p{font-size:6px;line-height:1.3}
+  .deckProcess{gap:9px;margin-top:8px;padding-top:7px}
+  .deckProcess>div{gap:5px}
+  .deckProcess>div>div{gap:4px}
+  .deckProcess i{font-size:5px}
+  .deckProcess b{font-size:6px}
+  .deckContactGrid{grid-template-columns:1fr minmax(0,.95fr);gap:12px}
+  .deckContactMain h1{font-size:clamp(36px,10vw,54px);margin:12px 0 10px}
+  .deckContactMain p{font-size:8px;line-height:1.5}
+  .deckContactCta{font-size:6px;padding:10px;gap:10px;margin-top:12px}
+  .deckContactLinks>span{font-size:5px;padding-bottom:6px}
+  .deckContactLinks>a{grid-template-columns:18px 48px minmax(0,1fr) 10px;gap:5px;padding:6px 0}
+  .deckContactLinks>a>i{width:17px;height:17px}
+  .deckContactLinks>a>i svg{width:10px;height:10px}
+  .deckContactLinks>a>b,.deckContactLinks>a>small{font-size:5px}
+  .deckContactFooter{padding-top:7px;font-size:5px;letter-spacing:.55px;gap:8px}
+  .deckContactLogo{width:46px;height:24px}
+  .deckControls{grid-template-columns:0 minmax(0,1fr) auto;gap:5px}
+  .deckProgressTrack{display:none}
+  .deckSlideTabs{justify-content:flex-start;gap:clamp(5px,1.8vw,10px);overflow-x:auto;scrollbar-width:none}
+  .deckSlideTabs::-webkit-scrollbar{display:none}
+  .deckSlideTabs button{gap:3px}
+  .deckSlideTabs button i{font-size:5px}
+  .deckSlideTabs button span{font-size:5px;letter-spacing:.35px}
+  .deckControlActions{gap:5px}
+  .deckControlActions>button:not(.deckPresentButton){width:22px;height:22px}
+  .deckControlActions>span{font-size:5px}
+  .deckPresentButton{display:none}
+}
+@media(max-height:720px) and (min-width:651px){
+  .deckPage{grid-template-rows:56px minmax(0,1fr) 62px}
+  .deckSlide{padding-top:12px;padding-bottom:9px}
+  .deckCover .heroTitle{font-size:clamp(46px,5.6vw,76px)}
+  .deckSlideHeading{min-height:85px;margin-bottom:10px}
+  .deckProjectInfo{min-height:78px}
+  .deckProfileIntro h2{font-size:30px}
+  .deckProfileIntro>p{font-size:9px;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){
+  .deckSlide,.deckCover .typingCursor{animation:none!important}
+  .deckProjectCard,.deckProjectVisual img,.deckProjectArrow,.deckLogoTile,.deckSlideTabs button,.deckProgressTrack span{transition:none!important}
+  .deckPortrait .heroPortraitOrbit:before,.deckPortrait .heroPortraitOrbit:after{animation:none!important}
+}
+
+@keyframes deckOrbit{to{transform:rotate(348deg)}}
+@keyframes deckOrbitReverse{to{transform:rotate(-342deg)}}
