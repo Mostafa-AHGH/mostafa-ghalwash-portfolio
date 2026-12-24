@@ -311,6 +311,124 @@ function BrandingLogosCarousel({ logos }: { logos: string[] }) {
   </div>;
 }
 
+
+const JOURNEY_STEPS = [
+  { id: "top", label: "INTRO" },
+  { id: "work-journey", label: "EXPLORE" },
+  { id: "social-media", label: "SOCIAL" },
+  { id: "key-visuals", label: "CAMPAIGNS" },
+  { id: "branding", label: "BRANDING" },
+  { id: "about", label: "ABOUT" },
+  { id: "contact", label: "CONTACT" }
+];
+
+function JourneyRail({ activeIndex }: { activeIndex: number }) {
+  return <nav className={styles.journeyRail} aria-label="Portfolio journey">
+    <span className={styles.journeyRailCaption}>THE JOURNEY</span>
+    {JOURNEY_STEPS.map((step, index) => <a
+      key={step.id}
+      href={"#" + step.id}
+      className={`${styles.journeyRailItem} ${activeIndex === index ? styles.journeyRailItemActive : ""}`}
+      aria-label={step.label}
+      aria-current={activeIndex === index ? "location" : undefined}
+    >
+      <span className={styles.journeyRailNumber}>{String(index + 1).padStart(2, "0")}</span>
+      <span className={styles.journeyRailDot} />
+      <span className={styles.journeyRailLabel}>{step.label}</span>
+    </a>)}
+  </nav>;
+}
+
+function JourneyLauncher({
+  socialProject,
+  keyVisualProject,
+  brandingLogo
+}: {
+  socialProject?: ProjectRecord;
+  keyVisualProject?: ProjectRecord;
+  brandingLogo?: string;
+}) {
+  const previewOf = (project?: ProjectRecord) => {
+    if (!project) return "";
+    const gallery = project.gallery ?? [];
+    if (project.previewImage && gallery.includes(project.previewImage)) return project.previewImage;
+    return gallery.find(Boolean) || project.previewImage || "";
+  };
+  const chapters = [
+    {
+      id: "01",
+      category: "SOCIAL MEDIA",
+      title: "Social stories",
+      description: "Explore the ideas, formats, and visuals built to make people stop and look.",
+      href: "#social-media",
+      image: previewOf(socialProject),
+      alt: socialProject?.titleEn || "Social media design projects",
+      meta: "DIGITAL / CONTENT",
+      logo: false
+    },
+    {
+      id: "02",
+      category: "KEY VISUALS",
+      title: "Campaign worlds",
+      description: "Follow each campaign from its central visual idea into a complete visual world.",
+      href: "#key-visuals",
+      image: previewOf(keyVisualProject),
+      alt: keyVisualProject?.titleEn || "Key visual campaign projects",
+      meta: "CONCEPT / CAMPAIGN",
+      logo: false
+    },
+    {
+      id: "03",
+      category: "BRANDING",
+      title: "Built to be remembered",
+      description: "See the marks and visual identities that give different brands their own voice.",
+      href: "#branding",
+      image: brandingLogo || "",
+      alt: "Brand identity logo",
+      meta: "IDENTITY / SYSTEMS",
+      logo: true
+    }
+  ];
+  return <section className={styles.journeyLauncher} id="work-journey" aria-labelledby="journey-title">
+    <div className={styles.journeyLauncherTop}>
+      <span>THE WORK / THREE CREATIVE DIRECTIONS</span>
+      <span>CHOOSE YOUR ENTRY POINT <i>↘</i></span>
+    </div>
+    <div className={styles.journeyLauncherIntro}>
+      <div>
+        <span className={styles.eyebrow}>A PORTFOLIO IN THREE CHAPTERS</span>
+        <h2 id="journey-title">Where do you want to <em>begin?</em></h2>
+      </div>
+      <p>Every project starts with a different challenge. Pick a direction and explore the thinking behind the visuals.</p>
+    </div>
+    <div className={styles.journeyChapterGrid}>
+      {chapters.map(chapter => <a className={styles.journeyChapter} href={chapter.href} key={chapter.id} aria-label={`Explore ${chapter.category}`}>
+        <div className={`${styles.journeyChapterVisual} ${chapter.logo ? styles.journeyChapterLogo : ""}`}>
+          {chapter.image ? <img src={getAssetUrl(chapter.image)} alt={chapter.alt} loading="lazy" decoding="async" /> : <span className={styles.journeyChapterFallback}>{chapter.id}</span>}
+          <span className={styles.journeyChapterIndex}>{chapter.id}</span>
+          <span className={styles.journeyChapterArrow}><ArrowIcon direction="diagonal" /></span>
+        </div>
+        <div className={styles.journeyChapterInfo}>
+          <div><span>{chapter.category}</span><i>{chapter.meta}</i></div>
+          <h3>{chapter.title}</h3>
+          <p>{chapter.description}</p>
+          <b>ENTER CHAPTER <ArrowIcon direction="right" /></b>
+        </div>
+      </a>)}
+    </div>
+    <div className={styles.journeyLauncherFoot}><span>NO FIXED ROUTE. JUST GOOD WORK.</span><span>01 — 03</span></div>
+  </section>;
+}
+
+function JourneyNext({ chapter, title, href }: { chapter: string; title: string; href: string }) {
+  return <a className={styles.journeyNext} href={href}>
+    <span className={styles.journeyNextEyebrow}>KEEP THE STORY MOVING <i>／</i> {chapter}</span>
+    <span className={styles.journeyNextBody}><small>NEXT CHAPTER</small><strong>{title}</strong></span>
+    <span className={styles.journeyNextArrow}><ArrowIcon direction="right" /></span>
+  </a>;
+}
+
+
 const HERO_LINES = (siteContent.heroPhrases || "").split("\n").map(line => {
   const parts = line.split("|").map(part => part.trim());
   return { first: parts[0] || "", second: parts[1] || "", accent: parts[2] || "" };
@@ -476,6 +594,7 @@ export default function HomePage() {
     { label: "WHATSAPP", detail: copy.whatsappNumber || "SEND A MESSAGE", href: copy.contactWhatsappUrl || copy.contactButtonUrl, icon: "whatsapp" },
   ].filter(item => item.href && item.href.trim());
   const [showFirstProjectButton, setShowFirstProjectButton] = useState(false);
+  const [activeJourneyStep, setActiveJourneyStep] = useState(0);
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-portfolio-motion-root]");
@@ -512,6 +631,34 @@ export default function HomePage() {
     document.addEventListener("click", handleSectionNavigation);
     return () => document.removeEventListener("click", handleSectionNavigation);
   }, []);
+
+
+  useEffect(() => {
+    let frame = 0;
+    const updateActiveChapter = () => {
+      frame = 0;
+      const threshold = window.innerHeight * 0.42;
+      let next = 0;
+      JOURNEY_STEPS.forEach((step, index) => {
+        const section = document.getElementById(step.id);
+        if (section && section.getBoundingClientRect().top <= threshold) next = index;
+      });
+      setActiveJourneyStep(current => current === next ? current : next);
+    };
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateActiveChapter);
+    };
+    updateActiveChapter();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, []);
+
 
   useEffect(() => {
     const section = document.getElementById("social-media");
@@ -557,6 +704,7 @@ export default function HomePage() {
         </a>
       </div>
     </header>
+    <JourneyRail activeIndex={activeJourneyStep} />
 
     <section className={styles.hero} id="top">
       <div className={styles.heroStage}>
@@ -599,6 +747,8 @@ export default function HomePage() {
 
     <div className={styles.marquee} aria-hidden="true"><div>{Array.from({ length: 4 }).map((_, i) => <span key={i}>{copy.marqueeOne} <b><SparkIcon /></b> {copy.marqueeTwo}</span>)}</div></div>
 
+    <JourneyLauncher socialProject={socialProjects[0]} keyVisualProject={keyVisualProjects[0]} brandingLogo={brandingLogos[0]} />
+
     <section className={styles.work} id="social-media">
       <span className={styles.sectionNumber} aria-hidden="true">02</span>
       <div className={styles.sectionIntro} data-reveal>
@@ -606,18 +756,21 @@ export default function HomePage() {
         <p>{copy.socialDescription}</p>
       </div>
       {socialProjects.length ? <SocialShowcase projects={socialProjects} /> : <div className="emptyWork" data-reveal>{copy.socialEmpty}</div>}
+      <JourneyNext chapter="03" title="One idea. One visual world." href="#key-visuals" />
     </section>
 
     <section className="keyVisualSection" id="key-visuals">
       <span className={styles.sectionNumber} aria-hidden="true">03</span>
       <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>03 / {copy.keyVisualEyebrow}</span><h2>{copy.keyVisualTitle}<br/><em>{copy.keyVisualAccent}</em></h2><p>{copy.keyVisualDescription}</p></div>
       {keyVisualProjects.length ? keyVisualProjects.map((project,index)=><KeyVisualCard key={project.id} project={project} index={index}/>) : <div className="emptyWork keyVisualEmpty" data-reveal>{copy.keyVisualEmpty}</div>}
+      <JourneyNext chapter="04" title="Built to be recognised." href="#branding" />
     </section>
 
     <section className="brandingSection" id="branding">
       <span className={styles.sectionNumber} aria-hidden="true">04</span>
       <div className="workSectionHeading" data-reveal><span className={styles.eyebrow}>04 / {copy.brandingEyebrow}</span><h2>{copy.brandingTitle}<br/><em>{copy.brandingAccent}</em></h2><p>{copy.brandingDescription}</p></div>
       {brandingLogos.length ? <BrandingLogosCarousel logos={brandingLogos}/> : <div className="emptyWork" data-reveal>{copy.brandingEmpty}</div>}
+      <JourneyNext chapter="05" title="Meet the thinking behind the work." href="#about" />
     </section>
 
     <section className={styles.about} id="about">
