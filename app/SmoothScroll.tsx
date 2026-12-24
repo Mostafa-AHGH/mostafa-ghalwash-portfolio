@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -6,8 +7,10 @@ import { setPortfolioLenis } from "./scroll";
 import "lenis/dist/lenis.css";
 
 export default function SmoothScroll() {
+  const { pathname } = useLocation();
+
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (pathname === "/admin" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -38,7 +41,7 @@ export default function SmoothScroll() {
       lenis.destroy();
       setPortfolioLenis(null);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }
