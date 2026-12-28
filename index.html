@@ -101,6 +101,23 @@
       <span class="boot-progress" aria-hidden="true"></span>
     </div>
     <div id="root"></div>
+    <script>
+      // Keep a usable recovery screen if the app bundle fails to load.
+      (function () {
+        function showRecovery() {
+          var root = document.getElementById('root');
+          var boot = document.getElementById('boot-screen');
+          if (!boot || (root && root.childElementCount)) return;
+          boot.innerHTML = '<strong style="font:700 22px Arial">Mostafa Ghalwash</strong><span style="font:14px Arial;color:#bcbcbc">The portfolio could not finish loading.</span><button type="button" style="background:#ed2929;color:white;border:0;padding:12px 24px;border-radius:4px;font:700 14px Arial">Retry loading</button>';
+          boot.querySelector('button').onclick = function () { location.reload(); };
+        }
+        window.addEventListener('error', function (event) {
+          if (event.target && event.target.tagName === 'SCRIPT') showRecovery();
+        }, true);
+        window.addEventListener('unhandledrejection', function () { setTimeout(showRecovery, 1000); });
+        setTimeout(showRecovery, 12000);
+      })();
+    </script>
     <script type="module" src="/main.tsx"></script>
   </body>
 </html>
