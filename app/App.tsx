@@ -27,13 +27,8 @@ const ProjectPage = lazy(loadProjectPage);
 
 function RouteReady({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const bootScreen = document.getElementById("boot-screen");
-    if (!bootScreen) return;
-    const frame = window.requestAnimationFrame(() => {
-      bootScreen.classList.add("boot-screen--hidden");
-      window.setTimeout(() => bootScreen.remove(), 360);
-    });
-    return () => window.cancelAnimationFrame(frame);
+    // The HTML watchdog owns the overlay, independently of React animation frames.
+    window.dispatchEvent(new Event("portfolio-ready"));
   }, []);
   return <>{children}</>;
 }
