@@ -69,6 +69,9 @@ class RouteErrorBoundary extends React.Component<
 > {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() {
+    document.getElementById("boot-screen")?.remove();
+  }
   render() {
     if (this.state.failed) {
       return (
