@@ -10,7 +10,6 @@ export const REPOSITORY = {
 const API = "https://api.github.com";
 const API_HEADERS = {
   Accept: "application/vnd.github+json",
-  "X-GitHub-Api-Version": "2022-11-28",
 };
 
 type GitHubContent = {
@@ -151,7 +150,6 @@ export async function uploadProjectImage(
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", url);
     xhr.setRequestHeader("Accept", "application/vnd.github+json");
-    xhr.setRequestHeader("X-GitHub-Api-Version", "2022-11-28");
     xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.upload.addEventListener("progress", event => {
